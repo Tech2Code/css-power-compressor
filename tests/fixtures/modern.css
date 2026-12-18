@@ -1,0 +1,99 @@
+@charset "UTF-8";
+/*! Example Library v1.0 | MIT License */
+@import url("reset.css") layer(reset);
+@layer reset, base, components;
+
+/* ===== Tokens ===== */
+:root {
+  --brandColor: #ff0000;
+  --gap: 16px;
+  --stripH: 48px;
+  --safeB: env(safe-area-inset-bottom, 0px);
+  --empty: ;
+  --json: { "a": 1 };
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@font-face {
+  font-family: "Brand Sans";
+  src: url("brand.woff2") format("woff2"), url(data:font/woff;base64,AAAA) format("woff");
+  unicode-range: U+0000-00FF, U+0131;
+  font-display: swap;
+}
+
+@layer base {
+  html { color-scheme: light dark; }
+  body { margin: 0px; font: 400 16px/1.5 "Brand Sans", system-ui, sans-serif; }
+}
+
+.card , .panel>.title+.sub~.note {
+  color: var(--brandColor, #FFFFFF);
+  width: clamp(200px, 50vw, 600px);
+  height: min(100dvh, 800px);
+  min-height: max(10svh, 120px);
+  padding: calc(var(--gap) * 2) calc(var(--gap) / 2);
+  background: color-mix(in srgb, red 40%, blue);
+  inset-inline-start: 0;
+  margin-block: 1lh;
+  content: "→ ünïcødé ✓";
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'></svg>");
+  transition: opacity 500ms ease-in-out, transform .3s;
+  z-index: 100;
+  color: red !important;
+}
+
+.grid {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "main side";
+}
+
+.legacy { *zoom: 1; _height: 1px; filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000', endColorstr='#80000000'); }
+
+.\31 23, .a\+b, [data-x="a > b, c"], a[href$=".pdf" i] { color: rgb(0, 128, 255); }
+
+.nested {
+  color: blue;
+  & .child { color: green; }
+  &:hover > .icon { opacity: .5; }
+  @media (width >= 600px) {
+    padding: 2rem;
+  }
+}
+
+@media screen and (max-width: 899px) {
+  .infoPanel { left: 12px; right: 12px; bottom: calc(var(--stripH) + var(--safeB) + 62px); max-height: 34svh; }
+  /* comment inside media */
+  .infoPanel .panelTitle { margin: 0 30px 6px 0; font-size: 16.8px; }
+  @supports (display: grid) {
+    .infoPanel { display: grid; }
+  }
+}
+
+@container sidebar (min-width: 400px) {
+  .card { flex-direction: row; }
+}
+
+@supports not (aspect-ratio: 1) {
+  .card { padding-top: 56.25%; }
+}
+
+@scope (.card) to (.content) {
+  img { border-radius: 8px; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinner { animation: spin 1s linear infinite; }
+
+@media print { .noPrint { display: none; } }
+@page :first { margin: 1in; }

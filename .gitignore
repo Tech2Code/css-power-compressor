@@ -1,0 +1,6 @@
+node_modules/
+out/
+dist/*.js
+dist/*.txt
+*.vsix
+.vscode-test/

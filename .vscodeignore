@@ -1,0 +1,11 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!SECURITY.md
+!THIRD-PARTY-NOTICES.txt
+!dist/extension.js
+!dist/worker.js
+!media/**
+!docs/*.md

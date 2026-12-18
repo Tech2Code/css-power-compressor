@@ -1,0 +1,39 @@
+/* A realistic stylesheet with plenty for the optimizer to do. */
+*, *::before, *::after { box-sizing: border-box; }
+:root { --primaryColor: #3366ff; --cardRadius: 12px; --space: 8px; }
+body { margin: 0px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: normal; color: #333333; background-color: #FFFFFF; }
+h1 { font-size: 32px; font-weight: bold; margin-top: 0px; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; }
+h1 { line-height: 1.20; }
+.pageWrapper { width: 100%; max-width: 1200px; margin: 0 auto 0 auto; padding: 0px 16px; }
+.pageWrapper .contentSection { padding-top: 24px; padding-right: 24px; padding-bottom: 24px; padding-left: 24px; }
+.btn { display: inline-block; padding: 8px 16px; color: #ffffff; background: rgb(51, 102, 255); border: 1px solid rgba(0, 0, 0, 0.10); border-radius: 4px; transition: background-color 200ms ease-in-out, transform 150ms; }
+.btn { color: #fff; }
+.btn.secondary { color: #333; background: hsl(0, 0%, 93%); }
+.card { border-radius: var(--cardRadius); box-shadow: 0px 2px 4px rgba(0, 0, 0, .2), 0 0 0 1px #eeeeee; background-image: linear-gradient(to bottom, #ffffff 0%, #f5f5f5 100%); }
+.card .cardTitle { font-size: 20px; font-weight: 600; color: var(--primaryColor); }
+.card .cardBody { margin: calc(var(--space) * 2) 0; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 16px; }
+.flexRow { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.badge::before { content: "\2605"; color: gold; margin-right: 4px; }
+.badge::after { content: ''; display: block; clear: both; }
+.hidden { display: none !important; }
+.empty { }
+.tag, .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.layer { position: relative; z-index: 10; }
+.layer.top { z-index: 20; }
+.fadeIn { animation: fadeIn 300ms ease-out 0s 1 normal forwards; }
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 899px) {
+  .grid { grid-template-columns: 1fr; }
+  .pageWrapper .contentSection { padding: 12px; }
+  .flexRow { flex-direction: column; }
+}
+@media (max-width: 899px) {
+  h1 { font-size: 24px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+.note { color: red; }
+.warn { color: orange; }
+.note { color: green; }

@@ -1,0 +1,732 @@
+{
+  "name": "css-power-compressor",
+  "displayName": "CSS Power Compressor",
+  "description": "Minify, optimize and format CSS in five layouts — including one-rule-per-line and structured media queries — with a live size preview, safe defaults and an AST-based engine.",
+  "version": "1.1.2",
+  "publisher": "csspowertools",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B1F3A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "css",
+    "minify",
+    "minifier",
+    "compress",
+    "formatter",
+    "beautify",
+    "cssnano",
+    "optimize",
+    "media query",
+    "one line"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:css"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces the project's browserslist configuration is not read; the 'defaults' browser targets (or the cssPowerCompressor.browserslist setting) are used instead."
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cssPowerCompressor.showMenu",
+        "title": "Show Actions…",
+        "category": "CSS Power Compressor",
+        "icon": {
+          "light": "media/toolbar-light.svg",
+          "dark": "media/toolbar-dark.svg"
+        }
+      },
+      {
+        "command": "cssPowerCompressor.openPanel",
+        "title": "Open Panel",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.minify",
+        "title": "Minify CSS",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.format",
+        "title": "Format CSS",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.oneRulePerLine",
+        "title": "One Rule Per Line",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.structured",
+        "title": "Structured Media Query",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.customFormat",
+        "title": "Custom Formatting",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.compressWithPreset",
+        "title": "Compress with Current Preset",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.applyPreset",
+        "title": "Apply Preset…",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.preview",
+        "title": "Preview Changes",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.managePresets",
+        "title": "Manage Custom Presets…",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.openBackup",
+        "title": "Open Backup…",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.restoreDefaults",
+        "title": "Restore Defaults",
+        "category": "CSS Power Compressor"
+      },
+      {
+        "command": "cssPowerCompressor.openDocs",
+        "title": "Open Documentation",
+        "category": "CSS Power Compressor"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "cssPowerCompressor.context",
+        "label": "CSS Power Compressor"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cssPowerCompressor.showMenu",
+          "when": "editorLangId == css",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "cssPowerCompressor.context",
+          "when": "editorLangId == css",
+          "group": "1_modification@100"
+        }
+      ],
+      "cssPowerCompressor.context": [
+        {
+          "command": "cssPowerCompressor.minify",
+          "group": "1_run@1"
+        },
+        {
+          "command": "cssPowerCompressor.compressWithPreset",
+          "group": "1_run@2"
+        },
+        {
+          "command": "cssPowerCompressor.format",
+          "group": "2_layout@1"
+        },
+        {
+          "command": "cssPowerCompressor.oneRulePerLine",
+          "group": "2_layout@2"
+        },
+        {
+          "command": "cssPowerCompressor.structured",
+          "group": "2_layout@3"
+        },
+        {
+          "command": "cssPowerCompressor.customFormat",
+          "group": "2_layout@4"
+        },
+        {
+          "command": "cssPowerCompressor.preview",
+          "group": "3_more@1"
+        },
+        {
+          "command": "cssPowerCompressor.showMenu",
+          "group": "3_more@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cssPowerCompressor.showMenu",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.openPanel",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.minify",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.format",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.oneRulePerLine",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.structured",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.customFormat",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.compressWithPreset",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.applyPreset",
+          "when": "editorLangId == css"
+        },
+        {
+          "command": "cssPowerCompressor.preview",
+          "when": "editorLangId == css"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cssPowerCompressor.showMenu",
+        "key": "ctrl+alt+shift+c",
+        "mac": "cmd+alt+shift+c",
+        "when": "editorTextFocus && editorLangId == css"
+      },
+      {
+        "command": "cssPowerCompressor.minify",
+        "key": "ctrl+alt+shift+m",
+        "mac": "cmd+alt+shift+m",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == css"
+      },
+      {
+        "command": "cssPowerCompressor.structured",
+        "key": "ctrl+alt+shift+s",
+        "mac": "cmd+alt+shift+s",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == css"
+      },
+      {
+        "command": "cssPowerCompressor.preview",
+        "key": "ctrl+alt+shift+p",
+        "mac": "cmd+alt+shift+p",
+        "when": "editorTextFocus && editorLangId == css"
+      }
+    ],
+    "configuration": {
+      "title": "CSS Power Compressor",
+      "properties": {
+        "cssPowerCompressor.defaultPreset": {
+          "type": "string",
+          "default": "production",
+          "enum": [
+            "production",
+            "minimal",
+            "standard",
+            "maximumSafe",
+            "aggressive",
+            "readable",
+            "oneRulePerLine",
+            "structured",
+            "preserveEverything",
+            "custom"
+          ],
+          "enumDescriptions": [
+            "Production CSS: maximum safe compression, keeps only /*! license */ comments.",
+            "Minimal Compression: single line; whitespace and empty rules only.",
+            "Standard Compression: single line; safe value optimizations.",
+            "Maximum Safe Compression: single line; every behavior-preserving optimization.",
+            "Aggressive Compression: adds renaming and removal that can break CSS shared across files.",
+            "Standard Readable CSS: pretty-print, no optimization.",
+            "One Rule Per Line, no optimization.",
+            "Structured Media Query: rules on one line, @media blocks expanded. No optimization.",
+            "Preserve Everything: pretty-print, keep all comments, no optimization.",
+            "Custom Preset: your custom.* layout with optimization.level."
+          ],
+          "markdownDescription": "Preset used by **Compress with Current Preset**, **Preview Changes** and **Open Panel**.",
+          "order": 0
+        },
+        "cssPowerCompressor.formatMode": {
+          "type": "string",
+          "default": "pretty",
+          "enum": [
+            "pretty",
+            "oneRulePerLine",
+            "structured",
+            "minify",
+            "custom"
+          ],
+          "enumDescriptions": [
+            "One declaration per line.",
+            "Each rule on one line.",
+            "Rules on one line, @media/@supports blocks expanded.",
+            "Everything on one line (layout only, no optimization).",
+            "Your custom.* settings."
+          ],
+          "markdownDescription": "Layout used by **Format CSS** and by VS Code's **Format Document / Format Selection** when CSS Power Compressor is your CSS formatter. Formatting never optimizes values.",
+          "order": 1
+        },
+        "cssPowerCompressor.optimization.level": {
+          "type": "string",
+          "default": "advanced",
+          "enum": [
+            "none",
+            "conservative",
+            "standard",
+            "advanced",
+            "aggressive"
+          ],
+          "enumDescriptions": [
+            "No optimization: layout only.",
+            "Whitespace, empty rules, @charset.",
+            "Adds colors, numbers, units, quotes, fonts, selectors, @media parameters.",
+            "Adds calc() reduction, shorthands, duplicate removal, rule merging (maximum safe).",
+            "Adds identifier renaming, z-index rebasing, unused at-rule removal, custom property rewriting. Can change rendering."
+          ],
+          "markdownDescription": "Optimization level of **Minify CSS** and of the **Custom Preset**.",
+          "order": 2
+        },
+        "cssPowerCompressor.optimization.overrides": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Turn individual optimizations on (`true`) or off (`false`) on top of the level's defaults. Applies whenever a level other than `none` runs. See docs/COMPRESSION-GUIDE.md.",
+          "additionalProperties": false,
+          "properties": {
+            "whitespace": {
+              "type": "boolean",
+              "description": "Whitespace inside values: rgba(0, 0, 0) → rgba(0,0,0)."
+            },
+            "emptyRules": {
+              "type": "boolean",
+              "description": "Remove empty rules and at-rule blocks."
+            },
+            "charset": {
+              "type": "boolean",
+              "description": "Keep a single @charset, only when needed."
+            },
+            "colorHex": {
+              "type": "boolean",
+              "description": "Allow (short) hex output: #ff0000 → #f00."
+            },
+            "colorRgb": {
+              "type": "boolean",
+              "description": "Allow rgb()/rgba() output when shorter."
+            },
+            "colorHsl": {
+              "type": "boolean",
+              "description": "Allow hsl()/hsla() output when shorter."
+            },
+            "colorNames": {
+              "type": "boolean",
+              "description": "Allow named colors: #ff0000 → red."
+            },
+            "colorTransparent": {
+              "type": "boolean",
+              "description": "Allow the transparent keyword where browser targets support it."
+            },
+            "numbersAndUnits": {
+              "type": "boolean",
+              "description": "0.50 → .5, 0px → 0 where safe, 500ms → .5s."
+            },
+            "quotes": {
+              "type": "boolean",
+              "description": "Normalize string quotes."
+            },
+            "urls": {
+              "type": "boolean",
+              "description": "Remove unneeded quotes in url()."
+            },
+            "fonts": {
+              "type": "boolean",
+              "description": "font-weight: bold → 700, unquote safe family names."
+            },
+            "valueNormalization": {
+              "type": "boolean",
+              "description": "Gradients, positions, transforms, timing functions, display, unicode-range, initial, shorthand value order."
+            },
+            "calc": {
+              "type": "boolean",
+              "description": "Reduce calc() expressions whose result is known."
+            },
+            "selectors": {
+              "type": "boolean",
+              "description": "Minify selectors; remove duplicates inside a selector list."
+            },
+            "atRuleParams": {
+              "type": "boolean",
+              "description": "Minify @media/@supports parameters."
+            },
+            "duplicatesAndShorthands": {
+              "type": "boolean",
+              "description": "Remove duplicate declarations; merge longhands into shorthands."
+            },
+            "mergeRules": {
+              "type": "boolean",
+              "description": "Merge adjacent compatible rules (needs duplicatesAndShorthands)."
+            },
+            "overridden": {
+              "type": "boolean",
+              "description": "Discard at-rules such as @keyframes overridden by a later one of the same name."
+            },
+            "customProperties": {
+              "type": "boolean",
+              "description": "RISKY: also optimize values inside --custom-properties."
+            },
+            "unusedAtRules": {
+              "type": "boolean",
+              "description": "RISKY: remove @keyframes/@font-face/@counter-style unused in this file."
+            },
+            "identifiers": {
+              "type": "boolean",
+              "description": "RISKY: rename/merge @keyframes and counter names."
+            },
+            "zindex": {
+              "type": "boolean",
+              "description": "RISKY: rebase z-index values."
+            }
+          },
+          "order": 3
+        },
+        "cssPowerCompressor.comments.mode": {
+          "type": "string",
+          "default": "preserveAll",
+          "enum": [
+            "preserveAll",
+            "preserveImportant",
+            "removeAll"
+          ],
+          "enumDescriptions": [
+            "Keep every comment.",
+            "Keep /*! … */ comments, comments containing @license or @preserve, and comments matching comments.preservePatterns.",
+            "Remove every comment, license comments included."
+          ],
+          "markdownDescription": "Comment handling for presets that do not set their own (Production CSS keeps license comments only).",
+          "order": 4
+        },
+        "cssPowerCompressor.comments.preservePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Regular expressions. With `preserveImportant`, a comment whose text (trimmed, without `/*` `*/`) matches one is kept. Example: `^Section:`.",
+          "order": 5
+        },
+        "cssPowerCompressor.browserslist": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Browser targets for target-aware optimizations (colors, units, selectors), as a browserslist query such as `> 0.5%, last 2 versions`. Empty: the project's browserslist config (trusted workspaces) or `defaults`.",
+          "order": 6
+        },
+        "cssPowerCompressor.previewBeforeApply": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Open the preview panel instead of applying directly when a command or preset runs.",
+          "order": 7
+        },
+        "cssPowerCompressor.backup.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Before an optimization (not plain formatting) is applied, save the file's previous content to the extension's private storage (newest 20 kept). Open with **CSS Power Compressor: Open Backup…**. Undo works either way.",
+          "order": 8
+        },
+        "cssPowerCompressor.performance.largeFileThresholdKB": {
+          "type": "number",
+          "default": 500,
+          "minimum": 0,
+          "markdownDescription": "Inputs above this size show a progress notification with Cancel.",
+          "order": 9
+        },
+        "cssPowerCompressor.performance.maxFileSizeKB": {
+          "type": "number",
+          "default": 10240,
+          "minimum": 1,
+          "markdownDescription": "Inputs above this size ask for confirmation before processing.",
+          "order": 10
+        },
+        "cssPowerCompressor.customPresets": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Your saved presets. Create them from the panel (**Save as Preset…**) and manage them with **CSS Power Compressor: Manage Custom Presets…**.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "mode",
+              "level"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "minify",
+                  "oneRulePerLine",
+                  "structured",
+                  "pretty",
+                  "custom"
+                ]
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "conservative",
+                  "standard",
+                  "advanced",
+                  "aggressive"
+                ]
+              },
+              "comments": {
+                "type": "string",
+                "enum": [
+                  "preserveAll",
+                  "preserveImportant",
+                  "removeAll"
+                ]
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "order": 11
+        },
+        "cssPowerCompressor.showReleaseNotes": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "After an update, show one notification with a link to the release notes.",
+          "order": 12
+        },
+        "cssPowerCompressor.custom.indentStyle": {
+          "type": "string",
+          "enum": [
+            "space",
+            "tab"
+          ],
+          "default": "space",
+          "description": "Custom layout: indent with spaces or tabs.",
+          "order": 20
+        },
+        "cssPowerCompressor.custom.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Custom layout: spaces per indentation level.",
+          "order": 21
+        },
+        "cssPowerCompressor.custom.singleLine": {
+          "type": "boolean",
+          "default": false,
+          "description": "Custom layout: put the whole stylesheet on one line.",
+          "order": 22
+        },
+        "cssPowerCompressor.custom.declarations": {
+          "type": "string",
+          "enum": [
+            "perLine",
+            "inline"
+          ],
+          "enumDescriptions": [
+            "One declaration per line.",
+            "All declarations of a rule on the rule's line."
+          ],
+          "default": "perLine",
+          "description": "Custom layout: declaration line breaks.",
+          "order": 23
+        },
+        "cssPowerCompressor.custom.nestedBlocks": {
+          "type": "string",
+          "enum": [
+            "expanded",
+            "inline"
+          ],
+          "enumDescriptions": [
+            "@media and other blocks open on their own lines.",
+            "@media and other blocks stay on one line."
+          ],
+          "default": "expanded",
+          "description": "Custom layout: media query (and nested block) formatting.",
+          "order": 24
+        },
+        "cssPowerCompressor.custom.selectorsOnSeparateLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: each selector of a list on its own line.",
+          "order": 25
+        },
+        "cssPowerCompressor.custom.spaceBeforeBrace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: .a { instead of .a{",
+          "order": 26
+        },
+        "cssPowerCompressor.custom.spaceAfterColon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: color: red instead of color:red (also ', ' in selector lists and ' !important').",
+          "order": 27
+        },
+        "cssPowerCompressor.custom.spaceAroundCombinators": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: a > b instead of a>b (selector operators >, +, ~).",
+          "order": 28
+        },
+        "cssPowerCompressor.custom.blankLinesBetweenRules": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Custom layout: blank lines between rules.",
+          "order": 29
+        },
+        "cssPowerCompressor.custom.blankLinesAroundBlocks": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Custom layout: blank lines around sections such as @media blocks.",
+          "order": 30
+        },
+        "cssPowerCompressor.custom.blankLineBeforeComments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Custom layout: a blank line before a comment that follows a rule or block (comments as section headers).",
+          "order": 31
+        },
+        "cssPowerCompressor.custom.commentSpacing": {
+          "type": "string",
+          "enum": [
+            "preserve",
+            "padded"
+          ],
+          "enumDescriptions": [
+            "Keep comment padding as written.",
+            "Normalize to /* text */."
+          ],
+          "default": "preserve",
+          "description": "Custom layout: comment spacing.",
+          "order": 31
+        },
+        "cssPowerCompressor.custom.trailingSemicolon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: keep the ; after the last declaration of a block.",
+          "order": 32
+        },
+        "cssPowerCompressor.custom.finalNewline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Custom layout: end the file with a newline.",
+          "order": 33
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "cssPowerCompressor.welcome",
+        "title": "Get started with CSS Power Compressor",
+        "description": "Minify, optimize and format CSS without leaving the editor.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Find the toolbar button",
+            "description": "Open any .css file. The CSS Power Compressor button appears at the top right of the editor. Click it for every format and compression preset.\n[Open the actions](command:cssPowerCompressor.showMenu)",
+            "media": {
+              "markdown": "media/walkthrough/open.md"
+            }
+          },
+          {
+            "id": "modes",
+            "title": "Format vs. minify",
+            "description": "Formatting changes only whitespace. Minifying also optimizes values and rules. Five layouts are available, including One Rule Per Line and Structured Media Query.",
+            "media": {
+              "markdown": "media/walkthrough/modes.md"
+            }
+          },
+          {
+            "id": "preview",
+            "title": "Preview before applying",
+            "description": "The panel shows the original and the result side by side with the bytes saved. Apply, Cancel, Copy Output or fine-tune every optimization.\n[Open the panel](command:cssPowerCompressor.openPanel)",
+            "media": {
+              "markdown": "media/walkthrough/preview.md"
+            }
+          },
+          {
+            "id": "settings",
+            "title": "Make it yours",
+            "description": "Choose your default preset, comment handling and custom layout. Every change is one undo step, and optimizations are backed up first.\n[Open settings](command:workbench.action.openSettings?%22%40ext%3Acsspowertools.css-power-compressor%22)",
+            "media": {
+              "markdown": "media/walkthrough/settings.md"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "bundle": "esbuild src/extension.ts src/worker.ts --bundle --outdir=dist --external:vscode --format=cjs --platform=node --target=node18 --minify --legal-comments=none",
+    "lint": "eslint src tests media/panel.js",
+    "test:unit": "mocha --timeout 20000 \"out/tests/unit/**/*.test.js\"",
+    "test:browser": "mocha --timeout 60000 \"out/tests/browser/**/*.test.js\"",
+    "test:integration": "node out/tests/integration/runTest.js",
+    "test": "npm run compile && npm run test:unit && npm run bundle && npm run test:integration",
+    "perf": "npm run compile && node --expose-gc out/tests/perf/perf.js",
+    "package": "node scripts/notices.mjs && vsce package --no-dependencies --allow-missing-repository --out dist/",
+    "vscode:prepublish": "npm run bundle"
+  },
+  "dependencies": {
+    "cssnano": "^10.1.1",
+    "postcss": "^8.5.35"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "mocha": "^11.8.0",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

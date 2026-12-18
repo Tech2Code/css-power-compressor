@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="CSS Power Compressor">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.55" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 50 C68 50 64 58 64 72 L64 92 C64 102 58 108 46 108 C58 108 64 114 64 124 L64 144 C64 158 68 166 86 166"/>
+    <path d="M170 50 C188 50 192 58 192 72 L192 92 C192 102 198 108 210 108 C198 108 192 114 192 124 L192 144 C192 158 188 166 170 166"/>
+  </g>
+  <g fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 108 H114 M104 96 L116 108 L104 120"/>
+    <path d="M164 108 H142 M152 96 L140 108 L152 120"/>
+    <path d="M128 92 V124"/>
+  </g>
+  <text x="128" y="221" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="6" fill="#FFFFFF">CSS</text>
+</svg>

@@ -1,0 +1,44 @@
+/* Preview panel. Colors come from the active VS Code theme. */
+:root { --gap: 12px; --radius: 4px; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 16px 16px; color: var(--vscode-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); }
+.topBar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); padding: 12px 0; background: var(--vscode-editor-background); border-bottom: 1px solid var(--vscode-panel-border, transparent); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 15px; font-weight: 600; }
+.brand .fileName { margin: 2px 0 0; font-size: 12px; opacity: 0.8; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 28px; padding: 4px 12px; border: 1px solid var(--vscode-button-border, transparent); border-radius: var(--radius); font: inherit; cursor: pointer; }
+button.primary { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+button.primary:hover { background: var(--vscode-button-hoverBackground); }
+button.secondary { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+button.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap); margin-top: 14px; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+select { min-height: 28px; padding: 2px 6px; color: var(--vscode-dropdown-foreground); background: var(--vscode-dropdown-background); border: 1px solid var(--vscode-dropdown-border, transparent); border-radius: var(--radius); font: inherit; font-weight: normal; }
+.note { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--vscode-textLink-foreground); background: var(--vscode-textBlockQuote-background); font-size: 12px; }
+.note.warning { border-left-color: var(--vscode-editorWarning-foreground); }
+details { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--vscode-panel-border, var(--vscode-widget-border, transparent)); border-radius: var(--radius); }
+details summary { cursor: pointer; font-weight: 600; }
+details.disabled summary::after { content: ' (choose an optimization level to enable)'; font-weight: normal; opacity: 0.8; }
+.toggleGroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); margin-top: 10px; }
+fieldset { margin: 0; padding: 8px 10px; border: 1px solid var(--vscode-widget-border, transparent); border-radius: var(--radius); }
+legend { padding: 0 4px; font-weight: 600; }
+.toggle { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: start; padding: 4px 0; cursor: pointer; }
+.toggle small { grid-column: 2; opacity: 0.75; font-size: 11px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 14px; }
+.stats div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: var(--radius); background: var(--vscode-editorWidget-background); }
+.statLabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.8; }
+.statValue { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.errorBox { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--vscode-inputValidation-errorBorder); border-radius: var(--radius); background: var(--vscode-inputValidation-errorBackground); }
+.notice { min-height: 1em; margin: 8px 0 0; font-size: 12px; opacity: 0.85; }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 8px; }
+.pane { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pane label { font-weight: 600; font-size: 12px; }
+textarea { width: 100%; min-height: 360px; height: 55vh; padding: 8px; resize: vertical; color: var(--vscode-editor-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, transparent)); border-radius: var(--radius); font-family: var(--vscode-editor-font-family); font-size: var(--vscode-editor-font-size); tab-size: 2; }
+@media (max-width: 700px) {
+  .panes { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  textarea { height: 35vh; min-height: 200px; }
+}
