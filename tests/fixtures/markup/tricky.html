@@ -18,6 +18,21 @@ end with nbsp</p>
 <p><button onclick="this.textContent='clicked'; return false">Click</button><input type="text" value="  padded  " disabled></p>
 <noscript><p>Enable JS</p></noscript>
 <div><!-- comment between --><span>x</span><!-- another --><span>y</span></div>
+<style>.poem{white-space:pre-line;color:#333}</style>
+<div class="poem">Roses are red,
+   violets are blue,<div class="poem">nested
+     poem line</div>
+</div>
+<p class="pw">pre-line
+   via existing class</p>
+<p>Inline <span style="white-space:pre">pre  span
+  keeps</span> then normal
+   text joined.</p>
+<p title="a
+multi-line title">Paragraph written
+   over three
+      lines with <b>bold
+   text</b> inside.</p>
 <p>A very long line without any tags at all that keeps going beyond any reasonable print width so that we can be sure no formatter wraps or splits these words onto separate lines ever.</p>
 <div id="out"></div>
 <script>

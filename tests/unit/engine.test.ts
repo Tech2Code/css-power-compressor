@@ -1,5 +1,5 @@
 import assert from 'assert/strict';
-import { ParseError, transform } from '../../src/engine';
+import { ParseError, assertWholeCssStatements, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
 import { BUILT_IN_PRESETS, parseCustomPreset } from '../../src/presets';
 import { run } from './helpers';
@@ -9,6 +9,55 @@ describe('engine', () => {
     await assert.rejects(run('.a { color: red;\n.b { x', 'pretty'), (e: unknown) => e instanceof ParseError && e.line !== undefined);
     await assert.rejects(run('.a { color: red', 'minify', { level: 'advanced' }), ParseError);
     await assert.rejects(run('}', 'pretty'), (e: unknown) => e instanceof ParseError && e.line === 1 && e.column === 1);
+  });
+
+  it('refuses a rule without a selector instead of deleting it (regression: a selection that started after `.poem`)', async () => {
+    const fragment = ' {\n  white-space: pre-line;\n  color: #333;\n}\n\n.code-like {\n  white-space: pre-wrap;\n}';
+    await assert.rejects(run(fragment, 'minify', { level: 'advanced' }), (e: unknown) => e instanceof ParseError && /no selector/.test(e.message) && e.line === 1);
+  });
+
+  describe('a CSS selection must be whole rules or declarations (assertWholeCssStatements)', () => {
+    const css = 'body { margin: 0; }\n\n.poem {\n  white-space: pre-line;\n  color: #333;\n}\n.g {\n  grid-template-areas:\n    "h h"\n    "m s";\n}\n/* note */';
+    const at = (text: string): number => css.indexOf(text);
+    const ok = (s: number, e: number): void => assertWholeCssStatements(css, s, e);
+    it('accepts whole rules, declarations, a last declaration without `;`, and comments around them', () => {
+      ok(at('.poem'), at('}\n.g') + 1);
+      ok(at('white-space'), at('#333;') + 5);
+      ok(at('color'), at('#333') + 4);
+      ok(at('.g'), css.length);
+      ok(at('\n\n.poem'), at('}\n.g') + 1);
+    });
+    it('refuses a start after the selector (the .poem case), inside a selector, or an end inside a value', () => {
+      for (const [s, e] of [[at(' {\n  white'), at('}\n.g') + 1], [at('oem'), at('}\n.g') + 1], [at('grid'), at('areas:') + 6], [at('grid'), at('"h h"') + 5]]) {
+        assert.throws(() => ok(s, e), ParseError, css.slice(s, e));
+      }
+    });
+    it('measures within the bounds of a <style> element', () => {
+      const html = '<style>.a{x:1}</style>';
+      assertWholeCssStatements(html, 7, 14, 7, 14);
+    });
+  });
+
+  it('keeps custom property values as written below Aggressive (regression: Bulma `--x: calc(0.75em - 1px)` became `calc(.75em - 1px)`)', async () => {
+    const css = ':root{--x:calc(0.75em - 1px);--c:#ffffff;--e: ;--imp:1px!important}.a{padding:calc(0.75em - 1px);color:#ffffff}';
+    for (const level of ['conservative', 'standard', 'advanced'] as const) {
+      const out = await run(css, 'minify', { level });
+      assert.match(out, /--x:calc\(0\.75em - 1px\);--c:#ffffff;--e: ;--imp:1px!important/, level);
+    }
+    assert.match(await run(css, 'minify', { level: 'advanced' }), /padding:calc\(\.75em - 1px\);color:#fff/, 'other values are still optimized');
+    assert.match(await run(css, 'minify', { level: 'aggressive' }), /--x:calc\(\.75em - 1px\);--c:#fff/, 'Aggressive optimizes them, as documented');
+  });
+
+  it('a comment inside a value obeys the comment mode and a second run changes nothing (regression: Bootstrap `content: var(--d, "/") /* rtl */`)', async () => {
+    const css = '.a::before{content:var(--d, "/") /* rtl: x */;margin:0 /* c */ 1px}.b /* s */ , .c{color:red}';
+    for (const comments of ['preserveImportant', 'removeAll'] as const) {
+      for (const level of ['none', 'conservative', 'advanced'] as const) {
+        const out = await run(css, 'minify', { level, comments });
+        assert.doesNotMatch(out, /\/\*/, `${comments} ${level}: ${out}`);
+        assert.equal(await run(out, 'minify', { level, comments }), out, `${comments} ${level} is stable`);
+      }
+    }
+    assert.match(await run(css, 'minify', { level: 'conservative', comments: 'preserveAll' }), /\/\* rtl: x \*\//);
   });
 
   it('reports byte sizes in UTF-8', async () => {

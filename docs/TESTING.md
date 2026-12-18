@@ -34,7 +34,8 @@ npm run lint
 - **Fixtures:**
   - `tests/fixtures/markup/site.html`: a realistic page.
   - `tricky.html`: `<pre>` with two leading newlines, glued inline-block elements, labels with inputs, JSON-LD and `text/template` scripts, `onclick`, `<noscript>`, Unicode, `&nbsp;`, and long lines.
-  - `page.ejs`: branches, loops, attributes, `<%%`, `<%_ _%>`, and a script with data.
+  - `page.ejs`: branches, loops, attributes, `<%%`, `<%_ _%>`, `-%>`, text written over several lines, a `white-space: pre-wrap` element, and a script with data.
+  - `tricky.html` also has `.poem` (`white-space: pre-line` from a `<style>` class, nested), an inline `white-space: pre` span, a multi-line `title`, and paragraphs written over several lines.
 - **Variants:** each fixture is rendered as written and after formatting (2 spaces, tabs) and minifying (keep and remove comments). EJS is rendered with the real `ejs` package and two data sets.
 - **Compared at 375 and 1280 px:**
   - `innerText`, which includes the spaces between inline elements;
@@ -45,6 +46,30 @@ npm run lint
 
   Two attribute values are compared differently. The viewport meta content ignores spaces. Inline handlers are compared by clicking.
 - **Also checked:** formatting twice changes nothing. Two sanity tests make sure an added space between glued inline elements, and a change inside `<pre>`, are detected.
+
+## Audit suite (`tests/audit`, `npm run compile && npm run test:audit`; the HTML/EJS part needs Edge or Chrome)
+
+This suite tries every selection, the way the extension processes one. Whatever it accepts must leave the file meaning the same; everything else must be refused.
+
+| Suite | Selections tried | Oracle |
+|---|---|---|
+| CSS (`site.css`, `modern.css`, `audit/sample.css`) | Every line range, plus mid-line starts before, at and after `{` | Production and Format; the `(context, selector, property)` set of the whole sheet must be unchanged |
+| JavaScript (`audit/sample.js`, a program that records its results) | Every line range | Minify and format alone; the program's results must be unchanged |
+| Format Selection (SCSS, Less, JSON, TypeScript, JavaScript) | Every line range | Formatting the whole file afterwards must equal formatting the original |
+| HTML/EJS (`markup/site.html`, `tricky.html`, `page.ejs`) | Every line range | Format Selection and Minify Selection; the page is rendered in a browser (EJS with two data sets) and must not change |
+| Embedded CSS/JS | Every line range inside `<style>` / `<script>` | Computed styles, text and script output unchanged (see below) |
+
+- **Embedded CSS/JS** (`markup/site.html`, `tricky.html`, `workspace/embedded.html`): every line range inside a `<style>` (Production, Pretty, Structured) or a `<script>` (Format, Minify), placed the way `adaptOutput` places it. The page must keep every computed style of every element at 375 and 1280 px, its text, and its script's output.
+
+The suite found every bug in the 2.0.1 "Bug fixes" list that concerns selections.
+
+**Real-world check (manual, before 2.0.1).**
+
+- **CSS:** normalize.css 8, animate.css 4, Bootstrap 5.3 and Bulma 1.0 (downloaded with `npm pack`), each with every layout at level None and at Conservative, Standard and Advanced.
+  - The test page uses each sheet's classes (up to 700) and common elements. Every computed style is compared at two widths.
+  - A second run must not change the output.
+  - It found the custom-property and comment-in-value bugs listed in the 2.0.1 Changelog. After the fixes, the only difference is Bootstrap's striped gradient: `transparent 25%` after a 25% stop becomes `transparent 0`. The computed text differs, but screenshots are identical.
+- **JavaScript:** ejs 7's own `lib/cjs/*.js` were minified and formatted, then used to render templates. The output was identical. Each one also has a unit or integration regression test.
 
 ## Integration tests (`tests/integration`, @vscode/test-electron)
 
@@ -73,6 +98,18 @@ They cover:
   - **EJS:** format and minify keep the tags and the script; the branch template is formatted with no closing tag added.
   - **Other languages:** JSON big numbers; HTML `<pre>`; TypeScript minify refused and format works; Markdown, YAML and SCSS formatting; a plain text file is never changed; the project `.prettierrc` is used.
   - Menus are driven with `quickInput.next` / `quickInput.accept`.
+  - The HTML menu has two Format items (`<pre>` kept, `<pre>` joined).
+  - Format Selection: the Format command with a selection (JavaScript), and right-click Format Selection (HTML). Only the selected lines change.
+  - Minify Selection: in HTML only the selected line is minified (indentation kept); in JavaScript only the selected statement; half a JSON object is refused and nothing changes. The context menu has Minify Selection (selection only, group `1_modification@99`).
+  - Partial selections are refused and change nothing:
+    - Production on CSS selected from after the selector (the `.poem` case);
+    - minify of part of a JavaScript expression inside `<script>`;
+    - Minify Selection of a lone `<div>`;
+    - Format Selection in YAML.
+  - `comments.html`: plain Minify keeps comments under the default `comments.mode`; **Minify — also remove comments** removes the HTML comment, the `/*!` license comment and the `//` comment.
+  - `embedded.html`: Structured Media Query, Minify and the CSS menu run on CSS selected inside `<style>`; Format and Minify run on JavaScript inside `<script>`; Format Selection formats CSS inside `<style>`; only the selected rule (or JavaScript line) is minified; a whole `<style>` selected with its tags gets Structured on its CSS; a whole `<script>` opens the JavaScript menu; a selection that leaves `<style>` changes nothing.
+  - Results are awaited with `until()`, which polls up to 8 s, instead of fixed sleeps.
+  - Undo focuses the editor first. Fixed sleeps made the menu and notification tests flaky.
   - `tests/fixtures/workspace` is excluded from `tsc` and ESLint, because it contains deliberately broken files.
 - The test profile turns off VS Code's chat features (`chat.disableAIFeatures`). Newer builds otherwise open the Chat view at startup; it takes keyboard focus, and `undo` and Format Document then act on the chat input, not the test editor.
 - **Preview panel:**

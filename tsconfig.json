@@ -27,6 +27,7 @@
     "tests"
   ],
   "exclude": [
-    "tests/fixtures/workspace"
+    "tests/fixtures/workspace",
+    "tests/fixtures/audit"
   ]
 }

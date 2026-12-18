@@ -4,6 +4,17 @@ All notable changes to this extension are documented here. The format follows [K
 
 ## [2.0.1] - 2026-12-18
 
+### Added
+
+- **Format Selection for every language:** right-click → Format Selection / Format Selection With…, `Ctrl+K Ctrl+F`, or **Format** with text selected. Only the selected lines change. JavaScript and TypeScript use Prettier's range formatting; the other languages format the selected lines on their own and keep their indentation. HTML and EJS refuse a selection that cuts through a tag, a comment or `<pre>`.
+- **Minify Selection:** right-click → Minify Selection (shown with a selection), or Minify / `Shift+Alt+M` with text selected, minifies only the selection, in CSS, JavaScript, JSON, HTML and EJS. HTML/EJS refuse a selection that cuts through a tag; JavaScript and JSON need complete code. With a selection, the action menu's items say "selection" and work on it.
+- **CSS and JavaScript inside HTML/EJS:**
+  - Any part of the code works, or the whole `<style>`/`<script>` element with its tags; the selection then narrows to the code.
+  - The context menu shows the CSS layouts only when the selection is CSS. This uses the context key `cssPowerCompressor.selectionIn`.
+  - Select CSS inside a `<style>` to run every CSS command on it (presets, Structured Media Query, One Rule Per Line, Minify, preview panel, Format Selection). Select JavaScript inside a `<script>` to format or minify it as JavaScript. The CSS commands appear in the context menu and the Command Palette of HTML/EJS files when text is selected.
+- Action menu item **Minify — also remove comments** for HTML, EJS and JavaScript. It removes every comment for that run, whatever `comments.mode` says. The default `preserveAll` keeps HTML comments.
+- Setting `code.joinPreformattedLines` (default off): also join the lines inside `<pre>` and `<textarea>` when formatting HTML or EJS. This changes what the page shows. EJS tags inside are kept as written.
+
 ### Changed
 
 - **HTML and EJS are formatted with js-beautify,** the engine of VS Code's own HTML formatter, instead of Prettier.
@@ -11,13 +22,23 @@ All notable changes to this extension are documented here. The format follows [K
   - `<pre>` and `<textarea>` keep their text, and `<script>` and `<style>` end without a blank line.
   - EJS tags are still checked to come back unchanged and in order, and no closing tag may be added.
   - Other languages still use Prettier.
+- **Text written over several lines is joined into one line** in every element, in HTML and EJS. Each element and comment keeps its own line, blank lines are removed, and EJS control tags stay on their own lines. The page does not change.
+- **Elements that CSS makes whitespace-sensitive** (`white-space: pre`, `pre-wrap`, `pre-line`, `break-spaces`, from an inline style or a `.class` rule in the file's `<style>`) are kept exactly as written by format and minify.
+- The HTML/EJS action menu has two Format items: one keeps `<pre>` and `<textarea>` as written, and one also joins their lines.
 - An EJS template that opens an element in two `<% if %>` branches is now formatted (without adding a closing tag) instead of being refused.
 - HTML minify writes boolean attributes short (`selected`, not `selected="selected"`).
 
 ### Bug fixes
 
+- **A CSS rule could be deleted** when a selection started after its selector. For example, Production on a selection starting at ` {` of `.poem { … }` turned `.poem {…} .code-like {…}` into `.poem.code-like{…}`. A rule without a selector is now refused instead of silently dropped. A CSS selection must also start and end between rules or declarations; one that ends inside a value (such as `grid-template-areas:` with its strings on the next lines) is refused too.
+- **Part of a JavaScript expression could be minified away:** `1 + 2` picked out of `a * 1 + 2` minified to nothing. A JavaScript selection that is minified or formatted on its own (Minify Selection, or code inside `<script>`) must now be whole statements.
+- **HTML Minify Selection added tags to partial markup** (`<p>a` became `<p>a</p>`, a stray `</p>` became `<p></p>`). A selection whose tags would change is refused, and so is minifying an EJS template that opens an element in two branches.
+- **Custom property values were rewritten below Aggressive**, against what the docs promise. For example, Advanced turned Bulma's `--x: calc(0.75em - 1px)` into `calc(.75em - 1px)`. Only two cssnano plugins have an option to skip them, so the values are now set aside before optimizing and put back after. Aggressive still optimizes them.
+- **A comment inside a value survived "remove all" and vanished on a second run.** For example, Bootstrap's `content: var(--d, "/") /* rtl: … */`. Comments inside values, selectors and at-rule preludes are now dropped whenever comments are not kept, so one run gives the final result.
+- **Format Selection broke YAML and Markdown** (block scalars, lists and code fences cut in two). Format Selection is no longer offered for them; use Format Document.
 - **HTML formatting broke text onto several lines** at the print width (2.0.0 used Prettier for HTML).
 - **EJS minify failed on a literal `<%%`** with a parse error that printed the rest of the document.
+- **EJS `-%>`, `_%>` and `<%_` could render with an extra space** after format or minify, because indentation or a collapsed line break was left where EJS removes whitespace. That whitespace is now removed first, as EJS does, so the rendered output is identical.
 - An HTML minify parse error now names the line and column (with **Go to Error**). If the cause is a bare `<` in text, it says to write `&lt;`.
 
 ### Breaking changes

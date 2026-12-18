@@ -1,0 +1,13 @@
+$primary: #3366ff;
+@mixin center { display: flex; align-items: center; }
+.card {
+  color: $primary;
+  .title {
+    font-weight: bold;
+    &:hover { color: darken($primary, 10%); }
+  }
+  @include center;
+}
+@media (max-width: 600px) {
+  .card { padding: 4px 8px; }
+}

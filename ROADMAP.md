@@ -25,6 +25,32 @@ Decisions that apply to every phase:
 - **HTML and EJS use js-beautify since 2.0.1.** It is the engine of VS Code's own HTML formatter.
   - The user found that Prettier re-wraps HTML text at the print width and splits tags as `</b⏎>`.
   - js-beautify runs with `wrap_line_length: 0`, and with `erb` templating for EJS.
+  - Text joining is done by `src/languages/text.ts`, not by js-beautify. js-beautify's `preserve_newlines: false` also joins EJS control tags onto one line, and it knows nothing about CSS `white-space`. `text.ts` works as follows:
+    - It tokenizes HTML/EJS (tags with attributes, EJS tags, comments, and raw `pre`/`textarea`/`script`/`style` elements).
+    - It joins whitespace that contains a line break inside text into one space, and whitespace alone between tags into one line break.
+    - It never joins next to EJS control tags.
+    - It sets aside elements made whitespace-sensitive by an inline style or a `.class` rule in a `<style>` of the same file, replacing each with an empty element of the same name so the layout stays block or inline.
+  - `applyEjsWhitespaceControl` (`ejs.ts`) applies EJS's own whitespace rules first (`<%_`, `_%>`, `-%>`, checked against the ejs source). Without that, the formatter's indentation and the minifier's collapsed spaces showed up in the output.
+  - The browser render tests found every one of these cases.
+- **Deep audit (2.0.1).** It was started because Production on a selection that began after `.poem` deleted that rule.
+  - Sweeps over every selection (`tests/audit`, `npm run test:audit`) found five bug classes, all fixed with regression tests:
+    1. a rule without a selector was dropped;
+    2. a CSS value was cut in two;
+    3. a JS sub-expression was minified away;
+    4. the HTML minifier added tags to partial markup;
+    5. YAML and Markdown were broken by Format Selection.
+  - The rule now: a selection must be complete code.
+  - A real-world pass found two more bugs, both fixed with regression tests. Bootstrap, Bulma, normalize.css and animate.css were checked in a browser at every level, and ejs's own JS was minified and formatted.
+    1. Advanced rewrote custom property values.
+    2. A comment inside a value survived "remove all". That means whole CSS rules or declarations, whole JS statements and whole HTML elements; YAML and Markdown have no Format Selection.
+- **Format Selection (2.0.1):** `formatLines()` in `src/languages/index.ts`.
+  - JS and TS use Prettier's `rangeStart`/`rangeEnd`. The other languages use a fragment: remove the common indentation, format, put the indentation back. HTML/EJS lines inside protected spans are never re-indented.
+  - Measured: Prettier's range has no effect for SCSS, YAML and Markdown, and it formats the whole file for JSON. That is why those use fragments.
+- **Embedded CSS/JS (2.0.1):** `embeddedAt()` in `text.ts` finds a selection inside `<style>` or a JavaScript `<script>`.
+  - `activeCssEditor()` accepts such CSS, so every CSS command works on it.
+  - `runCode` sends such JavaScript to Prettier or terser, with the selection's indentation.
+  - Known limit: output with a multi-line template literal is not re-indented.
+  - The user asked for both behaviours for `<pre>` and `<textarea>`, so `code.joinPreformattedLines` (default off) joins those lines too, knowing it changes the page.
 - Prettier lives in a separate bundle, `dist/languages/index.js`, loaded on first use. It is about 3 MB and takes ~220 ms to load, so CSS-only sessions never load it.
 - Files above `performance.largeFileThresholdKB` run in the existing worker thread, with Cancel.
 - Options are applied in this order, later ones winning:
@@ -59,7 +85,7 @@ Decisions that apply to every phase:
   - `tests/unit/languages.test.ts` (30), and code jobs in `tests/unit/worker.test.ts`.
   - 9 new integration tests.
   - `tests/integration/checklist.test.ts` automates the manual release checklist on `tests/fixtures/workspace`, including the menus and the diff Apply / Discard.
-  - Last full run (2.0.1): 119 unit, 51 integration and 40 browser tests passing (26 CSS rendering, 14 HTML/EJS rendering); lint and `tsc` clean.
+  - Last full run (2.0.1): 150 unit, 73 integration, 41 browser and 16 audit tests passing (browser: 26 CSS, 15 HTML/EJS rendering; audit: every selection of the fixtures, 0 bugs); lint and `tsc` clean.
 - **Package:** `dist/css-power-compressor-2.0.0.vsix`, about 1.4 MB (1.1.2 was about 0.5 MB).
 - **Measured speed** (Node, this machine):
 

@@ -1,7 +1,9 @@
 import assert from 'assert/strict';
+import { render as renderEjs } from 'ejs';
 import { isParseError } from '../../src/errors';
 import { ejsTags } from '../../src/languages/ejs';
-import { formatCode, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
+import { embeddedAt, tagSignature } from '../../src/languages/text';
+import { assertWholeStatements, formatCode, formatLines, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
 const located = (line: number) => (e: unknown) => isParseError(e) && e.line === line;
@@ -47,6 +49,54 @@ describe('languages', () => {
       const out = await formatCode('<div><pre>  a\n   b</pre><textarea> x\n  y</textarea><style>.a{color:red}</style><script>var a=1</script></div>', 'html', opts);
       assert.ok(out.includes('<pre>  a\n   b</pre>') && out.includes('<textarea> x\n  y</textarea>'), out);
       assert.ok(out.includes('  <style>\n    .a {\n      color: red\n    }\n  </style>\n  <script>\n    var a = 1\n  </script>\n'), out);
+    });
+
+    it('HTML joins text written over several lines and drops blank lines between elements; scripts keep one', async () => {
+      const src = '<main>\n<p>This paragraph\n   was written\n      across lines.</p>\n\n\n<p>c</p>\n<script>\nvar a = 1;\n\n\nfunction f(){}\n</script>\n</main>\n';
+      assert.equal(await formatCode(src, 'html', opts), '<main>\n  <p>This paragraph was written across lines.</p>\n  <p>c</p>\n  <script>\n    var a = 1;\n\n    function f() {}\n  </script>\n</main>\n');
+    });
+
+    it('joins text in every text element (div, span, li, h1, a, button, td)', async () => {
+      const src = '<div>Some text\n   continues <span>inline\n  span</span>\n and more.</div>\n<li>item\n text</li>\n<h1>Title\n here</h1>\n<a href="#">link\n text</a>\n<button>Click\n me</button>\n<table><tr><td>cell\n text</td></tr></table>\n';
+      const out = await formatCode(src, 'html', opts);
+      for (const line of ['<div>Some text continues <span>inline span</span> and more.</div>', '<li>item text</li>', '<h1>Title here</h1>', '<a href="#">link text</a>', '<button>Click me</button>', '<td>cell text</td>']) assert.ok(out.includes(line), `${line}\n---\n${out}`);
+    });
+
+    it('keeps elements that CSS makes whitespace-sensitive, from an inline style or a <style> class, nested too', async () => {
+      const poem = '<div class="poem">Line one\n   Line two<div class="poem">inner\n x</div>\n</div>';
+      const wrap = '<p style="white-space: pre-wrap">  a\n    b</p>';
+      const span = '<span style=\'white-space:pre\'>x\n  y</span>';
+      const out = await formatCode(`<style>.other, .poem { color: red; white-space: pre-line }</style>\n${poem}\n${wrap}\n<p>in ${span} out\n text</p>\n`, 'html', opts);
+      assert.ok(out.includes(poem) && out.includes(wrap) && out.includes(`<p>in ${span} out text</p>`), out);
+    });
+
+    it('keeps each element and comment on its own line (whitespace alone between tags becomes one line break)', async () => {
+      const out = await formatCode('<table><tr><td>a</td></tr></table>\n<button>b</button>\n\n\n<!-- note -->\n<p>c</p>\n', 'html', opts);
+      assert.equal(out, '<table>\n  <tr>\n    <td>a</td>\n  </tr>\n</table>\n<button>b</button>\n<!-- note -->\n<p>c</p>\n');
+    });
+
+    it('never joins inside a tag, a comment or an attribute value', async () => {
+      const src = '<p title="multi\nline" data-x=\'a\n b\'>t\n x</p>\n<!-- a\n   comment -->\n';
+      const out = await formatCode(src, 'html', opts);
+      assert.ok(out.includes('<p title="multi\nline" data-x=\'a\n b\'>t x</p>') && out.includes('<!-- a\n   comment -->'), out);
+    });
+
+    it('leaves <pre> and <textarea> lines alone by default, and joins them with joinPreformattedLines', async () => {
+      const src = '<div>\n<pre>  this   spacing\n     must stay</pre>\n<textarea>\n  keep\n  this too</textarea>\n</div>\n';
+      const kept = await formatCode(src, 'html', opts);
+      assert.ok(kept.includes('<pre>  this   spacing\n     must stay</pre>') && kept.includes('<textarea>\n  keep\n  this too</textarea>'), kept);
+      const joined = await formatCode(src, 'html', { ...opts, joinPreformattedLines: true });
+      assert.ok(joined.includes('<pre>  this   spacing must stay</pre>') && joined.includes('<textarea>  keep this too</textarea>'), joined);
+    });
+
+    it('joinPreformattedLines keeps EJS tags inside <pre> exactly, even multi-line ones', async () => {
+      const tag = '<% if (a) {\n  b() } %>';
+      const out = await formatCode(`<pre>one\n  ${tag}\n two <%= x %></pre>\n`, 'ejs', { ...opts, joinPreformattedLines: true });
+      assert.ok(out.includes(`<pre>one ${tag} two <%= x %></pre>`), out);
+    });
+
+    it('is not passed to Prettier for other languages', async () => {
+      assert.equal(await formatCode('const a=1', 'javascript', { ...opts, joinPreformattedLines: true }), 'const a = 1;\n');
     });
 
     it('follows tabs, print width and quote options', async () => {
@@ -110,6 +160,18 @@ describe('languages', () => {
       await assert.rejects(formatCode('<p>\n<%= name </p>', 'ejs', opts), located(2));
     });
 
+    it('joins text written over several lines, keeps each control tag on its own line', async () => {
+      const src = '<div>\n<p>This paragraph\n   was written <%= name %>\n  end.</p>\n<% if (a) { %>\n<span>x\n y</span>\n<% } %>\n</div>\n';
+      assert.equal(await formatCode(src, 'ejs', opts), '<div>\n  <p>This paragraph was written <%= name %> end.</p>\n  <% if (a) { %>\n  <span>x y</span>\n  <% } %>\n</div>\n');
+    });
+
+    it('-%>, _%> and <%_ render exactly as before after format and minify (EJS drops that whitespace itself)', async () => {
+      const src = '<div>\n<p>trim <%= x -%>\nafter, slurp   <%_ if (true) { _%>   \n  kept<%_ } _%>\nend</p>\n<% [1, 2].forEach(function (i) { -%>\n<span><%= i %></span>\n<% }) -%>\n</div>\n';
+      const render = (t: string): string => renderEjs(t, { x: 'X' });
+      for (const out of [await formatCode(src, 'ejs', opts), await minifyCode(src, 'ejs', 'removeAll')]) assert.equal(render(out).replace(/\s+/g, ' '), render(src).replace(/\s+/g, ' '), out);
+      assert.match(render(await formatCode(src, 'ejs', opts)), /trim Xafter, slurp\s+keptend/);
+    });
+
     it('keeps HTML comments that contain EJS as written', async () => {
       const comment = '<!-- old: <% if (a) { %> x <% } %>\n   -->';
       assert.ok((await formatCode(`<div>\n${comment}\n<p>x</p>\n</div>\n`, 'ejs', opts)).includes(comment));
@@ -118,6 +180,86 @@ describe('languages', () => {
     it('does not mistake document text for a placeholder', async () => {
       const src = '<p>ejsph0x <%= a %></p>\n';
       assert.equal(await formatCode(src, 'ejs', opts), src);
+    });
+  });
+
+  describe('Format Selection (formatLines)', () => {
+    it('JavaScript: Prettier formats only the selected statement', async () => {
+      assert.deepEqual(await formatLines('const a={x:1}\nconst b={y:2}\nconst c={z:3}\n', 'javascript', opts, 1, 1), { from: 1, to: 1, text: 'const b = { y: 2 };' });
+    });
+
+    it('SCSS: the selected lines are formatted and keep their indentation', async () => {
+      assert.deepEqual(await formatLines('.a{color:red}\n  .b{color:blue}\n.c{color:green}\n', 'scss', opts, 1, 1), { from: 1, to: 1, text: '  .b {\n    color: blue;\n  }' });
+    });
+
+    it('YAML and Markdown refuse: lines formatted alone can change what the file means (an audit sweep broke both)', async () => {
+      await assert.rejects(formatLines('notes: |\n  keep these\n    lines\n', 'yaml', opts, 1, 2), /not available for YAML/);
+      await assert.rejects(formatLines('*  a\n*  b\n', 'markdown', opts, 0, 0), /not available for Markdown/);
+    });
+
+    it('JSON: a complete value works; half an object is refused with a hint and its line', async () => {
+      assert.deepEqual(await formatLines('{\n  "b":\n    {"y":2,"z":[1,2]}\n}', 'json', opts, 2, 2), { from: 2, to: 2, text: '    { "y": 2, "z": [1, 2] }' });
+      await assert.rejects(formatLines('{"a":1,\n"b":{"y":2},\n"c":3}', 'json', opts, 1, 1), (e: unknown) => isParseError(e) && /Select complete code/.test(e.message));
+    });
+
+    it('HTML: joins text, never re-indents a <pre> line, refuses a selection that cuts through <pre>', async () => {
+      assert.deepEqual(await formatLines('<div>\n    <p>Some\n  text</p>\n    <pre>  x\n y</pre>\n</div>', 'html', opts, 1, 4), { from: 1, to: 4, text: '    <p>Some text</p>\n    <pre>  x\n y</pre>' });
+      await assert.rejects(formatLines('<div>\n<pre>a\nb\nc</pre>\n</div>', 'html', opts, 2, 2), /starts or ends inside/);
+    });
+
+    it('HTML: a class from the document\'s <style> keeps its element even though the selection has no <style>', async () => {
+      const doc = '<style>.poem{white-space:pre-line}</style>\n<div>\n  <p class="poem">a\n     b</p>\n</div>';
+      assert.equal(await formatLines(doc, 'html', opts, 2, 3), undefined);
+    });
+
+    it('EJS: control tags keep their lines, output tags join the text', async () => {
+      assert.deepEqual(await formatLines('<ul>\n  <% items.forEach(function(i){ %>\n    <li>a\n  <%= i %></li>\n  <% }) %>\n</ul>', 'ejs', opts, 1, 4), { from: 1, to: 4, text: '  <% items.forEach(function(i){ %>\n  <li>a <%= i %></li>\n  <% }) %>' });
+    });
+
+    it('returns undefined when the selection is already formatted', async () => {
+      assert.equal(await formatLines('const a = 1;\nconst b = 2;\n', 'javascript', opts, 0, 0), undefined);
+      assert.equal(await formatLines('<div>\n  <p>x</p>\n</div>\n', 'html', opts, 1, 1), undefined);
+    });
+  });
+
+  describe('embedded CSS and JavaScript (embeddedAt)', () => {
+    const doc = '<style>\n.a{x:1}\n</style>\n<p>t</p>\n<script>\nvar a=1\n</script>\n<script type="application/json">{"a":1}</script>\n<script type="module">\nlet m=1\n</script>';
+    const at = (needle: string): [number, number] => [doc.indexOf(needle), doc.indexOf(needle) + needle.length];
+    it('finds CSS inside <style> and JavaScript inside a script', () => {
+      assert.equal(embeddedAt(doc, ...at('.a{x:1}'), false), 'css');
+      assert.equal(embeddedAt(doc, ...at('var a=1'), false), 'js');
+      assert.equal(embeddedAt(doc, ...at('let m=1'), false), 'js');
+    });
+    it('ignores JSON and template scripts, text outside, and selections that leave the element', () => {
+      assert.equal(embeddedAt(doc, ...at('{"a":1}'), false), undefined);
+      assert.equal(embeddedAt(doc, ...at('<p>t</p>'), false), undefined);
+      assert.equal(embeddedAt(doc, doc.indexOf('.a{'), doc.indexOf('<p>'), false), undefined);
+      assert.equal(embeddedAt(doc, ...at('<style>\n.a'), false), undefined);
+    });
+  });
+
+  describe('a JavaScript selection must be whole statements (assertWholeStatements)', () => {
+    const code = 'const t = a *\n  1 + 2;\nfunction f() {\n  if (x) { y(); z(); }\n  return 1;\n}\n// c\nfoo();\nbar();';
+    const range = (from: string, to: string): [number, number] => [code.indexOf(from), code.indexOf(to) + to.length];
+    it('accepts whole statements of one list, with comments around them', async () => {
+      for (const [from, to] of [['const t', '2;'], ['y();', 'z();'], ['if (x)', 'return 1;'], ['// c', 'bar();']]) await assertWholeStatements(code, ...range(from, to));
+    });
+    it('refuses part of an expression (regression: `1 + 2` minified to nothing), half a function, or two lists', async () => {
+      assert.equal(await minifyCode('1 + 2', 'javascript', 'removeAll'), '', 'why the check exists');
+      for (const [from, to] of [['1 + 2', '1 + 2;'], ['function f', 'return 1;'], ['z();', 'return 1;']]) await assert.rejects(assertWholeStatements(code, ...range(from, to)), /whole statements/);
+    });
+    it('refuses when the surrounding code does not parse', async () => {
+      await assert.rejects(assertWholeStatements('var a = <%= x %>;', 0, 5), /does not parse/);
+    });
+  });
+
+  describe('tags added by the HTML minifier (tagSignature)', () => {
+    it('the minifier completes partial markup, which tagSignature detects', async () => {
+      for (const part of ['<p>a', '</p>\n<p>b</p>', '<ul><li>x']) assert.notEqual(tagSignature(await minifyCode(part, 'html', 'preserveAll'), false), tagSignature(part, false), part);
+      assert.equal(tagSignature(await minifyCode('<p>a</p>\n<p>b</p>', 'html', 'preserveAll'), false), tagSignature('<p>a</p>\n<p>b</p>', false));
+    });
+    it('EJS: minifying a template whose element opens in two branches is refused, not completed', async () => {
+      await assert.rejects(minifyCode('<% if (a) { %><div class="a"><% } else { %><div class="b"><% } %>\n<p>x</p>\n</div>\n', 'ejs', 'removeAll'), /add closing tags/);
     });
   });
 

@@ -28,6 +28,34 @@ export function ejsTags(source: string): EjsTag[] {
   }
 }
 
+/**
+ * Removes the whitespace that EJS itself removes, as its source does (ejs 3–7): spaces and tabs
+ * before `<%_` and after `_%>`, then one line break after `-%>` and `_%>`. The rendered output
+ * does not change, and no whitespace is left there for a formatter's indentation or a minifier's
+ * collapsing to turn into a visible space.
+ */
+export function applyEjsWhitespaceControl(source: string): string {
+  let out = '';
+  let at = 0;
+  let trimNext = false;
+  // After `_%>`, indentation on the next line is output only because the line break shields it from
+  // `_%>`'s own space slurping: removing that line break would make EJS drop the indentation too.
+  const trim = (text: string, afterSlurp: boolean): string => (afterSlurp && /^(?:\r\n|\r|\n)[ \t]/.test(text) ? text : text.replace(/^(?:\r\n|\r|\n)/, ''));
+  let afterSlurp = false;
+  for (const tag of ejsTags(source)) {
+    let text = source.slice(at, tag.start);
+    if (trimNext) text = trim(text, afterSlurp);
+    if (tag.text.startsWith('<%_')) text = text.replace(/[ \t]*$/, '');
+    out += text + tag.text;
+    at = tag.start + tag.text.length;
+    if (tag.text.endsWith('_%>')) at += /^[ \t]*/.exec(source.slice(at))?.[0].length ?? 0;
+    trimNext = /[-_]%>$/.test(tag.text);
+    afterSlurp = tag.text.endsWith('_%>');
+  }
+  const rest = source.slice(at);
+  return out + (trimNext ? trim(rest, afterSlurp) : rest);
+}
+
 /** Every EJS tag of `before`, unchanged and in order, must be in `output`. */
 export function assertSameEjsTags(before: readonly EjsTag[], output: string): void {
   const after = ejsTags(output);

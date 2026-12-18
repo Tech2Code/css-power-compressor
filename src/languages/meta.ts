@@ -38,6 +38,8 @@ export interface CodeFormatOptions {
   jsxSingleQuote?: boolean;
   bracketSameLine?: boolean;
   singleAttributePerLine?: boolean;
+  /** HTML/EJS only, not a Prettier option: join the lines inside <pre> and <textarea> (changes what the page shows). */
+  joinPreformattedLines?: boolean;
 }
 
 export const PRETTIER_OPTION_KEYS: readonly (keyof CodeFormatOptions)[] = [

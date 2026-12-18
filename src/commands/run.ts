@@ -1,7 +1,9 @@
 import * as vscode from 'vscode';
-import { transform } from '../engine';
+import { assertWholeCssStatements, transform } from '../engine';
 import { isParseError } from '../errors';
-import { backupEnabled, buildOptions, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, presetLevel, previewBeforeApply, type Indentation } from '../config/settings';
+import { backupEnabled, buildOptions, formatMode, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, presetLevel, previewBeforeApply, type Indentation } from '../config/settings';
+import { languageFor } from '../languages/meta';
+import { embeddedAt, embeddedElementAt, embeddedElementHolding } from '../languages/text';
 import type { Preset, TransformResult } from '../types';
 import { writeBackup } from '../utils/backup';
 import { runInWorker } from '../utils/workerRun';
@@ -22,17 +24,81 @@ export interface Target {
   baseIndent: string;
 }
 
+/** 'css' or 'js' when `range` (not empty) lies inside a <style> or JavaScript <script> of an HTML or EJS document. */
+export function embeddedIn(document: vscode.TextDocument, range: vscode.Range): 'css' | 'js' | undefined {
+  const language = languageFor(document.languageId, document.fileName);
+  if ((language !== 'html' && language !== 'ejs') || range.isEmpty) return undefined;
+  return embeddedAt(document.getText(), document.offsetAt(range.start), document.offsetAt(range.end), language === 'ejs');
+}
+
+/** The <style> or JavaScript <script> that a selection in an HTML/EJS file covers whole, start and end tags included. */
+function wholeElement(document: vscode.TextDocument, range: vscode.Range): ReturnType<typeof embeddedElementAt> {
+  const language = languageFor(document.languageId, document.fileName);
+  if ((language !== 'html' && language !== 'ejs') || range.isEmpty) return undefined;
+  return embeddedElementAt(document.getText(), document.offsetAt(range.start), document.offsetAt(range.end), language === 'ejs');
+}
+
+/** 'css' or 'js' for code selected inside a <style> or <script>, or for a whole such element selected with its tags. */
+export function selectionLanguage(document: vscode.TextDocument, range: vscode.Range): 'css' | 'js' | undefined {
+  return embeddedIn(document, range) ?? wholeElement(document, range)?.kind;
+}
+
+/**
+ * A selection that covers a whole <style> or <script> element, tags included, is narrowed to the
+ * lines between the tags, so the CSS or JavaScript commands work on that code (and the user sees what).
+ */
+export function narrowToEmbedded(editor: vscode.TextEditor): void {
+  const element = wholeElement(editor.document, editor.selection);
+  if (!element) return;
+  const text = editor.document.getText();
+  let from = element.from;
+  let to = element.to;
+  // Whole lines: skip the line break after the start tag, stop before the end tag's own line.
+  from += /^\r?\n/.exec(text.slice(from, to))?.[0].length ?? 0;
+  to -= /\r?\n[ \t]*$/.exec(text.slice(from, to))?.[0].length ?? 0;
+  if (to <= from) return; // nothing between the tags
+  editor.selection = new vscode.Selection(editor.document.positionAt(from), editor.document.positionAt(to));
+}
+
+/** The active editor when it holds CSS: a CSS file, or CSS selected inside a <style> of an HTML or EJS file. */
 export function activeCssEditor(): vscode.TextEditor | undefined {
   const editor = vscode.window.activeTextEditor;
   if (!editor) {
     void vscode.window.showInformationMessage('CSS Power Compressor: open a CSS file first.');
     return undefined;
   }
-  if (editor.document.languageId !== 'css') {
-    void vscode.window.showWarningMessage(`CSS Power Compressor: this command uses the CSS layouts and works on CSS files; this file is ${editor.document.languageId}. Use Format or Minify from the action menu instead.`);
+  narrowToEmbedded(editor);
+  if (editor.document.languageId !== 'css' && embeddedIn(editor.document, editor.selection) !== 'css') {
+    void vscode.window.showWarningMessage(`CSS Power Compressor: this command uses the CSS layouts. It works on CSS files, and on CSS you select inside a <style> element of an HTML or EJS file; this file is ${editor.document.languageId}. Use Format or Minify from the action menu instead.`);
     return undefined;
   }
   return editor;
+}
+
+/** A selected part of CSS (in a CSS file, or in a <style>) must be whole rules or declarations; throws otherwise. */
+function checkCssSelection(target: Target): void {
+  if (!target.isSelection) return;
+  const document = target.document;
+  const text = document.getText();
+  const [start, end] = [document.offsetAt(target.range.start), document.offsetAt(target.range.end)];
+  const language = languageFor(document.languageId, document.fileName);
+  const style = language === 'html' || language === 'ejs' ? embeddedElementHolding(text, start, end, language === 'ejs') : undefined;
+  assertWholeCssStatements(text, start, end, style?.from ?? 0, style?.to ?? text.length);
+}
+
+/** Format Document/Selection with the CSS engine: layout only, never optimization. */
+export async function cssFormatEdits(document: vscode.TextDocument, range: vscode.Range | undefined, options: vscode.FormattingOptions): Promise<vscode.TextEdit[]> {
+  const target: Target = range ? targetFor(document, range) : { document, range: fullRange(document), isSelection: false, baseIndent: '' };
+  const preset: Preset = { id: 'format', label: 'Format', description: '', mode: formatMode(), level: 'none', comments: 'preserveAll', builtIn: true };
+  const original = document.getText(target.range);
+  try {
+    checkCssSelection(target);
+    const result = await transform(original, buildOptions(preset, document, { tabSize: options.tabSize, insertSpaces: options.insertSpaces }));
+    return [vscode.TextEdit.replace(target.range, adaptOutput(result.output, target, original))];
+  } catch (error) {
+    reportError(error, target);
+    return [];
+  }
 }
 
 export function fullRange(document: vscode.TextDocument): vscode.Range {
@@ -92,6 +158,7 @@ export function reportError(error: unknown, target: Target, language = 'CSS'): v
 export async function compute(target: Target, preset: Preset, indentation: Indentation): Promise<{ result: TransformResult; text: string; version: number } | undefined> {
   const version = target.document.version;
   const original = target.document.getText(target.range);
+  checkCssSelection(target);
   const options = buildOptions(preset, target.document, indentation);
   const done = (result: TransformResult): { result: TransformResult; text: string; version: number } => ({ result, text: adaptOutput(result.output, target, original), version });
   const size = Buffer.byteLength(original, 'utf8');

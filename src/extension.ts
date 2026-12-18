@@ -1,12 +1,9 @@
 import * as vscode from 'vscode';
 import { activeCodeEditor, registerCodeFormatting, runCode, setLanguagesScript, showCodeMenu } from './commands/code';
+import { activeCssEditor, cssFormatEdits, embeddedIn, executePreset, selectionLanguage, setWorkerScript, type Target } from './commands/run';
 import {
-  activeCssEditor, adaptOutput, executePreset, fullRange, reportError, setWorkerScript, targetFor, type Target,
-} from './commands/run';
-import {
-  customPresets, defaultPreset, findPreset, formatMode, optimizationLevel, restoreDefaults, saveCustomPresets, showReleaseNotes, buildOptions,
+  customPresets, defaultPreset, findPreset, formatMode, optimizationLevel, restoreDefaults, saveCustomPresets, showReleaseNotes,
 } from './config/settings';
-import { transform } from './engine';
 import { BUILT_IN_PRESETS } from './presets';
 import type { Preset } from './types';
 import { PreviewPanel } from './ui/panel';
@@ -35,20 +32,6 @@ const builtIn = (id: string): Preset => {
   return preset;
 };
 
-/** Formatting through VS Code's Format Document/Selection: layout only, never optimization. */
-async function formatEdits(document: vscode.TextDocument, range: vscode.Range | undefined, options: vscode.FormattingOptions): Promise<vscode.TextEdit[]> {
-  const target: Target = range ? targetFor(document, range) : { document, range: fullRange(document), isSelection: false, baseIndent: '' };
-  const preset: Preset = { id: 'format', label: 'Format', description: '', mode: formatMode(), level: 'none', comments: 'preserveAll', builtIn: true };
-  const original = document.getText(target.range);
-  try {
-    const result = await transform(original, buildOptions(preset, document, { tabSize: options.tabSize, insertSpaces: options.insertSpaces }));
-    return [vscode.TextEdit.replace(target.range, adaptOutput(result.output, target, original))];
-  } catch (error) {
-    reportError(error, target);
-    return [];
-  }
-}
-
 export function activate(context: vscode.ExtensionContext): ExtensionApi {
   setWorkerScript(vscode.Uri.joinPath(context.extensionUri, 'dist', 'worker.js').fsPath);
   setLanguagesScript(vscode.Uri.joinPath(context.extensionUri, 'dist', 'languages', 'index.js').fsPath);
@@ -60,20 +43,28 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
     context.subscriptions.push(vscode.commands.registerCommand(`cssPowerCompressor.${id}`, handler));
   };
 
-  // Minify and Format follow the file: the CSS engine for CSS, Prettier and the minifiers for the rest.
-  register('minify', () => {
+  // Minify and Format follow the file: the CSS engine for CSS (also CSS selected inside a <style>),
+  // Prettier and the minifiers for the rest (runCode handles JavaScript selected inside a <script>).
+  const codeOutsideStyle = (): ReturnType<typeof activeCodeEditor> => {
     const code = activeCodeEditor();
+    return code && embeddedIn(code.editor.document, code.editor.selection) !== 'css' ? code : undefined;
+  };
+  const minify = (): Promise<boolean> => {
+    const code = codeOutsideStyle();
     return code ? runCode(context, code.editor, code.language, 'minify') : run({ id: 'minify', label: 'Minify CSS', description: '', mode: 'minify', level: optimizationLevel(), builtIn: true });
-  });
+  };
+  register('minify', minify);
+  // The context-menu item next to Format Selection; Minify itself also works on a selection.
+  register('minifySelection', minify);
   register('format', () => {
-    const code = activeCodeEditor();
+    const code = codeOutsideStyle();
     return code ? runCode(context, code.editor, code.language, 'format') : run({ id: 'format', label: 'Format CSS', description: '', mode: formatMode(), level: 'none', builtIn: true });
   });
   register('oneRulePerLine', () => run(builtIn('oneRulePerLine')));
   register('structured', () => run(builtIn('structured')));
   register('customFormat', () => run({ id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', builtIn: true }));
   register('compressWithPreset', () => run(defaultPreset()));
-  register('preview', () => (activeCodeEditor() ? showMenu() : run(defaultPreset(), true)));
+  register('preview', () => (codeOutsideStyle() ? showMenu() : run(defaultPreset(), true)));
   register('openPanel', () => run(defaultPreset(), true));
   register('applyPreset', (id: unknown) => {
     const preset = typeof id === 'string' ? findPreset(id) : undefined;
@@ -86,14 +77,31 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
   register('openBackup', () => openBackup(context));
 
   context.subscriptions.push(
-    vscode.languages.registerDocumentFormattingEditProvider('css', { provideDocumentFormattingEdits: (doc, options) => formatEdits(doc, undefined, options) }),
-    vscode.languages.registerDocumentRangeFormattingEditProvider('css', { provideDocumentRangeFormattingEdits: (doc, range, options) => formatEdits(doc, range, options) }),
+    vscode.languages.registerDocumentFormattingEditProvider('css', { provideDocumentFormattingEdits: (doc, options) => cssFormatEdits(doc, undefined, options) }),
+    vscode.languages.registerDocumentRangeFormattingEditProvider('css', { provideDocumentRangeFormattingEdits: (doc, range, options) => cssFormatEdits(doc, range, options) }),
   );
   registerCodeFormatting(context);
 
+  // Menus cannot see where a selection is: this context key tells them whether it is CSS (in a
+  // <style>) or JavaScript (in a <script>), so the CSS layouts show only for CSS.
+  let selectionTimer: ReturnType<typeof setTimeout> | undefined;
+  const updateSelectionContext = (): void => {
+    clearTimeout(selectionTimer);
+    selectionTimer = setTimeout(() => {
+      const editor = vscode.window.activeTextEditor;
+      void vscode.commands.executeCommand('setContext', 'cssPowerCompressor.selectionIn', (editor && selectionLanguage(editor.document, editor.selection)) ?? '');
+    }, 100);
+  };
+  context.subscriptions.push(
+    vscode.window.onDidChangeTextEditorSelection(updateSelectionContext),
+    vscode.window.onDidChangeActiveTextEditor(updateSelectionContext),
+    { dispose: () => clearTimeout(selectionTimer) },
+  );
+
   async function showMenu(): Promise<void> {
-    const code = activeCodeEditor();
-    if (code) return showCodeMenu(context, code.editor, code.language);
+    // CSS selected inside a <style> gets the CSS menu; JavaScript selected inside a <script> the JavaScript one.
+    const code = codeOutsideStyle();
+    if (code) return showCodeMenu(context, code.editor, embeddedIn(code.editor.document, code.editor.selection) === 'js' ? 'javascript' : code.language);
     if (!activeCssEditor()) return;
     type Item = vscode.QuickPickItem & { preset?: Preset; action?: () => unknown };
     const previewButton: vscode.QuickInputButton = { iconPath: new vscode.ThemeIcon('eye'), tooltip: 'Preview before applying' };

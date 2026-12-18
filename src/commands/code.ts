@@ -2,8 +2,9 @@ import * as vscode from 'vscode';
 import { backupEnabled, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, previewBeforeApply, SECTION, type Indentation } from '../config/settings';
 import { LANGUAGES, PRETTIER_OPTION_KEYS, languageFor, type CodeFormatOptions, type CodeLanguage } from '../languages/meta';
 import type { CommentMode } from '../types';
+import { embeddedElementHolding, preClasses, protectedSpans, tagSignature } from '../languages/text';
 import { runCodeInWorker, type Cancellation, type CodeJob } from '../utils/workerRun';
-import { adaptOutput, applyText, describeSavings, formatBytes, fullRange, reportError, workerScriptPath, type Target } from './run';
+import { adaptOutput, applyText, cssFormatEdits, describeSavings, embeddedIn, narrowToEmbedded, formatBytes, fullRange, reportError, targetFor, workerScriptPath, type Target } from './run';
 
 export type CodeAction = 'format' | 'minify';
 
@@ -24,6 +25,7 @@ export const codeLanguageOf = (document: vscode.TextDocument): CodeLanguage | un
 /** The active editor when it holds a language this module handles (anything but plain CSS). */
 export function activeCodeEditor(): { editor: vscode.TextEditor; language: CodeLanguage } | undefined {
   const editor = vscode.window.activeTextEditor;
+  if (editor) narrowToEmbedded(editor);
   const language = editor && codeLanguageOf(editor.document);
   return editor && language ? { editor, language } : undefined;
 }
@@ -76,6 +78,7 @@ export async function codeFormatOptions(document: vscode.TextDocument, indentati
     singleQuote: c.get<boolean>('code.singleQuote', false),
     semi: c.get<boolean>('code.semi', true),
     trailingComma: c.get<'all' | 'es5' | 'none'>('code.trailingComma', 'all'),
+    joinPreformattedLines: c.get<boolean>('code.joinPreformattedLines', false),
   };
   return c.get<boolean>('code.useProjectPrettierConfig', true) ? { ...options, ...(await projectPrettierConfig(document.uri)) } : options;
 }
@@ -98,13 +101,16 @@ async function transformCode(job: CodeJob, token?: Cancellation): Promise<string
 
 const wholeFile = (document: vscode.TextDocument): Target => ({ document, range: fullRange(document), isSelection: false, baseIndent: '' });
 
-async function makeJob(document: vscode.TextDocument, language: CodeLanguage, action: CodeAction, indentation: Indentation): Promise<CodeJob> {
+/** `joinPre` overrides code.joinPreformattedLines for one run (the two HTML/EJS Format items in the menu). */
+/** `comments` overrides comments.mode for one run (the menu's "Minify — also remove comments"). */
+async function makeJob(document: vscode.TextDocument, language: CodeLanguage, action: CodeAction, indentation: Indentation, joinPre?: boolean, comments?: CommentMode): Promise<CodeJob> {
+  const format = await codeFormatOptions(document, indentation);
   return {
     text: document.getText(),
     language,
     action,
-    format: await codeFormatOptions(document, indentation),
-    comments: config(document).get<CommentMode>('comments.mode', 'preserveAll'),
+    format: joinPre === undefined ? format : { ...format, joinPreformattedLines: joinPre },
+    comments: comments ?? config(document).get<CommentMode>('comments.mode', 'preserveAll'),
   };
 }
 
@@ -129,13 +135,158 @@ async function confirmInDiff(document: vscode.TextDocument, text: string, title:
 }
 
 /** Formats or minifies the whole document of `editor`, directly or after a diff preview. */
-export async function runCode(context: vscode.ExtensionContext, editor: vscode.TextEditor, language: CodeLanguage, action: CodeAction, preview = previewBeforeApply()): Promise<boolean> {
+/** The lines a range covers; a selection that ends at the start of a line does not include that line. */
+const lineSpan = (range: vscode.Range): [number, number] => [range.start.line, range.end.character === 0 && range.end.line > range.start.line ? range.end.line - 1 : range.end.line];
+
+/**
+ * Format Selection for one range. Returns the edit and the target it replaces, or undefined when
+ * nothing changes. shortcut: always inline (no worker); a selection is small, the whole-file path has the worker.
+ */
+async function selectionEdit(document: vscode.TextDocument, range: vscode.Range, language: CodeLanguage, format: CodeFormatOptions): Promise<{ target: Target; text: string } | undefined> {
+  const [first, last] = lineSpan(range);
+  const edit = await loadLanguages().formatLines(document.getText().replace(/\r\n/g, '\n'), language, format, first, last);
+  if (!edit) return undefined;
+  const target: Target = { document, range: new vscode.Range(edit.from, 0, edit.to, document.lineAt(edit.to).text.length), isSelection: true, baseIndent: '' };
+  return { target, text: document.eol === vscode.EndOfLine.CRLF ? edit.text.replace(/\n/g, '\r\n') : edit.text };
+}
+
+/** Where a parse error's line counts from: JS/TS report document lines, the other languages lines of the selection. */
+const errorTarget = (document: vscode.TextDocument, language: CodeLanguage, range: vscode.Range): Target =>
+  ['babel', 'typescript'].includes(LANGUAGES[language].parser ?? '') ? wholeFile(document) : { document, range: new vscode.Range(lineSpan(range)[0], 0, lineSpan(range)[0], 0), isSelection: true, baseIndent: '' };
+
+async function formatSelection(context: vscode.ExtensionContext, editor: vscode.TextEditor, language: CodeLanguage, preview: boolean, joinPre?: boolean): Promise<boolean> {
+  const document = editor.document;
+  const { label } = LANGUAGES[language];
+  try {
+    const version = document.version;
+    const edit = await selectionEdit(document, editor.selection, language, (await makeJob(document, language, 'format', indentationFor(document, editor), joinPre)).format);
+    if (!edit) {
+      vscode.window.setStatusBarMessage('CSS Power Compressor: the selection is already formatted.', 4000);
+      return true;
+    }
+    if (preview && !(await confirmInDiff(document, withReplacement(document, edit.target.range, edit.text), `Format Selection (${label})`))) return false;
+    const applied = await applyText(context, edit.target, edit.text, version, false);
+    if (applied) vscode.window.setStatusBarMessage(`CSS Power Compressor: Format Selection (${label})`, 4000);
+    return applied;
+  } catch (error) {
+    reportError(error, errorTarget(document, language, editor.selection), label);
+    return false;
+  }
+}
+
+/**
+ * Minify with text selected: only the selection, indented like its first line. HTML and EJS refuse a
+ * selection that cuts through a tag, a comment or a whitespace-sensitive element; JavaScript and
+ * JSON report a selection that is not complete code as a parse error. The file is never changed then.
+ */
+async function minifySelection(context: vscode.ExtensionContext, editor: vscode.TextEditor, language: CodeLanguage, preview: boolean, comments?: CommentMode): Promise<boolean> {
+  const document = editor.document;
+  const { label } = LANGUAGES[language];
+  const target = targetFor(document, editor.selection);
+  try {
+    const markup = language === 'html' || language === 'ejs';
+    const classes = markup ? [...preClasses(document.getText())] : [];
+    if (markup) {
+      const spans = protectedSpans(document.getText(), language === 'ejs', classes);
+      const cuts = (offset: number): boolean => spans.some(([s, e]) => offset > s && offset < e);
+      if (cuts(document.offsetAt(target.range.start)) || cuts(document.offsetAt(target.range.end))) {
+        throw new Error('The selection starts or ends inside a tag, a comment, an EJS tag, or a <pre>, <textarea>, <script> or <style> element. Select whole elements.');
+      }
+    }
+    if (language === 'javascript') await loadLanguages().assertWholeStatements(document.getText(), document.offsetAt(target.range.start), document.offsetAt(target.range.end));
+    const version = document.version;
+    const original = document.getText(target.range);
+    const job = await makeJob(document, language, 'minify', indentationFor(document, editor), undefined, comments);
+    let output = await loadLanguages().minifyCode(original, language, job.comments, classes);
+    if (markup && tagSignature(output, language === 'ejs') !== tagSignature(original, language === 'ejs')) {
+      throw new Error('The selection does not hold whole elements: a tag in it is opened or closed outside it, and minifying it alone would add tags. Select whole elements.');
+    }
+    // At a line's start or end the selection's own indentation collapsed to a space; the line break
+    // next to it is whitespace already, and adaptOutput puts the indentation back.
+    if (target.range.start.character === 0) output = output.replace(/^\s+/, '');
+    if (target.range.end.character === document.lineAt(target.range.end.line).text.length) output = output.replace(/\s+$/, '');
+    const text = adaptOutput(output, target, original);
+    if (text === original) {
+      vscode.window.setStatusBarMessage('CSS Power Compressor: the selection is already minified.', 4000);
+      return true;
+    }
+    const title = `Minify ${label} selection`;
+    if (preview && !(await confirmInDiff(document, withReplacement(document, target.range, text), title))) return false;
+    const applied = await applyText(context, target, text, version, backupEnabled());
+    if (applied) vscode.window.setStatusBarMessage(`CSS Power Compressor: ${title}`, 4000);
+    return applied;
+  } catch (error) {
+    reportError(error, target, label);
+    return false;
+  }
+}
+
+/** The whole document with `range` replaced: what the diff preview shows. */
+const withReplacement = (document: vscode.TextDocument, range: vscode.Range, text: string): string =>
+  document.getText(new vscode.Range(new vscode.Position(0, 0), range.start)) + text + document.getText(new vscode.Range(range.end, fullRange(document).end));
+
+/**
+ * Formats or minifies JavaScript selected inside a <script> of an HTML or EJS file. The result is
+ * indented like the selection's first line. Undefined when nothing changes.
+ */
+async function embeddedJsEdit(document: vscode.TextDocument, range: vscode.Range, action: CodeAction, format: CodeFormatOptions, comments: CommentMode): Promise<{ target: Target; text: string } | undefined> {
+  const target = targetFor(document, range);
+  const original = document.getText(target.range);
+  const languages = loadLanguages();
+  // The selection must be whole statements of its <script>, checked against the script's own code.
+  const source = document.getText();
+  const [start, end] = [document.offsetAt(target.range.start), document.offsetAt(target.range.end)];
+  const script = embeddedElementHolding(source, start, end, languageFor(document.languageId, document.fileName) === 'ejs');
+  if (!script) throw new Error('The selection is not inside one <script> element.');
+  await languages.assertWholeStatements(source.slice(script.from, script.to), start - script.from, end - script.from);
+  const output = action === 'format' ? await languages.formatCode(original, 'javascript', format) : await languages.minifyCode(original, 'javascript', comments);
+  // shortcut: indenting a multi-line template literal would change its text, so such output stays at column 0; a token-aware re-indent would fix that if users ask.
+  const placed = /`[^`]*\n/.test(output) ? { ...target, baseIndent: '' } : target;
+  const text = adaptOutput(output, placed, original);
+  return text === original ? undefined : { target: placed, text };
+}
+
+async function runEmbeddedJs(context: vscode.ExtensionContext, editor: vscode.TextEditor, action: CodeAction, preview: boolean, comments?: CommentMode): Promise<boolean> {
+  const document = editor.document;
+  try {
+    const version = document.version;
+    const job = await makeJob(document, 'javascript', action, indentationFor(document, editor), undefined, comments);
+    const edit = await embeddedJsEdit(document, editor.selection, action, job.format, job.comments);
+    if (!edit) {
+      vscode.window.setStatusBarMessage('CSS Power Compressor: the selected JavaScript is already in this form.', 4000);
+      return true;
+    }
+    const title = `${action === 'format' ? 'Format' : 'Minify'} selected JavaScript`;
+    if (preview && !(await confirmInDiff(document, withReplacement(document, edit.target.range, edit.text), title))) return false;
+    const applied = await applyText(context, edit.target, edit.text, version, action === 'minify' && backupEnabled());
+    if (applied) vscode.window.setStatusBarMessage(`CSS Power Compressor: ${title}`, 4000);
+    return applied;
+  } catch (error) {
+    reportError(error, targetFor(document, editor.selection), 'JavaScript');
+    return false;
+  }
+}
+
+export async function runCode(
+  context: vscode.ExtensionContext,
+  editor: vscode.TextEditor,
+  language: CodeLanguage,
+  action: CodeAction,
+  preview = previewBeforeApply(),
+  joinPre?: boolean,
+  comments?: CommentMode,
+): Promise<boolean> {
   const { label, minify } = LANGUAGES[language];
   const document = editor.document;
+  // JavaScript selected inside a <script> of an HTML/EJS file: only that code, as JavaScript.
+  if (embeddedIn(document, editor.selection) === 'js') return runEmbeddedJs(context, editor, action, preview, comments);
+  // With text selected, Format and Minify work on the selection only, like VS Code's Format Selection.
+  if (action === 'format' && !editor.selection.isEmpty) return formatSelection(context, editor, language, preview, joinPre);
   if (action === 'minify' && !minify) {
     void vscode.window.showInformationMessage(`CSS Power Compressor: minify is not available for ${label}; it can be formatted. Minify works on CSS, JavaScript, JSON, HTML and EJS.`);
     return false;
   }
+  if (action === 'minify' && !editor.selection.isEmpty) return minifySelection(context, editor, language, preview, comments);
   const target = wholeFile(document);
   try {
     const size = Buffer.byteLength(document.getText(), 'utf8');
@@ -145,7 +296,7 @@ export async function runCode(context: vscode.ExtensionContext, editor: vscode.T
     }
     const version = document.version;
     const original = document.getText();
-    const output = await transformCode(await makeJob(document, language, action, indentationFor(document, editor)));
+    const output = await transformCode(await makeJob(document, language, action, indentationFor(document, editor), joinPre, comments));
     if (output === undefined) return false;
     const text = adaptOutput(output, target, original);
     const title = `${action === 'format' ? 'Format' : 'Minify'} ${label}`;
@@ -164,20 +315,33 @@ export async function runCode(context: vscode.ExtensionContext, editor: vscode.T
 
 /** The action menu for non-CSS files. */
 export async function showCodeMenu(context: vscode.ExtensionContext, editor: vscode.TextEditor, language: CodeLanguage): Promise<void> {
-  const { label, minify } = LANGUAGES[language];
+  const { minify, parser } = LANGUAGES[language];
+  // With text selected every item works on the selection only; the labels say so.
+  const label = editor.selection.isEmpty ? LANGUAGES[language].label : `${LANGUAGES[language].label} selection`;
   type Item = vscode.QuickPickItem & { action: () => unknown };
+  const format: Item[] =
+    parser === null
+      ? [
+          { label: `$(list-flat) Format ${label}`, detail: 'Text joined onto one line; <pre> and <textarea> kept exactly as written (the page does not change).', action: () => runCode(context, editor, language, 'format', false, false) },
+          { label: `$(list-flat) Format ${label} — also join <pre> and <textarea> lines`, detail: 'Their text becomes one line too. This changes what the page shows: there a line break is part of the text.', action: () => runCode(context, editor, language, 'format', false, true) },
+        ]
+      : [{ label: `$(list-flat) Format ${label}`, detail: 'Prettier, with your editor indentation, code.* settings and the project .prettierrc.', action: () => runCode(context, editor, language, 'format', false) }];
   const items: Item[] = [
-    { label: `$(list-flat) Format ${label}`, detail: 'Prettier, with your editor indentation, code.* settings and the project .prettierrc.', action: () => runCode(context, editor, language, 'format', false) },
+    ...format,
     { label: `$(diff) Preview Format ${label}…`, detail: 'Shows the result in a diff before applying.', action: () => runCode(context, editor, language, 'format', true) },
     ...(minify
       ? [
           { label: `$(fold) Minify ${label}`, detail: 'Removes whitespace (and comments, per comments.mode). A backup is saved first.', action: () => runCode(context, editor, language, 'minify', false) },
+          // JSON has no comments, so it gets no such item.
+          ...(language === 'json'
+            ? []
+            : [{ label: `$(fold) Minify ${label} — also remove comments`, detail: 'Every comment goes, license comments included, whatever comments.mode says. A backup is saved first.', action: () => runCode(context, editor, language, 'minify', false, undefined, 'removeAll') }]),
           { label: `$(diff) Preview Minify ${label}…`, detail: 'Shows the result in a diff before applying.', action: () => runCode(context, editor, language, 'minify', true) },
         ]
       : []),
     { label: '$(gear) Settings', action: () => vscode.commands.executeCommand('workbench.action.openSettings', `@ext:${context.extension.id} code`) },
   ];
-  const pick = await vscode.window.showQuickPick(items, { title: `CSS Power Compressor — ${label}`, placeHolder: 'Format or minify the whole file' });
+  const pick = await vscode.window.showQuickPick(items, { title: `CSS Power Compressor — ${label}`, placeHolder: editor.selection.isEmpty ? 'Format or minify the whole file' : 'Format or minify the selected lines only' });
   if (pick) await pick.action();
 }
 
@@ -186,6 +350,27 @@ export function registerCodeFormatting(context: vscode.ExtensionContext): void {
   const selector: vscode.DocumentFilter[] = [...Object.keys(LANGUAGES).map((language) => ({ language })), { pattern: '**/*.ejs' }];
   context.subscriptions.push(
     vscode.workspace.registerTextDocumentContentProvider(PREVIEW_SCHEME, { provideTextDocumentContent: (uri) => previews.get(uri.path.split('/')[1]) ?? '' }),
+    vscode.languages.registerDocumentRangeFormattingEditProvider(selector, {
+      async provideDocumentRangeFormattingEdits(document, range, options) {
+        const language = codeLanguageOf(document);
+        if (!language) return [];
+        // Inside a <style> or <script>: the selection is formatted as CSS or JavaScript.
+        const embedded = embeddedIn(document, range);
+        if (embedded === 'css') return cssFormatEdits(document, range, options);
+        try {
+          if (embedded === 'js') {
+            const job = await makeJob(document, 'javascript', 'format', { tabSize: options.tabSize, insertSpaces: options.insertSpaces });
+            const js = await embeddedJsEdit(document, range, 'format', job.format, job.comments);
+            return js ? [vscode.TextEdit.replace(js.target.range, js.text)] : [];
+          }
+          const edit = await selectionEdit(document, range, language, (await makeJob(document, language, 'format', { tabSize: options.tabSize, insertSpaces: options.insertSpaces })).format);
+          return edit ? [vscode.TextEdit.replace(edit.target.range, edit.text)] : [];
+        } catch (error) {
+          reportError(error, errorTarget(document, language, range), LANGUAGES[language].label);
+          return [];
+        }
+      },
+    }),
     vscode.languages.registerDocumentFormattingEditProvider(selector, {
       async provideDocumentFormattingEdits(document, options, token) {
         const language = codeLanguageOf(document);

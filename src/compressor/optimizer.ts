@@ -90,9 +90,30 @@ export function cssnanoConfig(toggles: Toggles, browserslist: { query?: string; 
   return { preset, disable: [...disable], options, browserslist: browserslist.query ? { query: browserslist.query } : browserslist.path ? { path: browserslist.path } : { query: 'defaults' } };
 }
 
-/** Runs cssnano on the tree in place and returns the optimized tree. */
+/**
+ * Runs cssnano on the tree in place and returns the optimized tree. Unless the customProperties
+ * toggle is on, every custom property value is swapped for a unique placeholder first and put back
+ * after: only colormin and convertValues have an option to leave them alone, and others (calc, for
+ * one) rewrote `--x: calc(0.75em - 1px)` to `calc(.75em - 1px)`, text that scripts may read.
+ */
 export async function optimize(root: Root, toggles: Toggles, browserslist: { query?: string; path?: string }): Promise<Root> {
   if (!Object.values(toggles).some(Boolean)) return root;
+  const kept: { value: string; raw: unknown }[] = [];
+  if (!toggles.customProperties) {
+    root.walkDecls(/^--/, (decl) => {
+      kept.push({ value: decl.value, raw: decl.raws.value });
+      decl.value = `cpccustomprop${kept.length - 1}x`;
+      delete decl.raws.value;
+    });
+  }
   const result = await postcss([cssnano(cssnanoConfig(toggles, browserslist) as Parameters<typeof cssnano>[0])]).process(root, { from: browserslist.path });
+  if (kept.length) {
+    result.root.walkDecls(/^--/, (decl) => {
+      const original = kept[Number(/^cpccustomprop(\d+)x$/.exec(decl.value)?.[1] ?? NaN)];
+      if (!original) return;
+      decl.value = original.value;
+      if (original.raw !== undefined) decl.raws.value = original.raw as typeof decl.raws.value;
+    });
+  }
   return result.root;
 }

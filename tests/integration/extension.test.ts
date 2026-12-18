@@ -67,14 +67,15 @@ describe('integration', () => {
       for (const file of [icon.light, icon.dark]) await vscode.workspace.fs.stat(vscode.Uri.joinPath(root, file));
     });
 
-    it('adds a context submenu whose CSS layout commands show on CSS only', () => {
-      const entry = (pkg().contributes.menus['editor/context'] as { submenu: string; when: string }[])[0];
+    it('adds a context submenu whose CSS layout commands show on CSS and on selections in HTML/EJS', () => {
+      const entry = (pkg().contributes.menus['editor/context'] as { submenu?: string; when: string }[]).find((e) => e.submenu) as { submenu: string; when: string };
       assert.match(entry.when, /\bejs\b/);
       const items = pkg().contributes.menus[entry.submenu] as { command: string; when?: string }[];
       assert.ok(items.length >= 6);
       for (const item of items) {
         const generic = ['minify', 'format', 'preview', 'showMenu'].includes(item.command.split('.')[1]);
-        assert.equal(item.when, generic ? undefined : 'editorLangId == css', item.command);
+        // CSS layouts also show for CSS selected inside a <style> (context key set by the extension).
+        assert.equal(item.when, generic ? undefined : 'editorLangId == css || cssPowerCompressor.selectionIn == css', item.command);
       }
     });
 
@@ -88,6 +89,13 @@ describe('integration', () => {
         assert.match(kb.when, /editorTextFocus/);
         assert.match(kb.when, /\bejs\b/);
       }
+    });
+
+    it('puts Minify Selection in the context menu next to Format Selection, only with a selection', () => {
+      const item = (pkg().contributes.menus['editor/context'] as { command?: string; when: string; group: string }[]).find((e) => e.command === 'cssPowerCompressor.minifySelection');
+      assert.ok(item);
+      assert.equal(item.group, '1_modification@99');
+      assert.match(item.when, /^editorHasSelection && !editorReadonly && /);
     });
 
     it('keybindings do not collide with VS Code default keybindings', async () => {

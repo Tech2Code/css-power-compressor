@@ -21,6 +21,15 @@
 <%_ } _%>
 <pre>  pre <%= title %>
    kept</pre>
+<p>Hello <%= title %>, this text
+   was written over
+      several lines.</p>
+<p>trim <%= title -%>
+after trim, and slurp <%_ if (true) { _%>
+kept<%_ } _%>
+end</p>
+<div style="white-space:pre-wrap">  keep <%= title %>
+     these lines</div>
 <div id="out"></div>
 <script>
 var data = <%- JSON.stringify(items) %>

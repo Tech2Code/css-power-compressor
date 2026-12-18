@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['out/**', 'dist/**', 'node_modules/**', '.vscode-test/**', 'tests/fixtures/workspace/**'] },
+  { ignores: ['out/**', 'dist/**', 'node_modules/**', '.vscode-test/**', 'tests/fixtures/workspace/**', 'tests/fixtures/audit/**'] },
   ...tseslint.configs.recommended,
   {
     files: ['media/panel.js'],
