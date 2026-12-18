@@ -1,6 +1,6 @@
 # Testing
 
-Current results are recorded in `FINAL-QA-REPORT.md`. This page explains the suites.
+This page explains the suites, what they do not cover, and the last measured performance.
 
 ```bash
 npm run compile            # required by all suites below
@@ -52,7 +52,30 @@ They cover:
 
 ## Performance (`tests/perf`)
 
-`npm run perf` generates stylesheets of about 10 KB, 100 KB, 1 MB and 5 MB (the fixtures repeated with unique class names) and records wall-clock time, peak heap growth and output size for Pretty, Structured and Minify at levels None to Aggressive. The table is written to `test-reports/performance.md`. These numbers are measurements of one machine, not pass/fail thresholds. The pass/fail scaling check lives in `compat.test.ts`.
+`npm run perf` generates stylesheets of about 10 KB, 100 KB, 1 MB and 5 MB (the fixtures repeated with unique class names) and records wall-clock time, peak heap growth and output size for Pretty, Structured and Minify at levels None to Aggressive. The table is written to `test-reports/performance.md` (git-ignored). These numbers are measurements of one machine, not pass/fail thresholds. The pass/fail scaling check lives in `compat.test.ts`.
+
+Last run (1.1.2, 2026-12-17, Windows 11 x64, Node 22.22.3), in wall-clock time:
+
+| Input | Pretty | Structured | Minify (layout only) | Minify Standard | Minify Advanced | Minify Aggressive |
+|---|---:|---:|---:|---:|---:|---:|
+| 15 KB | 44 ms | 16 ms | 13 ms | 152 ms | 134 ms | 97 ms |
+| 102 KB | 89 ms | 98 ms | 107 ms | 273 ms | 393 ms | 437 ms |
+| 1 MB | 511 ms | 476 ms | 442 ms | 1.2 s | 1.7 s | 1.8 s |
+| 5 MB | 2.5 s | 2.3 s | 2.1 s | 4.3 s | 6.1 s | 6.2 s |
+
+- Size reduction on the fixture: about 16% (layout only), 19% (Standard), 37% (Advanced).
+- Peak heap growth: about 90 MB at 1 MB and about 480 MB at 5 MB (Advanced).
+
+## Not covered by automated tests
+
+| Item | Status |
+|---|---|
+| macOS / Linux | Not tested. The code is platform-neutral; the case-sensitive lookup for vsce's lowercased `readme.md`/`changelog.md` is untested on Linux. |
+| Browsers other than Chromium | Browser validation runs on Edge only. Firefox and Safari are not available headless here. |
+| Keybinding-collision check | Checked against the Windows default keymap only, not macOS. |
+| Action QuickPick, Manage Presets, Restore Defaults, Open Backup | Not automated: they need interactive pickers or modal dialogs. Their building blocks (presets, settings, backups) are covered. |
+| Clicks inside the preview panel | Partially covered. The panel's message protocol is tested in real VS Code; DOM clicks are not automated. |
+| Preserve Everything hidden from the action menu (1.1.1) | No automated test, because QuickPick contents are not automated. |
 
 ## Writing tests
 

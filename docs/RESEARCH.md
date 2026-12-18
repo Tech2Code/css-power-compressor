@@ -80,7 +80,7 @@ Columns: **Safe?** means the output renders the same for valid CSS. **Default** 
 
 ## 5. Risks and limitations
 
-- Inputs above `performance.largeFileThresholdKB` (default 500 KB) run in a worker thread: the extension host stays responsive and Cancel terminates the worker. Smaller inputs run inline on the extension host thread; at that size a run takes well under a second (see `test-reports/performance.md`). The worker bundle roughly doubles the VSIX payload (two ~0.75 MB bundles), an accepted cost.
+- Inputs above `performance.largeFileThresholdKB` (default 500 KB) run in a worker thread: the extension host stays responsive and Cancel terminates the worker. Smaller inputs run inline on the extension host thread; at that size a run takes well under a second (see the performance table in docs/TESTING.md). The worker bundle roughly doubles the VSIX payload (two ~0.75 MB bundles), an accepted cost.
 - Aggressive transforms assume the file is self-contained.
 - Browser-target defaults change as browserslist and caniuse-lite data update. Pin a query in settings for reproducible output.
 - `getComputedStyle` serializes some equivalent values differently (see docs/TESTING.md). Rendering equivalence is verified with pixel comparison in those cases.
