@@ -106,4 +106,4 @@ Decisions that apply to every phase:
 ## Changelog of this roadmap
 
 - 2026-12-18: Phases 1 and 2 started; name change postponed at the user's request.
-- 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0 (not yet committed or published).
+- 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0, committed (50cf1ad) and merged into main. Not yet published to the Marketplace.
