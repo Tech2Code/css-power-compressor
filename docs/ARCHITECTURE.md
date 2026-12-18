@@ -26,12 +26,14 @@ src/
 ├── errors.ts            ParseError (reason, 1-based line/column) and isParseError (by name, since the
 │                        languages bundle has its own copy of the class).
 ├── languages/
-│   ├── meta.ts          Language table (label, Prettier parser, minify yes/no), languageFor(), options type.
+│   ├── meta.ts          Language table (label, Prettier parser or null for js-beautify, minify yes/no),
+│                        languageFor(), options type.
 │                        No heavy imports: the extension imports it eagerly.
-│   ├── index.ts         formatCode() (Prettier standalone + plugins), minifyCode() (terser,
-│                        html-minifier-terser, own JSON). Bundled as dist/languages/index.js.
-│   └── ejs.ts           EJS tag scanner, placeholder protection and restore checks, end-tag check,
-│                        setting aside <script>/<style> elements that contain EJS.
+│   ├── index.ts         formatCode() (Prettier standalone + plugins; js-beautify for HTML/EJS),
+│                        minifyCode() (terser, html-minifier-terser, own JSON). Bundled as
+│                        dist/languages/index.js.
+│   └── ejs.ts           EJS tag scanner, same-tags and same-end-tags checks, setting aside
+│                        <script>/<style> elements that contain EJS.
 ├── commands/code.ts     Non-CSS commands: lazy load of the languages bundle, Prettier options
 │                        (editor → code.* → project JSON config), worker above 100 KB, diff preview,
 │                        action menu, Format Document provider.
@@ -79,8 +81,8 @@ codeLanguageOf(document)          ← language id, or *.ejs by file name; plain 
 makeJob → codeFormatOptions       ← editor indentation, code.* settings, nearest JSON Prettier config
         │
 transformCode: inline below min(largeFileThreshold, 100 KB), else the worker
-        │   formatCode: Prettier (EJS: set aside script/style with EJS → placeholders → format →
-        │               end tags unchanged? → placeholders back in order? → restore)
+        │   formatCode: Prettier, or js-beautify for HTML/EJS (EJS: set aside script/style with EJS →
+        │               js-beautify with erb templating → restore → same tags in order? same end tags?)
         │   minifyCode: terser / JSON / html-minifier-terser (EJS: tag list must be identical after)
         ▼
 adaptOutput (EOL) → optional diff preview → applyText (version check, backup for minify)
@@ -114,7 +116,7 @@ esbuild produces three bundles, with `vscode` external:
 
 - `dist/extension.js` — `src/extension.ts` with PostCSS, cssnano 10, browserslist and caniuse-lite.
 - `dist/worker.js` — the worker thread.
-- `dist/languages/index.js` — Prettier and its plugins, terser and html-minifier-terser, about 3 MB.
+- `dist/languages/index.js` — Prettier and its plugins, js-beautify, terser and html-minifier-terser, about 3 MB.
 
 The languages bundle is `require`d by path on first use, both by the extension and by the worker, so CSS-only sessions never load it.
 

@@ -43,14 +43,14 @@ CSS Power Compressor produces that layout, a normal pretty layout, a production 
 | JSON | Prettier | whitespace removed outside strings |
 | JSON with Comments | Prettier | — |
 | YAML, Markdown | Prettier | — |
-| HTML | Prettier | html-minifier-terser |
-| EJS (`*.ejs`) | Prettier, tags protected | html-minifier-terser, tags protected |
+| HTML | js-beautify (the engine of VS Code's built-in HTML formatter) | html-minifier-terser |
+| EJS (`*.ejs`) | js-beautify, tags protected | html-minifier-terser, tags protected |
 
 ## Other languages
 
-Everything except plain CSS is formatted with [Prettier](https://prettier.io) and minified with terser or html-minifier-terser. These run on the **whole file** (a selection is ignored). The CSS layouts, presets and the panel stay CSS-only.
+HTML and EJS are formatted with js-beautify, the engine of VS Code's own HTML formatter, and **text is never re-wrapped**: a paragraph stays on its line, and tags are never split as `</b` + `>`. The other languages are formatted with [Prettier](https://prettier.io). Minifying uses terser or html-minifier-terser. All of these run on the **whole file** (a selection is ignored). The CSS layouts, presets and the panel stay CSS-only.
 
-- **Formatting options**, later ones winning:
+- **Formatting options** for the Prettier languages, later ones winning (HTML and EJS use the editor's indentation only):
   1. The editor's indentation.
   2. The `code.*` settings: `printWidth`, `singleQuote`, `semi`, `trailingComma`.
   3. The nearest `.prettierrc`, `.prettierrc.json` or `package.json` `"prettier"` key in the workspace folder. Only JSON configs are read; YAML or JavaScript configs and `overrides` are ignored. Turn this off with `code.useProjectPrettierConfig`.
@@ -61,10 +61,12 @@ Everything except plain CSS is formatted with [Prettier](https://prettier.io) an
 - **EJS:**
   - `<% %>` tags are never edited, moved or dropped. If one would be, the file is left unchanged and you get an error.
   - `<script>` and `<style>` elements that contain EJS, and HTML comments that contain EJS, are kept exactly as written.
-  - A template that opens an element in two `<% if %>` branches and closes it once is not formatted, because the formatter would add a closing tag.
+  - A template that opens an element in two `<% if %>` branches and closes it once is formatted without adding a closing tag (this is checked).
+  - A literal `<%%` is kept.
 - **Preview:** turn on `previewBeforeApply`, or pick **Preview…** in the action menu. The result opens in a diff editor with **Apply** / **Discard**.
 - **Format Document** works for these languages once you choose CSS Power Compressor as their formatter.
 - **Performance:** Prettier is loaded the first time it is needed (about 0.2 s). Files above 100 KB run in a worker thread with Cancel.
+- **Checked by rendering:** the test suite renders HTML pages and EJS templates (with the real `ejs` package and several data sets) in a browser before and after format and minify. It compares the visible text, the element tree, form values and screenshots.
 
 ## How it works
 
@@ -178,6 +180,8 @@ After an update, one notification links to the release notes. You can turn it of
 - Minify is not available for SCSS, Less, JSX, TypeScript, TSX, JSON with Comments, YAML and Markdown.
 - Other languages always work on the whole file, not on a selection.
 - Only JSON Prettier configs are read; `overrides` and Prettier plugins are not supported.
+- HTML formatting puts block elements (`<li>`, `<div>`, …) on their own lines. If your CSS turns such elements inline and they were written with no space between them, a visible space can appear. Every HTML formatter, including VS Code's and Prettier's, does this, because none of them reads your CSS. Minify never adds space.
+- A literal `<` in HTML text (`a < b`) must be written `&lt;`. Otherwise minify stops with an error at that line, and the file is not changed.
 - Inputs above `performance.largeFileThresholdKB` run in a worker thread, so Cancel stops them at once. Smaller inputs run inline and are not cancellable (they finish in well under a second).
 - Comments inside a value or selector (`1px /* a */ 2px`) are dropped when an optimization rewrites that value, or when comments are not set to *preserve all*.
 - In Pretty mode, multi-line values keep their lines. In other modes they are joined onto one line.

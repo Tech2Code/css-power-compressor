@@ -160,11 +160,13 @@ describe('release checklist (fixture workspace)', () => {
       assert.deepEqual(ejsTags(out).map((t) => t.text), ejsTags(original).map((t) => t.text));
     });
 
-    it('refuses to format a template that opens a <div> in two branches, and changes nothing', async () => {
+    it('formats a template that opens a <div> in two branches without adding a closing tag', async () => {
       const editor = await openFixture('branches.ejs');
-      const version = editor.document.version;
+      const original = text(editor);
       await run('format');
-      assert.equal(editor.document.version, version);
+      const out = text(editor);
+      assert.equal(out.match(/<\/div>/g)?.length, 1, out);
+      assert.deepEqual(ejsTags(out).map((t) => t.text), ejsTags(original).map((t) => t.text));
     });
   });
 

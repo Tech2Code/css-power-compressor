@@ -2,7 +2,7 @@
   "name": "css-power-compressor",
   "displayName": "CSS Power Compressor",
   "description": "Format and minify CSS, SCSS, Less, JavaScript, TypeScript, JSX, JSON, YAML, Markdown, HTML and EJS. CSS gets five layouts (one-rule-per-line, structured media queries), presets and a size preview; EJS tags stay safe.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publisher": "csspowertools",
   "license": "MIT",
   "repository": {
@@ -708,7 +708,7 @@
           "default": 80,
           "minimum": 20,
           "maximum": 400,
-          "markdownDescription": "Line length Prettier wraps at, for every language except plain CSS. A project `.prettierrc` overrides it (see `#cssPowerCompressor.code.useProjectPrettierConfig#`).",
+          "markdownDescription": "Line length Prettier wraps code at (SCSS, Less, JavaScript, TypeScript, JSON, YAML, Markdown). HTML and EJS never wrap text. A project `.prettierrc` overrides it (see `#cssPowerCompressor.code.useProjectPrettierConfig#`).",
           "order": 34
         },
         "cssPowerCompressor.code.singleQuote": {
@@ -811,22 +811,32 @@
   "dependencies": {
     "cssnano": "^10.1.1",
     "html-minifier-terser": "^7.2.0",
+    "js-beautify": "^2.0.3",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "terser": "^5.51.4"
   },
   "devDependencies": {
+    "@types/ejs": "^3.1.5",
     "@types/html-minifier-terser": "^7.0.2",
+    "@types/js-beautify": "^1.14.3",
     "@types/mocha": "^10.0.10",
     "@types/node": "^20.19.43",
     "@types/vscode": "1.90.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
+    "ejs": "^7.0.2",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "mocha": "^11.8.0",
     "puppeteer-core": "^26.3.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^15.0.8",
+      "editorconfig": "^4.0.3"
+    }
   }
 }

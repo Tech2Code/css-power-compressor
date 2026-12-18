@@ -1,4 +1,4 @@
-/** Language table without Prettier or the minifiers, so the extension can import it eagerly. */
+/** Language table without Prettier or the minifiers, so the extension can import it eagerly. `parser: null`: js-beautify, not Prettier. */
 export const LANGUAGES = {
   scss: { label: 'SCSS', parser: 'scss', minify: false },
   less: { label: 'Less', parser: 'less', minify: false },
@@ -10,8 +10,8 @@ export const LANGUAGES = {
   jsonc: { label: 'JSON with Comments', parser: 'jsonc', minify: false },
   yaml: { label: 'YAML', parser: 'yaml', minify: false },
   markdown: { label: 'Markdown', parser: 'markdown', minify: false },
-  html: { label: 'HTML', parser: 'html', minify: true },
-  ejs: { label: 'EJS', parser: 'html', minify: true },
+  html: { label: 'HTML', parser: null, minify: true },
+  ejs: { label: 'EJS', parser: null, minify: true },
 } as const;
 
 export type CodeLanguage = keyof typeof LANGUAGES;

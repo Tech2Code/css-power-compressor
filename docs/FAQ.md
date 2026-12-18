@@ -22,7 +22,10 @@ It formats them with Prettier. It does not minify them, on purpose: their syntax
 JavaScript, JSX, TypeScript, TSX, JSON, YAML, Markdown, HTML and EJS. All of them are formatted; JavaScript, JSON, HTML and EJS can also be minified. See "Other languages" in the README.
 
 **Will formatting or minifying break my EJS tags?**
-No. Every `<% %>` tag is kept exactly as written and in the same order, and this is checked before anything is applied. Script and style blocks that contain EJS are left exactly as written. If a template opens an element inside two `<% if %>` branches, formatting refuses instead of adding a closing tag.
+No. Every `<% %>` tag is kept exactly as written and in the same order, and this is checked before anything is applied. Script and style blocks that contain EJS are left exactly as written. A template that opens an element inside two `<% if %>` branches is formatted without adding a closing tag; this is checked too.
+
+**HTML formatting broke my text onto several lines. Why?**
+That was 2.0.0, which used Prettier for HTML; Prettier re-wraps text at the print width. Since 2.0.1, HTML and EJS use js-beautify, the engine of VS Code's own HTML formatter, and text is never re-wrapped.
 
 **Does it use my `.prettierrc`?**
 Yes, if it is JSON (`.prettierrc`, `.prettierrc.json` or a `"prettier"` key in `package.json`) and inside the workspace folder. YAML or JavaScript configs and `overrides` are not read.

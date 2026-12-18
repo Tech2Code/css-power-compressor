@@ -4,7 +4,7 @@ This page tracks the work to grow CSS Power Compressor from a CSS-only tool into
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | Formatter for every supported file type (Prettier; EJS with protected tags) | ✅ Done in 2.0.0 (2026-12-18) |
+| 1 | Formatter for every supported file type (Prettier; js-beautify for HTML/EJS since 2.0.1) | ✅ Done in 2.0.0, HTML fixed in 2.0.1 (2026-12-18) |
 | 2 | Minify for JavaScript, JSON, HTML and EJS; diff preview | ✅ Done in 2.0.0 (2026-12-18) |
 | 3 | Template comments: file header and section comments | ⚪ Not started |
 | 4 | AI comments through the VS Code Language Model API (off by default) | ⚪ Not started |
@@ -21,7 +21,10 @@ Decisions that apply to every phase:
 
 **How it works:**
 
-- Prettier 3 (standalone build and its plugins) does the formatting.
+- Prettier 3 (standalone build and its plugins) formats SCSS, Less, JS, JSX, TS, TSX, JSON, YAML and Markdown.
+- **HTML and EJS use js-beautify since 2.0.1.** It is the engine of VS Code's own HTML formatter.
+  - The user found that Prettier re-wraps HTML text at the print width and splits tags as `</b⏎>`.
+  - js-beautify runs with `wrap_line_length: 0`, and with `erb` templating for EJS.
 - Prettier lives in a separate bundle, `dist/languages/index.js`, loaded on first use. It is about 3 MB and takes ~220 ms to load, so CSS-only sessions never load it.
 - Files above `performance.largeFileThresholdKB` run in the existing worker thread, with Cancel.
 - Options are applied in this order, later ones winning:
@@ -29,10 +32,9 @@ Decisions that apply to every phase:
   2. The `code.*` settings (`printWidth`, `singleQuote`, `semi`, `trailingComma`).
   3. The project's Prettier config, if `code.useProjectPrettierConfig` is on. Only JSON configs are read (`.prettierrc`, `.prettierrc.json`, `package.json` `"prettier"`); `overrides` is ignored.
 - EJS (`src/languages/ejs.ts`):
-  - Each `<% %>` tag is replaced by a placeholder. Control tags in text become `<!--…-->` comments; output tags, and any tag inside a start tag or inside `<script>`/`<style>`, become a plain word.
-  - The result is formatted as HTML, with `<script>`/`<style>` bodies left exactly as written.
-  - The tags are then put back.
-  - Two checks run first. Every placeholder must come back exactly once and in order. And the set of closing tags must be unchanged: Prettier adds missing `</div>` tags, which breaks templates that open an element in two `<% if %>` branches.
+  - 2.0.1: js-beautify understands `<% %>` itself, through its `erb` templating mode. `<script>` and `<style>` elements that contain EJS are set aside and kept exactly as written.
+  - Two checks run afterwards. The EJS tags must be identical and in the same order. And the set of closing tags must be unchanged.
+  - 2.0.0 swapped each tag for a placeholder and formatted with Prettier. That design was removed.
 - **Commands:** Format Document, plus the existing **Format** command, the action menu (`Ctrl+Alt+Shift+C`) and the editor title button now work on these languages. They always work on the whole file, never only the selection.
 
 ## Phase 2: minify ✅
@@ -57,7 +59,7 @@ Decisions that apply to every phase:
   - `tests/unit/languages.test.ts` (30), and code jobs in `tests/unit/worker.test.ts`.
   - 9 new integration tests.
   - `tests/integration/checklist.test.ts` automates the manual release checklist on `tests/fixtures/workspace`, including the menus and the diff Apply / Discard.
-  - Last full run: 114 unit and 51 integration tests passing; lint and `tsc` clean.
+  - Last full run (2.0.1): 119 unit, 51 integration and 40 browser tests passing (26 CSS rendering, 14 HTML/EJS rendering); lint and `tsc` clean.
 - **Package:** `dist/css-power-compressor-2.0.0.vsix`, about 1.4 MB (1.1.2 was about 0.5 MB).
 - **Measured speed** (Node, this machine):
 
@@ -106,4 +108,5 @@ Decisions that apply to every phase:
 ## Changelog of this roadmap
 
 - 2026-12-18: Phases 1 and 2 started; name change postponed at the user's request.
-- 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0, committed (50cf1ad) and merged into main. Not yet published to the Marketplace.
+- 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0, committed (50cf1ad) and merged into main, then published to the Marketplace (tag v2.0.0).
+- 2026-12-18: 2.0.1 switched HTML and EJS formatting to js-beautify, because Prettier broke text onto new lines. It also fixed `<%%` in EJS minify and added browser render-comparison tests for HTML and EJS (`tests/browser/markup.test.ts`).

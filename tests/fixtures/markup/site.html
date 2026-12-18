@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markup fixture</title>
+<!--[if IE]><p>old browser</p><![endif]-->
+<style>
+body{font:16px/1.4 Arial,sans-serif;margin:16px;color:#222}
+nav a{margin-right:4px}.btn{display:inline-block;padding:4px 8px;border:1px solid #333}
+.nowrap{white-space:nowrap}table{border-collapse:collapse}td,th{border:1px solid #999;padding:2px 6px}
+@media (max-width:600px){nav a{display:block}}
+</style>
+</head>
+<body>
+<header><nav><a href="#a">One</a><a href="#b">Two</a> <a href="#c">Three</a>
+<a href="#d">Four</a></nav></header>
+<main>
+<h1>Heading with <em>emphasis</em>and glued text</h1>
+<p>This is a fairly long paragraph of text with <b>bold words</b>, <i>italic</i>, <code>inline code</code> and <a href="/x">a link inside</a> that goes well past eighty characters so a formatter is tempted to wrap it across several lines.</p>
+<p>Glued inline: <b>a</b><i>b</i><span>c</span> then spaced: <b>a</b> <i>b</i> <span>c</span>. Entities: &nbsp;x&nbsp;&nbsp;y &amp; &lt;tag&gt; &copy;</p>
+<p>Line<br>break<br/>here and an image<img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="10" height="10">next to text.</p>
+<p><span class="btn">Save</span><span class="btn">Cancel</span> <button type="button">Go</button><button type="button">Stop</button></p>
+<p class="nowrap">no wrap here <span>inner</span></p>
+<ul><li>one</li><li>two <b>bold</b></li><li><a href="#">three</a></li></ul>
+<ol>
+  <li>first</li>
+  <li>second</li>
+</ol>
+<table><thead><tr><th>Name</th><th>Qty</th></tr></thead><tbody><tr><td>Apple</td><td>3</td></tr><tr><td>Pear</td><td>5</td></tr></tbody></table>
+<form><label for="n">Name</label><input id="n" name="n" value="a  b"><select name="s"><option>x</option><option selected>y</option></select>
+<textarea name="t">  keep
+   these   spaces</textarea></form>
+<pre>  preformatted
+      text   stays
+</pre>
+<blockquote><p>Quote</p></blockquote>
+<details><summary>More</summary><p>Hidden text</p></details>
+<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red"/></svg><span>after svg</span>
+<template id="tpl"><p>template content</p></template>
+<div id="out"></div>
+</main>
+<!-- a comment -->
+<footer><small>&copy; 2026 Demo</small> | <a href="#top">Top</a></footer>
+<script>
+var parts = ['script', 'ran'];
+document.getElementById('out').textContent = parts.join(' ') + ' ' + `multi
+line`.length;
+</script>
+</body>
+</html>

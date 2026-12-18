@@ -28,71 +28,17 @@ export function ejsTags(source: string): EjsTag[] {
   }
 }
 
-const last = (text: string, pattern: RegExp): number => {
-  let index = -1;
-  for (const m of text.matchAll(pattern)) index = m.index;
-  return index;
-};
-
-export interface Protected {
-  html: string;
-  restore(formatted: string): string;
-}
-
-/**
- * Replaces each EJS tag with a placeholder Prettier can format as HTML: a comment for control
- * tags (`<% if … %>`) in text, a plain word for output tags and for tags inside a start tag or an
- * HTML comment (a comment placeholder there would end the comment early).
- * Run setAsideEjsElements() first: EJS inside <script>/<style> is not handled here.
- * restore() refuses unless every placeholder survived exactly once, in order.
- */
-export function protectEjs(source: string): Protected {
-  const tags = ejsTags(source);
-  let prefix = 'ejsph';
-  while (source.includes(prefix)) prefix += 'x';
-  const placeholders: string[] = [];
-  let html = '';
-  let at = 0;
-  let inStartTag = false;
-  let inComment = false;
-  tags.forEach((tag, i) => {
-    // The HTML state at this tag follows from the text since the previous tag.
-    const segment = source.slice(at, tag.start);
-    const lt = last(segment, /<[a-zA-Z]/g);
-    const gt = segment.lastIndexOf('>');
-    if (lt > gt) inStartTag = true;
-    else if (gt > lt) inStartTag = false;
-    const commentOpen = segment.lastIndexOf('<!--');
-    const commentClose = segment.lastIndexOf('-->');
-    if (commentOpen > commentClose) inComment = true;
-    else if (commentClose > commentOpen) inComment = false;
-    const word = `${prefix}${i}x`;
-    const control = !/^<%[=-]/.test(tag.text);
-    const placeholder = control && !inStartTag && !inComment ? `<!--${word}-->` : word;
-    placeholders.push(placeholder);
-    html += segment + placeholder;
-    at = tag.start + tag.text.length;
-  });
-  html += source.slice(at);
-  const pattern = new RegExp(`(?:<!--)?${prefix}\\d+x(?:-->)?`, 'g');
-  return {
-    html,
-    restore(formatted: string): string {
-      const found = formatted.match(pattern) ?? [];
-      if (found.length !== placeholders.length || found.some((p, i) => p !== placeholders[i])) {
-        throw new Error('Formatting would move or drop an EJS tag.');
-      }
-      let i = 0;
-      return formatted.replace(pattern, () => tags[i++].text);
-    },
-  };
+/** Every EJS tag of `before`, unchanged and in order, must be in `output`. */
+export function assertSameEjsTags(before: readonly EjsTag[], output: string): void {
+  const after = ejsTags(output);
+  if (after.length !== before.length || after.some((t, i) => t.text !== before[i].text)) throw new Error('Processing would change, move or drop an EJS tag.');
 }
 
 const endTags = (html: string): string => (html.match(/<\/[a-zA-Z][\w:-]*/g) ?? []).map((t) => t.toLowerCase()).sort().join(' ');
 
 /**
- * Prettier closes elements it finds open (`<p>a<p>b`, or a `<div>` opened in both branches of
- * an `<% if %>`). In a template that changes the output, so formatting must not add end tags.
+ * A formatter that closes elements it finds open (`<p>a<p>b`, or a `<div>` opened in both branches
+ * of an `<% if %>`) changes what a template outputs, so formatting must not add end tags.
  */
 export function assertSameEndTags(before: string, after: string): void {
   if (endTags(before) !== endTags(after)) {
@@ -105,7 +51,7 @@ export function assertSameEndTags(before: string, after: string): void {
  * minifiers keep it exactly as written: they re-indent or join its lines, which can break the
  * script (`var a = <%= x %>⏎let b`) or change a multi-line string in it.
  */
-export function setAsideEjsElements(source: string): Protected {
+export function setAsideEjsElements(source: string): { html: string; restore(output: string): string } {
   const kept: string[] = [];
   let prefix = 'ejskeep';
   while (source.includes(prefix)) prefix += 'x';

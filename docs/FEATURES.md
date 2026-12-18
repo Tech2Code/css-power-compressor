@@ -31,7 +31,9 @@ Ten built-in presets, Production CSS first: Production CSS, Minimal, Standard, M
 
 ## Other languages
 
-- **Format** (Prettier): SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, JSON with Comments, YAML, Markdown, HTML and EJS.
+- **Format:**
+  - Prettier for SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, JSON with Comments, YAML and Markdown.
+  - js-beautify (VS Code's own HTML formatter engine) for HTML and EJS. It never re-wraps text.
 - **Minify:** JavaScript (terser), JSON (whitespace outside strings), HTML and EJS (html-minifier-terser).
 - EJS `<% %>` tags are protected and checked: they are never changed, moved or dropped.
 - Options come from the editor indentation, the `code.*` settings and the project's JSON Prettier config.

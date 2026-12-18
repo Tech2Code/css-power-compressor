@@ -29,11 +29,25 @@ describe('languages', () => {
       ['jsonc', '{\n// c\n"a":1}', '{\n  // c\n  "a": 1,\n}\n'],
       ['yaml', 'a:   1\nb:\n    - x', 'a: 1\nb:\n  - x\n'],
       ['markdown', '# T\n*  a\n*  b', '# T\n\n- a\n- b\n'],
-      ['html', '<div><p>hi</p></div>', '<div><p>hi</p></div>\n'],
+      ['html', '<div><p>hi</p></div>', '<div>\n  <p>hi</p>\n</div>\n'],
     ];
     for (const [language, input, expected] of cases) {
       it(language, async () => assert.equal(await formatCode(input, language, opts), expected));
     }
+
+    it('HTML never wraps text or splits a tag across lines (regression: words broke onto new lines)', async () => {
+      const text = 'This is a fairly long paragraph of text with <b>bold words</b> and <a href="/x">a link inside</a> that goes well past eighty characters.';
+      const out = await formatCode(`<div class="card"><p>${text}</p><span>short</span><span>next</span></div>`, 'html', { ...opts, printWidth: 40 });
+      assert.ok(out.includes(`<p>${text}</p>`), out);
+      assert.ok(out.includes('<span>short</span><span>next</span>'), 'glued inline elements stay glued');
+      assert.doesNotMatch(out, /<\/\w+\n\s*>/, 'no `</b` + newline + `>`');
+    });
+
+    it('HTML keeps <pre> and <textarea> text and formats <style> and <script> without a trailing blank line', async () => {
+      const out = await formatCode('<div><pre>  a\n   b</pre><textarea> x\n  y</textarea><style>.a{color:red}</style><script>var a=1</script></div>', 'html', opts);
+      assert.ok(out.includes('<pre>  a\n   b</pre>') && out.includes('<textarea> x\n  y</textarea>'), out);
+      assert.ok(out.includes('  <style>\n    .a {\n      color: red\n    }\n  </style>\n  <script>\n    var a = 1\n  </script>\n'), out);
+    });
 
     it('follows tabs, print width and quote options', async () => {
       assert.equal(await formatCode('function f(){return "a"}', 'javascript', { ...opts, useTabs: true, singleQuote: true, semi: false }), "function f() {\n\treturn 'a'\n}\n");
@@ -82,12 +96,14 @@ describe('languages', () => {
     });
 
     it('formats scripts without EJS as JavaScript and keeps template literals', async () => {
-      assert.equal(await formatCode('<div><script>\nconst t = `a\nb`;var x={a:1}\n</script></div>\n', 'ejs', opts), '<div>\n  <script>\n    const t = `a\nb`;\n    var x = { a: 1 };\n  </script>\n</div>\n');
+      assert.equal(await formatCode('<div><script>\nconst t = `a\nb`;var x={a:1}\n</script></div>\n', 'ejs', opts), '<div>\n  <script>\n    const t = `a\nb`;\n    var x = {\n      a: 1\n    }\n  </script>\n</div>\n');
     });
 
-    it('refuses when Prettier would add closing tags (element opened in two branches)', async () => {
+    it('formats a template that opens an element in two branches without adding a closing tag', async () => {
       const src = '<% if (a) { %><div class="a"><% } else { %><div class="b"><% } %>\n<p>x</p>\n</div>\n';
-      await assert.rejects(formatCode(src, 'ejs', opts), /closing tags/);
+      const out = await formatCode(src, 'ejs', opts);
+      assert.equal(out.match(/<\/div>/g)?.length, 1, out);
+      assert.deepEqual(ejsTags(out).map((t) => t.text), ejsTags(src).map((t) => t.text));
     });
 
     it('reports an unclosed tag with its location', async () => {
@@ -146,6 +162,18 @@ describe('languages', () => {
       assert.deepEqual(ejsTags(out).map((t) => t.text), ejsTags(src).map((t) => t.text));
       assert.match(out, /<p> hi <\/p>/);
       assert.match(out, /var y=3/);
+    });
+
+    it('EJS: a literal <%% does not stop the minifier (regression)', async () => {
+      assert.equal(await minifyCode('<p>100 <%% literal <%= a %></p>\n<p>x</p>', 'ejs', 'removeAll'), '<p>100 <%% literal <%= a %></p> <p>x</p>');
+    });
+
+    it('HTML: boolean attributes get shorter, not longer', async () => {
+      assert.equal(await minifyCode('<option selected>x</option><input checked="checked">', 'html', 'removeAll'), '<option selected>x</option><input checked>');
+    });
+
+    it('HTML: a minifier parse error is short, has its location and a hint, and never the rest of the document', async () => {
+      await assert.rejects(minifyCode('<p>a</p>\n<p>if a < b then</p>\n' + 'filler '.repeat(50), 'html', 'removeAll'), (e: unknown) => isParseError(e) && e.line === 2 && e.column === 9 && /&lt;/.test(e.message) && e.message.length < 160);
     });
 
     it('refuses languages without a safe minifier', async () => {

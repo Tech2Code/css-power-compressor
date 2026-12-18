@@ -2,6 +2,28 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-12-18
+
+### Changed
+
+- **HTML and EJS are formatted with js-beautify,** the engine of VS Code's own HTML formatter, instead of Prettier.
+  - Text is never re-wrapped, and tags are never split as `</b` + newline + `>`.
+  - `<pre>` and `<textarea>` keep their text, and `<script>` and `<style>` end without a blank line.
+  - EJS tags are still checked to come back unchanged and in order, and no closing tag may be added.
+  - Other languages still use Prettier.
+- An EJS template that opens an element in two `<% if %>` branches is now formatted (without adding a closing tag) instead of being refused.
+- HTML minify writes boolean attributes short (`selected`, not `selected="selected"`).
+
+### Bug fixes
+
+- **HTML formatting broke text onto several lines** at the print width (2.0.0 used Prettier for HTML).
+- **EJS minify failed on a literal `<%%`** with a parse error that printed the rest of the document.
+- An HTML minify parse error now names the line and column (with **Go to Error**). If the cause is a bare `<` in text, it says to write `&lt;`.
+
+### Breaking changes
+
+- HTML and EJS formatting output differs from 2.0.0: VS Code's formatter style instead of Prettier's. `code.printWidth` and the project `.prettierrc` no longer apply to HTML and EJS.
+
 ## [2.0.0] - 2026-12-18
 
 ### Added

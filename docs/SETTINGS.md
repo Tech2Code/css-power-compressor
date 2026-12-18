@@ -22,7 +22,7 @@ All settings start with `cssPowerCompressor.`. Open them with **Settings → Ext
 
 ## Other languages (Prettier)
 
-These apply to every language except plain CSS. The editor's indentation (tab size, spaces or tabs) is always used as the base.
+These apply to the languages formatted with Prettier: SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, YAML and Markdown. The editor's indentation (tab size, spaces or tabs) is always used as the base. HTML and EJS use only the editor's indentation and never wrap text.
 
 | Setting | Default | Description |
 |---|---|---|

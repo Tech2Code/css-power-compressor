@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title><%= title %></title>
+<style>.on{font-weight:bold}<% if (dark) { %> body{background:#111;color:#eee}<% } %></style>
+</head>
+<body class="<%= dark ? 'dark' : 'light' %>">
+<%# comment tag is not output %>
+<% if (user) { %><h1>Welcome <%= user.name %>!</h1><% } else { %><a href="/login">Login</a><% } %>
+<ul>
+<% items.forEach(function(item, i){ %>
+<li class="<%= item.active ? 'on' : '' %>" data-i="<%= i %>"><%= item.name %><% if (item.count) { %> (<%= item.count %>)<% } %></li>
+<% }) %>
+</ul>
+<p>Total: <b><%= items.length %></b> items, raw: <%- '<i>html</i>' %>, literal <%% kept.</p>
+<input type="checkbox" <%= agree ? 'checked' : '' %>>
+<% if (wide) { %><div class="wide"><% } else { %><div class="narrow"><% } %>
+<p>Inside a div opened in two branches.</p>
+</div>
+<%_ if (note) { _%>
+<p>Note: <%= note %></p>
+<%_ } _%>
+<pre>  pre <%= title %>
+   kept</pre>
+<div id="out"></div>
+<script>
+var data = <%- JSON.stringify(items) %>
+var total = data.length
+document.getElementById('out').textContent = 'items ' + total
+</script>
+</body>
+</html>

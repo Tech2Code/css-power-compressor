@@ -4,10 +4,10 @@
  * html-minifier-terser are large, and most sessions never need them.
  */
 import { minify as minifyHtml, type Options as HtmlOptions } from 'html-minifier-terser';
+import { html as beautifyHtml, type CSSBeautifyOptions, type HTMLBeautifyOptions, type JSBeautifyOptions } from 'js-beautify';
 import * as prettier from 'prettier/standalone';
 import * as babel from 'prettier/plugins/babel';
 import * as estree from 'prettier/plugins/estree';
-import * as html from 'prettier/plugins/html';
 import * as markdown from 'prettier/plugins/markdown';
 import * as postcss from 'prettier/plugins/postcss';
 import * as typescript from 'prettier/plugins/typescript';
@@ -15,13 +15,13 @@ import * as yaml from 'prettier/plugins/yaml';
 import { minify as minifyJs, type MinifyOptions } from 'terser';
 import { ParseError } from '../errors';
 import type { CommentMode } from '../types';
-import { assertSameEndTags, ejsTags, protectEjs, setAsideEjsElements } from './ejs';
+import { assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
 import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
 
 export { ParseError };
 export * from './meta';
 
-const PLUGINS = [babel, estree, html, markdown, postcss, typescript, yaml];
+const PLUGINS = [babel, estree, markdown, postcss, typescript, yaml];
 
 /** Prettier syntax errors carry `loc.start` (1-based line, column). */
 function rethrow(error: unknown): never {
@@ -33,15 +33,37 @@ function rethrow(error: unknown): never {
   throw error;
 }
 
-export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
-  const config = { ...options, parser: LANGUAGES[language].parser, plugins: PLUGINS, endOfLine: 'lf' as const };
-  if (language !== 'ejs') return prettier.format(text, config).catch(rethrow);
-  ejsTags(text); // reports an unclosed tag at its real location
+/**
+ * HTML and EJS use js-beautify, the engine of VS Code's built-in HTML formatter. Prettier re-wraps
+ * text at printWidth and splits tags (`</b⏎>`), which reads as broken lines. Text is never wrapped here.
+ */
+function formatMarkup(text: string, ejs: boolean, options: CodeFormatOptions): string {
+  const indent = { indent_size: options.tabWidth, indent_with_tabs: options.useTabs, end_with_newline: false };
+  // The typings lack the nested js/css options, which stop a blank line before </script> and </style>.
+  const config: HTMLBeautifyOptions & { js: JSBeautifyOptions; css: CSSBeautifyOptions } = {
+    ...indent,
+    end_with_newline: true,
+    wrap_line_length: 0,
+    max_preserve_newlines: 1,
+    indent_inner_html: true,
+    extra_liners: [],
+    templating: [ejs ? 'erb' : 'none'],
+    js: indent,
+    css: indent,
+  };
+  if (!ejs) return beautifyHtml(text, config);
+  const tags = ejsTags(text); // also reports an unclosed tag at its real location
   const elements = setAsideEjsElements(text);
-  const guarded = protectEjs(elements.html);
-  const formatted = await prettier.format(guarded.html, config).catch(rethrow);
-  assertSameEndTags(guarded.html, formatted);
-  return elements.restore(guarded.restore(formatted));
+  const formatted = elements.restore(beautifyHtml(elements.html, config));
+  assertSameEjsTags(tags, formatted);
+  assertSameEndTags(text, formatted);
+  return formatted;
+}
+
+export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
+  const { parser } = LANGUAGES[language];
+  if (parser === null) return formatMarkup(text, language === 'ejs', options);
+  return prettier.format(text, { ...options, parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
 }
 
 const LICENSE = /^!|@license|@preserve/i;
@@ -71,10 +93,32 @@ async function minifyJavaScript(text: string, comments: CommentMode): Promise<st
   }
 }
 
+/**
+ * html-minifier-terser reports a parse error with the whole rest of the document. Keep its start,
+ * and find it in `source` for a line and column (Go to Error).
+ */
+async function runHtmlMinifier(text: string, options: HtmlOptions, source: string): Promise<string> {
+  try {
+    return await minifyHtml(text, options);
+  } catch (error) {
+    const rest = /^Parse Error: ([\s\S]*)$/.exec(error instanceof Error ? error.message : '')?.[1];
+    if (rest === undefined) throw error;
+    // The minifier swaps ignored fragments for tab-delimited ids; cut there so they never show.
+    const snippet = rest.split('\t')[0].split('\n')[0].slice(0, 40).trim();
+    const at = snippet ? source.indexOf(snippet) : -1;
+    const hint = /^<[^a-zA-Z!/?]/.test(snippet) ? ' (write a "<" in text as &lt;)' : '';
+    const reason = `The HTML minifier could not parse the markup that starts with "${snippet}"${hint}`;
+    if (at === -1) throw new ParseError(reason);
+    const before = source.slice(0, at);
+    throw new ParseError(reason, before.split('\n').length, at - before.lastIndexOf('\n'));
+  }
+}
+
 async function minifyMarkup(text: string, ejs: boolean, comments: CommentMode): Promise<string> {
   const options: HtmlOptions = {
     collapseWhitespace: true,
     conservativeCollapse: true, // keeps one space where there was whitespace, so inline layout never changes
+    collapseBooleanAttributes: true, // `selected`, not `selected="selected"`
     removeComments: comments !== 'preserveAll',
     ignoreCustomComments: comments === 'preserveImportant' ? [/^!/, /@license|@preserve/i] : [],
     minifyCSS: true,
@@ -82,14 +126,12 @@ async function minifyMarkup(text: string, ejs: boolean, comments: CommentMode): 
     caseSensitive: true,
     keepClosingSlash: true,
   };
-  if (!ejs) return minifyHtml(text, options);
-  const tags = ejsTags(text).map((t) => t.text);
+  if (!ejs) return runHtmlMinifier(text, options, text);
+  const tags = ejsTags(text);
   const elements = setAsideEjsElements(text);
-  const minified = elements.restore(await minifyHtml(elements.html, { ...options, ignoreCustomFragments: [/<%(?!%)[\s\S]*?%>/] }));
-  const after = ejsTags(minified).map((t) => t.text);
-  if (after.length !== tags.length || after.some((t, i) => t !== tags[i])) {
-    throw new Error('Minifying would change an EJS tag.');
-  }
+  // `<%%` is EJS's literal `<%`: kept as a fragment, or the HTML parser stops at it.
+  const minified = elements.restore(await runHtmlMinifier(elements.html, { ...options, ignoreCustomFragments: [/<%(?!%)[\s\S]*?%>/, /<%%/] }, text));
+  assertSameEjsTags(tags, minified);
   return minified;
 }
 

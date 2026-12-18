@@ -21,13 +21,30 @@ npm run lint
 | `engine.test.ts` | Parse errors with locations; UTF-8 byte sizes; invalid comment patterns; CRLF input; formatting is lossless (`minify(pretty(x)) == minify(x)`); validation of custom presets. |
 | `compat.test.ts` | `tests/fixtures/modern.css` (modern at-rules, nesting, functions, data URLs, Unicode, escapes, hacks) × 4 layouts × 5 levels: the output parses, required tokens survive, and a second run changes nothing. Formatting keeps every declaration in order. A regression test checks that formatting scales linearly. A roughly 1 MB stylesheet is processed in bounded time. |
 | `worker.test.ts` | The worker thread returns exactly the inline result, rethrows parse errors with their location, and Cancel terminates a long run in under 2 s. Code jobs (format/minify of other languages) match the inline call and keep error locations. |
-| `languages.test.ts` | Language mapping (`*.ejs` by file name). Exact Prettier output for each language; editor and quote options; JSON big numbers; syntax errors with line. EJS format: every tag kept in order; stable on a second run; `<script>`/`<style>` and HTML comments with EJS kept as written; template literals in plain scripts kept; refuses when closing tags would be added; unclosed tag location; document text that looks like a placeholder. Minify: JavaScript keeps top-level names and follows the comment mode; JSON keeps strings and big numbers; HTML keeps `<pre>` and minifies inline CSS/JS; EJS keeps tags and scripts with EJS; refused languages. |
+| `languages.test.ts` | Language mapping (`*.ejs` by file name). Exact formatter output for each language; HTML never wraps text or splits a tag (regression for 2.0.0); `<pre>`/`<textarea>` kept and no blank line before `</style>`/`</script>`; editor and quote options; JSON big numbers; syntax errors with line. EJS format: every tag kept in order; stable on a second run; `<script>`/`<style>` and HTML comments with EJS kept as written; template literals in plain scripts kept; a two-branch template gets no extra closing tag; unclosed tag location. Minify also: literal `<%%` (regression), short boolean attributes, short parse errors with location and `&lt;` hint. Minify: JavaScript keeps top-level names and follows the comment mode; JSON keeps strings and big numbers; HTML keeps `<pre>` and minifies inline CSS/JS; EJS keeps tags and scripts with EJS; refused languages. |
 
 ## Browser validation (`tests/browser`, puppeteer-core with a local Edge or Chrome)
 
 `tests/fixtures/page.html` is rendered with `site.css` (a realistic stylesheet with plenty to optimize) and with `modern.css`, at 375 px and 1280 px. For every element and its `::before`/`::after`, every computed property is captured for the original and for each transformed stylesheet, then compared. This runs for each layout at level None, and for minify and pretty at every optimization level. Aggressive ignores `animation-name`, `z-index` and custom properties, which it changes by design.
 
 **Pixel oracle.** `getComputedStyle` sometimes serializes equivalent values differently. For example, `linear-gradient(to bottom, #fff 0%, #f5f5f5 100%)` keeps its explicit `0%`/`100%` stops, while the optimized `linear-gradient(180deg,#fff,#f5f5f5)` does not, although both paint the same. Differences in paint-only properties (`background-image`, `mask-image`, `border-image-source`, `list-style-image`) are therefore not accepted on the text alone. Instead, full-page screenshots of both versions are compared pixel by pixel and must match within ±2 per channel. Chromium dithers gradients, and rendering the *same* CSS twice already differs by 1. For screenshots, animations are frozen at a fixed point (`animation-delay:-10s; animation-play-state:paused`) so frames are comparable. Two sanity tests make sure both oracles detect real changes.
+
+`markup.test.ts` (same browser) checks that HTML and EJS look the same after format and minify.
+
+- **Fixtures:**
+  - `tests/fixtures/markup/site.html`: a realistic page.
+  - `tricky.html`: `<pre>` with two leading newlines, glued inline-block elements, labels with inputs, JSON-LD and `text/template` scripts, `onclick`, `<noscript>`, Unicode, `&nbsp;`, and long lines.
+  - `page.ejs`: branches, loops, attributes, `<%%`, `<%_ _%>`, and a script with data.
+- **Variants:** each fixture is rendered as written and after formatting (2 spaces, tabs) and minifying (keep and remove comments). EJS is rendered with the real `ejs` package and two data sets.
+- **Compared at 375 and 1280 px:**
+  - `innerText`, which includes the spaces between inline elements;
+  - the element tree with attributes;
+  - form values, `<pre>` text, and script output;
+  - the result of clicking `onclick` elements;
+  - full-page screenshots, which must match within ±2 per channel.
+
+  Two attribute values are compared differently. The viewport meta content ignores spaces. Inline handlers are compared by clicking.
+- **Also checked:** formatting twice changes nothing. Two sanity tests make sure an added space between glued inline elements, and a change inside `<pre>`, are detected.
 
 ## Integration tests (`tests/integration`, @vscode/test-electron)
 
@@ -53,7 +70,7 @@ They cover:
   - **JavaScript:** the action menu offers Format first; Minify and undo.
   - **Diff preview:** Preview Format, with **Apply** pressed through `notification.acceptPrimaryAction`; `previewBeforeApply`, then dismissing the question discards.
   - **Errors:** a syntax error leaves the file unchanged.
-  - **EJS:** format and minify keep the tags and the script; the branch template is refused.
+  - **EJS:** format and minify keep the tags and the script; the branch template is formatted with no closing tag added.
   - **Other languages:** JSON big numbers; HTML `<pre>`; TypeScript minify refused and format works; Markdown, YAML and SCSS formatting; a plain text file is never changed; the project `.prettierrc` is used.
   - Menus are driven with `quickInput.next` / `quickInput.accept`.
   - `tests/fixtures/workspace` is excluded from `tsc` and ESLint, because it contains deliberately broken files.
