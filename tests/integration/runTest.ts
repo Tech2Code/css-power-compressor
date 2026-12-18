@@ -1,5 +1,5 @@
 import { join } from 'path';
-import { mkdtempSync } from 'fs';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { runTests } from '@vscode/test-electron';
 
@@ -12,11 +12,18 @@ async function main(): Promise<void> {
   const extensionDevelopmentPath = process.env.EXTENSION_PATH ?? root;
   const userDataDir = mkdtempSync(join(tmpdir(), 'cpc-user-'));
   const extensionsDir = mkdtempSync(join(tmpdir(), 'cpc-ext-'));
+  // Newer VS Code builds open the Chat view at startup; it takes keyboard focus, so `undo` and
+  // Format Document would act on the chat input instead of the test editor.
+  mkdirSync(join(userDataDir, 'User'), { recursive: true });
+  writeFileSync(join(userDataDir, 'User', 'settings.json'), JSON.stringify({ 'chat.disableAIFeatures': true, 'workbench.startupEditor': 'none' }));
+  // A temporary copy of tests/fixtures/workspace (one sample file per language), so tests never touch the repository.
+  const workspace = mkdtempSync(join(tmpdir(), 'cpc-ws-'));
+  cpSync(join(root, 'tests', 'fixtures', 'workspace'), workspace, { recursive: true });
   await runTests({
     version: process.env.VSCODE_VERSION ?? 'stable',
     extensionDevelopmentPath,
     extensionTestsPath: join(__dirname, 'index'),
-    launchArgs: ['--disable-extensions', `--user-data-dir=${userDataDir}`, `--extensions-dir=${extensionsDir}`, '--skip-welcome', '--skip-release-notes'],
+    launchArgs: [workspace, '--disable-extensions', `--user-data-dir=${userDataDir}`, `--extensions-dir=${extensionsDir}`, '--skip-welcome', '--skip-release-notes'],
   });
 }
 

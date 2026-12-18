@@ -1,8 +1,8 @@
 # Find the toolbar button
 
-Open any `.css` file. The **CSS Power Compressor** button appears at the top right of the editor.
+Open any `.css` file. The **CSS Power Compressor** button appears at the top right of the editor. It also appears on JavaScript, TypeScript, JSON, YAML, Markdown, HTML, EJS, SCSS and Less files, where it offers Format and Minify.
 
-Click it, or press `Ctrl+Alt+Shift+C` (`Cmd+Alt+Shift+C` on macOS), to choose a layout or compression preset.
+Click it, or press `Shift+Alt+X` (`Shift+Option+X` on macOS), to choose a layout or compression preset.
 
 Other ways in:
 

@@ -2,6 +2,42 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-18
+
+### Added
+
+- **Formatting for other languages** with Prettier 3: SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, JSON with Comments, YAML, Markdown, HTML and EJS. Options come from the editor indentation, the new `code.*` settings, and the project's JSON Prettier config (`.prettierrc`, `.prettierrc.json`, `package.json` `"prettier"`).
+- **Minify for JavaScript** (terser, top-level names kept), **JSON** (whitespace outside strings only), **HTML and EJS** (html-minifier-terser). `comments.mode` applies, and a backup is saved first.
+- **EJS support:** `*.ejs` files get the `ejs` language.
+  - `<% %>` tags are protected and checked, so they are never changed, moved or dropped.
+  - `<script>`, `<style>` and HTML comments that contain EJS are kept as written.
+  - Templates whose elements open in two `<% if %>` branches are refused instead of getting extra closing tags.
+- Diff preview with Apply / Discard for other languages (`previewBeforeApply`, or **Preview…** in the action menu).
+- The action menu follows the file: CSS shows its layouts and presets (the menu now says so, and that other files get Format and Minify), while JavaScript, TypeScript, HTML, EJS, JSON and the rest get Format, Minify and their previews.
+- Format Document provider for all the new languages.
+- Settings `code.printWidth`, `code.singleQuote`, `code.semi`, `code.trailingComma`, `code.useProjectPrettierConfig`.
+- **Short keyboard shortcuts**, three keys each, next to VS Code's own `Shift+Alt+F` (Format Document):
+  - `Shift+Alt+M`: Minify.
+  - `Shift+Alt+P`: Preview.
+  - `Shift+Alt+X`: action menu.
+
+  On macOS they are `Shift+Option+…`. The 1.x shortcuts `Ctrl+Alt+Shift+C/M/P` still work.
+
+### Changed
+
+- **Minify** and **Format** (previously "Minify CSS" / "Format CSS"), **Show Actions…**, **Preview Changes**, the editor title button, the context submenu and their shortcuts now work in every supported language. The CSS layouts, presets and the panel stay CSS-only.
+- Prettier and the minifiers are a separate bundle (`dist/languages/index.js`, about 3 MB), loaded on first use. Files above 100 KB in other languages run in the worker thread with Cancel.
+- The keybinding test now compares modifiers in any order and ignores this extension's own entries. Previously it compared the raw text, so it could never detect a collision for a shortcut with several modifiers.
+
+### Bug fixes
+
+- `Ctrl+Alt+Shift+S` (Structured Media Query) hid VS Code's own Chat command **Attach App Window Screenshot**, which uses the same keys in current VS Code builds. The shortcut is removed (see Breaking changes).
+
+### Breaking changes
+
+- **`Ctrl+Alt+Shift+S` no longer runs Structured Media Query.** Use the action menu (`Shift+Alt+X`), or assign your own key to `cssPowerCompressor.structured` in **Keyboard Shortcuts**.
+- The extension now activates for, and contributes a formatter to, the new languages. If you have no `editor.defaultFormatter` for one of them, VS Code may ask which formatter to use.
+
 ## [1.1.2] - 2026-12-17
 
 ### Changed

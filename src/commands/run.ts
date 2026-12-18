@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
-import { CssParseError, transform } from '../engine';
+import { transform } from '../engine';
+import { isParseError } from '../errors';
 import { backupEnabled, buildOptions, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, presetLevel, previewBeforeApply, type Indentation } from '../config/settings';
 import type { Preset, TransformResult } from '../types';
 import { writeBackup } from '../utils/backup';
@@ -10,6 +11,7 @@ let workerScript: string | undefined;
 export function setWorkerScript(path: string): void {
   workerScript = path;
 }
+export const workerScriptPath = (): string | undefined => workerScript;
 
 /** What a command works on: the whole document or the primary selection. */
 export interface Target {
@@ -27,7 +29,7 @@ export function activeCssEditor(): vscode.TextEditor | undefined {
     return undefined;
   }
   if (editor.document.languageId !== 'css') {
-    void vscode.window.showWarningMessage(`CSS Power Compressor works on CSS files; this file is ${editor.document.languageId}.`);
+    void vscode.window.showWarningMessage(`CSS Power Compressor: this command uses the CSS layouts and works on CSS files; this file is ${editor.document.languageId}. Use Format or Minify from the action menu instead.`);
     return undefined;
   }
   return editor;
@@ -68,12 +70,12 @@ export function describeSavings(r: Pick<TransformResult, 'originalBytes' | 'outp
 }
 
 /** Shows a parse or engine error. The document is never modified when this runs. */
-export function reportError(error: unknown, target: Target): void {
-  if (error instanceof CssParseError && error.line !== undefined) {
+export function reportError(error: unknown, target: Target, language = 'CSS'): void {
+  if (isParseError(error) && error.line !== undefined) {
     const line = target.range.start.line + error.line - 1;
     const column = (error.line === 1 ? target.range.start.character : 0) + (error.column ?? 1) - 1;
     void vscode.window
-      .showErrorMessage(`CSS Power Compressor: the CSS could not be parsed, so your file was left unchanged. ${error.reason} at line ${line + 1}, column ${column + 1}.`, 'Go to Error')
+      .showErrorMessage(`CSS Power Compressor: the ${language} could not be parsed, so your file was left unchanged. ${error.reason} at line ${line + 1}, column ${column + 1}.`, 'Go to Error')
       .then((choice) => {
         if (choice) {
           const pos = new vscode.Position(line, column);

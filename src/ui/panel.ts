@@ -5,7 +5,7 @@ import { TOGGLE_INFO } from '../compressor/toggleInfo';
 import { allPresets, backupEnabled, customPresets, indentationFor, presetLevel, saveCustomPresets, settingsOverrides } from '../config/settings';
 import { OPTIMIZER_TOGGLES, type CommentMode, type FormatMode, type OptimizationLevel, type OptimizerOverrides, type Preset, type TransformResult } from '../types';
 import { applyText, compute, describeSavings, reportError, showWarnings, type Target } from '../commands/run';
-import { CssParseError } from '../engine';
+import { ParseError } from '../engine';
 
 const MODES: readonly FormatMode[] = ['minify', 'oneRulePerLine', 'structured', 'pretty', 'custom'];
 const LEVELS: readonly OptimizationLevel[] = ['none', 'conservative', 'standard', 'advanced', 'aggressive'];
@@ -176,7 +176,7 @@ export class PreviewPanel {
     } catch (error) {
       if (request !== this.request) return false;
       this.last = undefined;
-      const text = error instanceof CssParseError ? `The CSS could not be parsed: ${error.message}. Nothing will be applied.` : String(error instanceof Error ? error.message : error);
+      const text = error instanceof ParseError ? `The CSS could not be parsed: ${error.message}. Nothing will be applied.` : String(error instanceof Error ? error.message : error);
       this.post({ type: 'result', original: truncate(original), output: '', error: text, toggles });
       return false;
     }

@@ -29,9 +29,17 @@ Three modes: preserve all, keep only important or license comments plus your reg
 
 Ten built-in presets, Production CSS first: Production CSS, Minimal, Standard, Maximum Safe, Aggressive, Standard Readable CSS, One Rule Per Line, Structured Media Query, Preserve Everything, and Custom. In the action menu each one shows a sample of its output. Preserve Everything is left out of the menu (it matches Readable unless comments are being removed); it is still in the panel and the `defaultPreset` setting. You can also save your own presets from the panel, then rename, duplicate, delete (with Undo) or apply them with **Manage Custom Presets…**.
 
+## Other languages
+
+- **Format** (Prettier): SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, JSON with Comments, YAML, Markdown, HTML and EJS.
+- **Minify:** JavaScript (terser), JSON (whitespace outside strings), HTML and EJS (html-minifier-terser).
+- EJS `<% %>` tags are protected and checked: they are never changed, moved or dropped.
+- Options come from the editor indentation, the `code.*` settings and the project's JSON Prettier config.
+- Format Document provider, diff preview with Apply / Discard, backup before minify, and a worker thread above 100 KB.
+
 ## User interface
 
-- **Editor title button** on CSS files. It opens a menu of every layout and preset; each preset has a preview (eye) button.
+- **Editor title button** on supported files. On CSS it opens a menu of every layout and preset, each with a preview (eye) button. On other languages it offers Format, Minify and their previews.
 - **Preview panel:**
   - Original and result side by side.
   - Original size, new size, bytes saved and percentage.

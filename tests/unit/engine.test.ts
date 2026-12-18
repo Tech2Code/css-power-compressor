@@ -1,14 +1,14 @@
 import assert from 'assert/strict';
-import { CssParseError, transform } from '../../src/engine';
+import { ParseError, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
 import { BUILT_IN_PRESETS, parseCustomPreset } from '../../src/presets';
 import { run } from './helpers';
 
 describe('engine', () => {
   it('rejects invalid CSS with a location and never returns output', async () => {
-    await assert.rejects(run('.a { color: red;\n.b { x', 'pretty'), (e: unknown) => e instanceof CssParseError && e.line !== undefined);
-    await assert.rejects(run('.a { color: red', 'minify', { level: 'advanced' }), CssParseError);
-    await assert.rejects(run('}', 'pretty'), (e: unknown) => e instanceof CssParseError && e.line === 1 && e.column === 1);
+    await assert.rejects(run('.a { color: red;\n.b { x', 'pretty'), (e: unknown) => e instanceof ParseError && e.line !== undefined);
+    await assert.rejects(run('.a { color: red', 'minify', { level: 'advanced' }), ParseError);
+    await assert.rejects(run('}', 'pretty'), (e: unknown) => e instanceof ParseError && e.line === 1 && e.column === 1);
   });
 
   it('reports byte sizes in UTF-8', async () => {

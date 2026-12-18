@@ -27,7 +27,7 @@ describe('integration', () => {
 
   afterEach(async () => {
     await vscode.commands.executeCommand('workbench.action.closeAllEditors');
-    for (const key of ['formatMode', 'optimization.level', 'custom.indentStyle', 'custom.declarations', 'performance.largeFileThresholdKB', 'backup.enabled']) {
+    for (const key of ['formatMode', 'optimization.level', 'custom.indentStyle', 'custom.declarations', 'performance.largeFileThresholdKB', 'backup.enabled', 'previewBeforeApply']) {
       await cfg().update(key, undefined, vscode.ConfigurationTarget.Global);
     }
   });
@@ -55,10 +55,11 @@ describe('integration', () => {
       for (const c of pkg().contributes.commands as { command: string }[]) assert.ok(all.includes(c.command), c.command);
     });
 
-    it('shows its own icon in the editor title bar for CSS files only', async () => {
+    it('shows its own icon in the editor title bar for supported files only', async () => {
       const item = (pkg().contributes.menus['editor/title'] as { command: string; when: string; group: string }[])[0];
       assert.equal(item.command, 'cssPowerCompressor.showMenu');
-      assert.equal(item.when, 'editorLangId == css');
+      for (const id of ['css', 'javascript', 'typescriptreact', 'json', 'html', 'ejs', 'markdown']) assert.match(item.when, new RegExp(`\\b${id}\\b`));
+      assert.doesNotMatch(item.when, /plaintext|python/);
       assert.equal(item.group, 'navigation');
       const icon = (pkg().contributes.commands as { command: string; icon?: { light: string; dark: string } }[]).find((c) => c.command === item.command)?.icon;
       assert.ok(icon);
@@ -66,10 +67,27 @@ describe('integration', () => {
       for (const file of [icon.light, icon.dark]) await vscode.workspace.fs.stat(vscode.Uri.joinPath(root, file));
     });
 
-    it('adds a CSS-only context submenu', () => {
+    it('adds a context submenu whose CSS layout commands show on CSS only', () => {
       const entry = (pkg().contributes.menus['editor/context'] as { submenu: string; when: string }[])[0];
-      assert.equal(entry.when, 'editorLangId == css');
-      assert.ok((pkg().contributes.menus[entry.submenu] as unknown[]).length >= 6);
+      assert.match(entry.when, /\bejs\b/);
+      const items = pkg().contributes.menus[entry.submenu] as { command: string; when?: string }[];
+      assert.ok(items.length >= 6);
+      for (const item of items) {
+        const generic = ['minify', 'format', 'preview', 'showMenu'].includes(item.command.split('.')[1]);
+        assert.equal(item.when, generic ? undefined : 'editorLangId == css', item.command);
+      }
+    });
+
+    it('has short Shift+Alt shortcuts for Minify, Preview and the action menu, in every supported language', () => {
+      const keys = pkg().contributes.keybindings as { command: string; key: string; mac: string; when: string }[];
+      for (const [key, command] of [['shift+alt+m', 'minify'], ['shift+alt+p', 'preview'], ['shift+alt+x', 'showMenu']]) {
+        const kb = keys.find((k) => k.key === key);
+        assert.ok(kb, key);
+        assert.equal(kb.command, `cssPowerCompressor.${command}`);
+        assert.equal(kb.mac, key);
+        assert.match(kb.when, /editorTextFocus/);
+        assert.match(kb.when, /\bejs\b/);
+      }
     });
 
     it('keybindings do not collide with VS Code default keybindings', async () => {
@@ -77,8 +95,12 @@ describe('integration', () => {
       await wait(500);
       const text = vscode.window.activeTextEditor?.document.getText() ?? '';
       assert.ok(text.length > 10000, 'default keybindings loaded');
-      const defaults = new Set([...text.matchAll(/"key":\s*"([^"]+)"/g)].map((m) => m[1].toLowerCase()));
-      for (const kb of pkg().contributes.keybindings as { key: string }[]) assert.ok(!defaults.has(kb.key.toLowerCase()), `${kb.key} is a default keybinding`);
+      // VS Code writes modifiers in its own order (ctrl+shift+alt+c): compare them as sets.
+      const normalize = (key: string): string => key.toLowerCase().split(' ').map((chord) => chord.split('+').sort().join('+')).join(' ');
+      // The file also lists this extension's own keybindings; those are not collisions.
+      const defaults = new Set([...text.matchAll(/"key":\s*"([^"]+)",\s*"command":\s*"([^"]+)"/g)].filter((m) => !m[2].startsWith('cssPowerCompressor.')).map((m) => normalize(m[1])));
+      assert.ok(defaults.has(normalize('shift+alt+c')), 'the check sees VS Code\'s own Shift+Alt+C (Copy Path)');
+      for (const kb of pkg().contributes.keybindings as { key: string }[]) assert.ok(!defaults.has(normalize(kb.key)), `${kb.key} is a default keybinding`);
     });
   });
 
@@ -147,10 +169,17 @@ describe('integration', () => {
       assert.equal(editor.document.version, version, 'no edit was made');
     });
 
-    it('does nothing on non-CSS files', async () => {
-      const editor = await open('{"a": 1}', 'json');
+    it('does nothing on unsupported files', async () => {
+      const editor = await open('a   b', 'plaintext');
       await run('minify');
-      assert.equal(editor.document.getText(), '{"a": 1}');
+      await run('format');
+      assert.equal(editor.document.getText(), 'a   b');
+    });
+
+    it('CSS layout commands leave other languages alone', async () => {
+      const editor = await open('const a={b:1}', 'javascript');
+      await run('structured');
+      assert.equal(editor.document.getText(), 'const a={b:1}');
     });
 
     it('uses the progress path for large inputs', async () => {
@@ -169,6 +198,76 @@ describe('integration', () => {
       const files = await vscode.workspace.fs.readDirectory(dir);
       const contents = await Promise.all(files.map(([name]) => vscode.workspace.fs.readFile(vscode.Uri.joinPath(dir, name))));
       assert.ok(contents.some((c) => Buffer.from(c).toString('utf8') === '.backup{color:#ff0000}'));
+    });
+  });
+
+  describe('other languages', () => {
+    it('Format formats JavaScript with Prettier and the editor indentation, as one undo step', async () => {
+      const editor = await open('function f(a){if(a){return 1}}', 'javascript');
+      editor.options = { tabSize: 4, insertSpaces: true };
+      await run('format');
+      assert.equal(editor.document.getText(), 'function f(a) {\n    if (a) {\n        return 1;\n    }\n}\n');
+      await vscode.commands.executeCommand('undo');
+      assert.equal(editor.document.getText(), 'function f(a){if(a){return 1}}');
+    });
+
+    it('Minify minifies JSON and JavaScript', async () => {
+      const json = await open('{\n  "a": [1, 2],\n  "b": "x y"\n}\n', 'json');
+      await run('minify');
+      assert.equal(json.document.getText(), '{"a":[1,2],"b":"x y"}');
+      const js = await open('function add(a, b) {\n  return a + b;\n}\n', 'javascript');
+      await run('minify');
+      assert.equal(js.document.getText(), 'function add(n,d){return n+d}');
+    });
+
+    it('formats and minifies EJS without touching its tags', async () => {
+      const src = '<ul>\n<% items.forEach(function(i){ %>\n<li><%= i %></li>\n<% }) %>\n</ul>\n';
+      const editor = await open(src, 'ejs');
+      editor.options = { tabSize: 2, insertSpaces: true };
+      await run('format');
+      assert.equal(editor.document.getText(), '<ul>\n  <% items.forEach(function(i){ %>\n  <li><%= i %></li>\n  <% }) %>\n</ul>\n');
+      await run('minify');
+      assert.equal(editor.document.getText(), '<ul> <% items.forEach(function(i){ %> <li><%= i %></li> <% }) %> </ul> '); // the final newline stays as one space (conservativeCollapse)
+    });
+
+    it('does not minify TypeScript and leaves it unchanged', async () => {
+      const editor = await open('let a: number = 1;\n', 'typescript');
+      await run('minify');
+      assert.equal(editor.document.getText(), 'let a: number = 1;\n');
+    });
+
+    it('leaves the file untouched on a syntax error', async () => {
+      const editor = await open('const = ;', 'javascript');
+      const version = editor.document.version;
+      await run('format');
+      assert.equal(editor.document.version, version);
+    });
+
+    it('runs large files in the worker thread', async () => {
+      await cfg().update('performance.largeFileThresholdKB', 0, vscode.ConfigurationTarget.Global);
+      const editor = await open('const a={b:1}', 'javascript');
+      await run('format');
+      assert.equal(editor.document.getText(), 'const a = { b: 1 };\n');
+    });
+
+    it('previewBeforeApply shows the result in a diff and changes nothing until Apply', async () => {
+      await cfg().update('previewBeforeApply', true, vscode.ConfigurationTarget.Global);
+      const editor = await open('{ "a": 1 }', 'json');
+      void run('minify');
+      await wait(1500);
+      const diff = vscode.window.tabGroups.all.flatMap((g) => g.tabs).map((t) => t.input).find((i): i is vscode.TabInputTextDiff => i instanceof vscode.TabInputTextDiff);
+      assert.ok(diff, 'a diff editor is open');
+      assert.equal((await vscode.workspace.openTextDocument(diff.modified)).getText(), '{"a":1}');
+      assert.equal(editor.document.getText(), '{ "a": 1 }');
+    });
+
+    it('Format Document works for YAML when chosen as its formatter', async () => {
+      await vscode.workspace.getConfiguration('', { languageId: 'yaml' }).update('editor.defaultFormatter', ID, vscode.ConfigurationTarget.Global, true);
+      const editor = await open('a:   1\nb:\n    - x\n', 'yaml');
+      editor.options = { tabSize: 2, insertSpaces: true };
+      await vscode.commands.executeCommand('editor.action.formatDocument');
+      assert.equal(editor.document.getText(), 'a: 1\nb:\n  - x\n');
+      await vscode.workspace.getConfiguration('', { languageId: 'yaml' }).update('editor.defaultFormatter', undefined, vscode.ConfigurationTarget.Global, true);
     });
   });
 

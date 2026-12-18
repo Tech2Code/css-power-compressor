@@ -3,8 +3,13 @@
     "target": "ES2022",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "lib": ["ES2022"],
-    "types": ["node", "mocha"],
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node",
+      "mocha"
+    ],
     "outDir": "out",
     "rootDir": ".",
     "strict": true,
@@ -17,5 +22,11 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "tests"]
+  "include": [
+    "src",
+    "tests"
+  ],
+  "exclude": [
+    "tests/fixtures/workspace"
+  ]
 }

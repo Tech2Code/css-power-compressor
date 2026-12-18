@@ -1,8 +1,8 @@
 {
   "name": "css-power-compressor",
   "displayName": "CSS Power Compressor",
-  "description": "Minify, optimize and format CSS in five layouts — including one-rule-per-line and structured media queries — with a live size preview, safe defaults and an AST-based engine.",
-  "version": "1.1.2",
+  "description": "Format and minify CSS, SCSS, Less, JavaScript, TypeScript, JSX, JSON, YAML, Markdown, HTML and EJS. CSS gets five layouts (one-rule-per-line, structured media queries), presets and a size preview; EJS tags stay safe.",
+  "version": "2.0.0",
   "publisher": "csspowertools",
   "license": "MIT",
   "repository": {
@@ -33,14 +33,37 @@
     "compress",
     "formatter",
     "beautify",
+    "prettier",
+    "ejs",
+    "html",
+    "javascript",
+    "typescript",
+    "json",
+    "scss",
+    "less",
+    "yaml",
+    "markdown",
     "cssnano",
+    "terser",
     "optimize",
     "media query",
     "one line"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onLanguage:css"
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:yaml",
+    "onLanguage:markdown",
+    "onLanguage:html",
+    "onLanguage:ejs"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -67,12 +90,12 @@
       },
       {
         "command": "cssPowerCompressor.minify",
-        "title": "Minify CSS",
+        "title": "Minify",
         "category": "CSS Power Compressor"
       },
       {
         "command": "cssPowerCompressor.format",
-        "title": "Format CSS",
+        "title": "Format",
         "category": "CSS Power Compressor"
       },
       {
@@ -136,14 +159,14 @@
       "editor/title": [
         {
           "command": "cssPowerCompressor.showMenu",
-          "when": "editorLangId == css",
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)",
           "group": "navigation"
         }
       ],
       "editor/context": [
         {
           "submenu": "cssPowerCompressor.context",
-          "when": "editorLangId == css",
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)",
           "group": "1_modification@100"
         }
       ],
@@ -154,7 +177,8 @@
         },
         {
           "command": "cssPowerCompressor.compressWithPreset",
-          "group": "1_run@2"
+          "group": "1_run@2",
+          "when": "editorLangId == css"
         },
         {
           "command": "cssPowerCompressor.format",
@@ -162,15 +186,18 @@
         },
         {
           "command": "cssPowerCompressor.oneRulePerLine",
-          "group": "2_layout@2"
+          "group": "2_layout@2",
+          "when": "editorLangId == css"
         },
         {
           "command": "cssPowerCompressor.structured",
-          "group": "2_layout@3"
+          "group": "2_layout@3",
+          "when": "editorLangId == css"
         },
         {
           "command": "cssPowerCompressor.customFormat",
-          "group": "2_layout@4"
+          "group": "2_layout@4",
+          "when": "editorLangId == css"
         },
         {
           "command": "cssPowerCompressor.preview",
@@ -184,7 +211,7 @@
       "commandPalette": [
         {
           "command": "cssPowerCompressor.showMenu",
-          "when": "editorLangId == css"
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
         },
         {
           "command": "cssPowerCompressor.openPanel",
@@ -192,11 +219,11 @@
         },
         {
           "command": "cssPowerCompressor.minify",
-          "when": "editorLangId == css"
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
         },
         {
           "command": "cssPowerCompressor.format",
-          "when": "editorLangId == css"
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
         },
         {
           "command": "cssPowerCompressor.oneRulePerLine",
@@ -220,34 +247,46 @@
         },
         {
           "command": "cssPowerCompressor.preview",
-          "when": "editorLangId == css"
+          "when": "(editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
         }
       ]
     },
     "keybindings": [
       {
+        "command": "cssPowerCompressor.minify",
+        "key": "shift+alt+m",
+        "mac": "shift+alt+m",
+        "when": "editorTextFocus && !editorReadonly && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
+      },
+      {
+        "command": "cssPowerCompressor.preview",
+        "key": "shift+alt+p",
+        "mac": "shift+alt+p",
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
+      },
+      {
+        "command": "cssPowerCompressor.showMenu",
+        "key": "shift+alt+x",
+        "mac": "shift+alt+x",
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
+      },
+      {
         "command": "cssPowerCompressor.showMenu",
         "key": "ctrl+alt+shift+c",
         "mac": "cmd+alt+shift+c",
-        "when": "editorTextFocus && editorLangId == css"
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
       },
       {
         "command": "cssPowerCompressor.minify",
         "key": "ctrl+alt+shift+m",
         "mac": "cmd+alt+shift+m",
-        "when": "editorTextFocus && !editorReadonly && editorLangId == css"
-      },
-      {
-        "command": "cssPowerCompressor.structured",
-        "key": "ctrl+alt+shift+s",
-        "mac": "cmd+alt+shift+s",
-        "when": "editorTextFocus && !editorReadonly && editorLangId == css"
+        "when": "editorTextFocus && !editorReadonly && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
       },
       {
         "command": "cssPowerCompressor.preview",
         "key": "ctrl+alt+shift+p",
         "mac": "cmd+alt+shift+p",
-        "when": "editorTextFocus && editorLangId == css"
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
       }
     ],
     "configuration": {
@@ -437,7 +476,7 @@
             "Keep /*! … */ comments, comments containing @license or @preserve, and comments matching comments.preservePatterns.",
             "Remove every comment, license comments included."
           ],
-          "markdownDescription": "Comment handling for presets that do not set their own (Production CSS keeps license comments only).",
+          "markdownDescription": "Comment handling for presets that do not set their own (Production CSS keeps license comments only). Also applies to JavaScript, HTML and EJS minification (`/*! … */`, `@license` and `@preserve` count as important there too). Formatting never removes comments.",
           "order": 4
         },
         "cssPowerCompressor.comments.preservePatterns": {
@@ -471,7 +510,7 @@
           "type": "number",
           "default": 500,
           "minimum": 0,
-          "markdownDescription": "Inputs above this size show a progress notification with Cancel.",
+          "markdownDescription": "Inputs above this size run in a worker thread with a progress notification and Cancel. For languages other than CSS the limit is 100 KB at most.",
           "order": 9
         },
         "cssPowerCompressor.performance.maxFileSizeKB": {
@@ -663,6 +702,43 @@
           "default": true,
           "description": "Custom layout: end the file with a newline.",
           "order": 33
+        },
+        "cssPowerCompressor.code.printWidth": {
+          "type": "number",
+          "default": 80,
+          "minimum": 20,
+          "maximum": 400,
+          "markdownDescription": "Line length Prettier wraps at, for every language except plain CSS. A project `.prettierrc` overrides it (see `#cssPowerCompressor.code.useProjectPrettierConfig#`).",
+          "order": 34
+        },
+        "cssPowerCompressor.code.singleQuote": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Use single quotes in JavaScript and TypeScript (Prettier `singleQuote`).",
+          "order": 35
+        },
+        "cssPowerCompressor.code.semi": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "End JavaScript and TypeScript statements with semicolons (Prettier `semi`).",
+          "order": 36
+        },
+        "cssPowerCompressor.code.trailingComma": {
+          "type": "string",
+          "default": "all",
+          "enum": [
+            "all",
+            "es5",
+            "none"
+          ],
+          "markdownDescription": "Trailing commas in JavaScript and TypeScript (Prettier `trailingComma`).",
+          "order": 37
+        },
+        "cssPowerCompressor.code.useProjectPrettierConfig": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Use the nearest `.prettierrc`, `.prettierrc.json` or `package.json` `\"prettier\"` key between the file and its workspace folder. Only JSON configs are read; YAML and JavaScript configs and `overrides` are ignored.",
+          "order": 38
         }
       }
     },
@@ -670,7 +746,7 @@
       {
         "id": "cssPowerCompressor.welcome",
         "title": "Get started with CSS Power Compressor",
-        "description": "Minify, optimize and format CSS without leaving the editor.",
+        "description": "Format and minify CSS, JavaScript, HTML, EJS and more without leaving the editor.",
         "steps": [
           {
             "id": "open",
@@ -706,11 +782,23 @@
           }
         ]
       }
+    ],
+    "languages": [
+      {
+        "id": "ejs",
+        "aliases": [
+          "EJS",
+          "ejs"
+        ],
+        "extensions": [
+          ".ejs"
+        ]
+      }
     ]
   },
   "scripts": {
     "compile": "tsc -p .",
-    "bundle": "esbuild src/extension.ts src/worker.ts --bundle --outdir=dist --external:vscode --format=cjs --platform=node --target=node18 --minify --legal-comments=none",
+    "bundle": "esbuild src/extension.ts src/worker.ts src/languages/index.ts --bundle --outdir=dist --external:vscode --format=cjs --platform=node --target=node18 --minify --legal-comments=none",
     "lint": "eslint src tests media/panel.js",
     "test:unit": "mocha --timeout 20000 \"out/tests/unit/**/*.test.js\"",
     "test:browser": "mocha --timeout 60000 \"out/tests/browser/**/*.test.js\"",
@@ -722,9 +810,13 @@
   },
   "dependencies": {
     "cssnano": "^10.1.1",
-    "postcss": "^8.5.35"
+    "html-minifier-terser": "^7.2.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "terser": "^5.51.4"
   },
   "devDependencies": {
+    "@types/html-minifier-terser": "^7.0.2",
     "@types/mocha": "^10.0.10",
     "@types/node": "^20.19.43",
     "@types/vscode": "1.90.0",

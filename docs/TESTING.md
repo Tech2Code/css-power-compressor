@@ -20,7 +20,8 @@ npm run lint
 | `optimizer.test.ts` | Level ordering; risky toggles only at Aggressive; overrides; inline cssnano options; each optimization enabled alone; cascade, `!important` and specificity preserved; modern functions survive; the three comment modes and patterns. |
 | `engine.test.ts` | Parse errors with locations; UTF-8 byte sizes; invalid comment patterns; CRLF input; formatting is lossless (`minify(pretty(x)) == minify(x)`); validation of custom presets. |
 | `compat.test.ts` | `tests/fixtures/modern.css` (modern at-rules, nesting, functions, data URLs, Unicode, escapes, hacks) × 4 layouts × 5 levels: the output parses, required tokens survive, and a second run changes nothing. Formatting keeps every declaration in order. A regression test checks that formatting scales linearly. A roughly 1 MB stylesheet is processed in bounded time. |
-| `worker.test.ts` | The worker thread returns exactly the inline result, rethrows parse errors with their location, and Cancel terminates a long run in under 2 s. |
+| `worker.test.ts` | The worker thread returns exactly the inline result, rethrows parse errors with their location, and Cancel terminates a long run in under 2 s. Code jobs (format/minify of other languages) match the inline call and keep error locations. |
+| `languages.test.ts` | Language mapping (`*.ejs` by file name). Exact Prettier output for each language; editor and quote options; JSON big numbers; syntax errors with line. EJS format: every tag kept in order; stable on a second run; `<script>`/`<style>` and HTML comments with EJS kept as written; template literals in plain scripts kept; refuses when closing tags would be added; unclosed tag location; document text that looks like a placeholder. Minify: JavaScript keeps top-level names and follows the comment mode; JSON keeps strings and big numbers; HTML keeps `<pre>` and minifies inline CSS/JS; EJS keeps tags and scripts with EJS; refused languages. |
 
 ## Browser validation (`tests/browser`, puppeteer-core with a local Edge or Chrome)
 
@@ -36,15 +37,27 @@ They cover:
 
 - **Activation:** every contributed command is registered.
 - **Menus:** the editor title button (CSS-only `when`, navigation group, icon files exist), the context submenu.
-- **Keybindings:** none collides with VS Code's default keybindings file.
+- **Keybindings:** none collides with VS Code's default keybindings file. Modifiers are compared in any order, and the extension's own entries are skipped. A sanity assertion makes sure the check sees VS Code's `Shift+Alt+C`. The short `Shift+Alt+M/P/X` shortcuts exist and work in every supported language.
 - **Editing commands:**
   - Minify is one undoable edit, and redo works.
   - Dirty documents work.
   - Structured layout, Format CSS with the editor's indentation, and Custom Formatting from settings.
   - Selection formatting keeps indentation; CRLF documents stay CRLF.
-  - Parse failure leaves the document unchanged; non-CSS files are ignored.
+  - Parse failure leaves the document unchanged; unsupported files are ignored; CSS layout commands leave other languages alone.
   - Large inputs go through the bundled worker thread with progress; the backup is written.
+- **Other languages:** Format (JavaScript, editor indentation, one undo step); Minify (JSON, JavaScript); EJS format then minify with tags unchanged; TypeScript minify refused; syntax error leaves the file unchanged; large files through the worker; `previewBeforeApply` opens a diff and changes nothing; Format Document for YAML; the nearest project `.prettierrc` is used, skipping a `package.json` without a `"prettier"` key. `runTest.ts` opens a temporary workspace folder for that test.
 - **Format Document provider**, when chosen as the default formatter.
+- **Release checklist** (`checklist.test.ts`) runs the manual release checks on real files.
+  - `runTest.ts` opens a temporary copy of `tests/fixtures/workspace`, which has one sample file per language, a broken file, an EJS template with branches, and a `prettier-project/` with a `.prettierrc` two folders up.
+  - **CSS:** Minify and undo; the action menu with Enter on the first item (Production CSS); Structured; the Preview panel.
+  - **JavaScript:** the action menu offers Format first; Minify and undo.
+  - **Diff preview:** Preview Format, with **Apply** pressed through `notification.acceptPrimaryAction`; `previewBeforeApply`, then dismissing the question discards.
+  - **Errors:** a syntax error leaves the file unchanged.
+  - **EJS:** format and minify keep the tags and the script; the branch template is refused.
+  - **Other languages:** JSON big numbers; HTML `<pre>`; TypeScript minify refused and format works; Markdown, YAML and SCSS formatting; a plain text file is never changed; the project `.prettierrc` is used.
+  - Menus are driven with `quickInput.next` / `quickInput.accept`.
+  - `tests/fixtures/workspace` is excluded from `tsc` and ESLint, because it contains deliberately broken files.
+- The test profile turns off VS Code's chat features (`chat.disableAIFeatures`). Newer builds otherwise open the Chat view at startup; it takes keyboard focus, and `undo` and Format Document then act on the chat input, not the test editor.
 - **Preview panel:**
   - Recompute, then Apply (the panel closes); Cancel.
   - Copy Output to the clipboard.

@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { activeCodeEditor, registerCodeFormatting, runCode, setLanguagesScript, showCodeMenu } from './commands/code';
 import {
   activeCssEditor, adaptOutput, executePreset, fullRange, reportError, setWorkerScript, targetFor, type Target,
 } from './commands/run';
@@ -50,6 +51,7 @@ async function formatEdits(document: vscode.TextDocument, range: vscode.Range | 
 
 export function activate(context: vscode.ExtensionContext): ExtensionApi {
   setWorkerScript(vscode.Uri.joinPath(context.extensionUri, 'dist', 'worker.js').fsPath);
+  setLanguagesScript(vscode.Uri.joinPath(context.extensionUri, 'dist', 'languages', 'index.js').fsPath);
   const openPreview = (editor: vscode.TextEditor, target: Target, preset: Preset): void => {
     PreviewPanel.show(context, editor, target, preset);
   };
@@ -58,13 +60,20 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
     context.subscriptions.push(vscode.commands.registerCommand(`cssPowerCompressor.${id}`, handler));
   };
 
-  register('minify', () => run({ id: 'minify', label: 'Minify CSS', description: '', mode: 'minify', level: optimizationLevel(), builtIn: true }));
-  register('format', () => run({ id: 'format', label: 'Format CSS', description: '', mode: formatMode(), level: 'none', builtIn: true }));
+  // Minify and Format follow the file: the CSS engine for CSS, Prettier and the minifiers for the rest.
+  register('minify', () => {
+    const code = activeCodeEditor();
+    return code ? runCode(context, code.editor, code.language, 'minify') : run({ id: 'minify', label: 'Minify CSS', description: '', mode: 'minify', level: optimizationLevel(), builtIn: true });
+  });
+  register('format', () => {
+    const code = activeCodeEditor();
+    return code ? runCode(context, code.editor, code.language, 'format') : run({ id: 'format', label: 'Format CSS', description: '', mode: formatMode(), level: 'none', builtIn: true });
+  });
   register('oneRulePerLine', () => run(builtIn('oneRulePerLine')));
   register('structured', () => run(builtIn('structured')));
   register('customFormat', () => run({ id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', builtIn: true }));
   register('compressWithPreset', () => run(defaultPreset()));
-  register('preview', () => run(defaultPreset(), true));
+  register('preview', () => (activeCodeEditor() ? showMenu() : run(defaultPreset(), true)));
   register('openPanel', () => run(defaultPreset(), true));
   register('applyPreset', (id: unknown) => {
     const preset = typeof id === 'string' ? findPreset(id) : undefined;
@@ -80,8 +89,11 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
     vscode.languages.registerDocumentFormattingEditProvider('css', { provideDocumentFormattingEdits: (doc, options) => formatEdits(doc, undefined, options) }),
     vscode.languages.registerDocumentRangeFormattingEditProvider('css', { provideDocumentRangeFormattingEdits: (doc, range, options) => formatEdits(doc, range, options) }),
   );
+  registerCodeFormatting(context);
 
   async function showMenu(): Promise<void> {
+    const code = activeCodeEditor();
+    if (code) return showCodeMenu(context, code.editor, code.language);
     if (!activeCssEditor()) return;
     type Item = vscode.QuickPickItem & { preset?: Preset; action?: () => unknown };
     const previewButton: vscode.QuickInputButton = { iconPath: new vscode.ThemeIcon('eye'), tooltip: 'Preview before applying' };
@@ -96,13 +108,16 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
     });
     const sep = (label: string): Item => ({ label, kind: vscode.QuickPickItemKind.Separator });
     const user = customPresets();
+    // Production first, then the format presets developers use most, then the other compress levels.
     const items: Item[] = [
-      sep('Compress (single line + optimization)'),
-      ...BUILT_IN_PRESETS.filter((p) => p.level !== 'none' || p.mode === 'custom').map(presetItem),
+      sep('Recommended'),
+      ...BUILT_IN_PRESETS.filter((p) => p.id === 'production').map(presetItem),
       sep('Format (layout only, values unchanged)'),
       // Preserve Everything matches Readable unless comments.mode removes comments, so the menu leaves it out; the panel and defaultPreset still offer it.
       ...BUILT_IN_PRESETS.filter((p) => p.level === 'none' && p.mode !== 'custom' && p.id !== 'preserveEverything').map(presetItem),
       { label: '$(settings) Custom Formatting', description: 'format only', detail: 'Your own indentation, spacing and blank-line settings (gear button to edit them).', preset: { id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', builtIn: true }, buttons: [previewButton, customSettingsButton] },
+      sep('Compress (single line + optimization)'),
+      ...BUILT_IN_PRESETS.filter((p) => p.id !== 'production' && (p.level !== 'none' || p.mode === 'custom')).map(presetItem),
       ...(user.length ? [sep('Your presets'), ...user.map(presetItem)] : []),
       sep('More'),
       { label: '$(preview) Open Panel…', detail: 'Preview, compare sizes and fine-tune every optimization.', action: () => run(defaultPreset(), true) },
@@ -111,8 +126,8 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
       { label: '$(book) Documentation', action: () => openDocs(context) },
     ];
     const pick = vscode.window.createQuickPick<Item>();
-    pick.title = 'CSS Power Compressor';
-    pick.placeholder = 'Choose a format or compression preset (the eye button previews first)';
+    pick.title = 'CSS Power Compressor — CSS file';
+    pick.placeholder = 'Choose a CSS preset (eye button previews). In JS, TS, HTML, EJS, JSON… files this menu offers Format and Minify.';
     pick.items = items;
     pick.matchOnDetail = true;
     await new Promise<void>((resolve) => {

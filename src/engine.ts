@@ -1,21 +1,16 @@
 import postcss, { CssSyntaxError, type Root } from 'postcss';
 import { optimize, resolveToggles } from './compressor/optimizer';
 import { print } from './formatter/printer';
+import { ParseError } from './errors';
 import type { CommentMode, TransformOptions, TransformResult } from './types';
 
-/** The input is not valid CSS. Line and column are 1-based, relative to the input text. */
-export class CssParseError extends Error {
-  constructor(readonly reason: string, readonly line?: number, readonly column?: number) {
-    super(line === undefined ? reason : `${reason} (line ${line}, column ${column ?? 1})`);
-    this.name = 'CssParseError';
-  }
-}
+export { ParseError };
 
 export function parse(css: string, from?: string): Root {
   try {
     return postcss.parse(css, { from });
   } catch (error) {
-    if (error instanceof CssSyntaxError) throw new CssParseError(error.reason, error.line, error.column);
+    if (error instanceof CssSyntaxError) throw new ParseError(error.reason, error.line, error.column);
     throw error;
   }
 }
@@ -42,7 +37,7 @@ export function keepComment(text: string, mode: CommentMode, patterns: readonly 
 const bytes = (s: string): number => Buffer.byteLength(s, 'utf8');
 
 /**
- * Parse → filter comments → optimize (optional) → print. Throws CssParseError for invalid
+ * Parse → filter comments → optimize (optional) → print. Throws ParseError for invalid
  * input; never returns output that fails to parse.
  */
 export async function transform(css: string, opts: TransformOptions): Promise<TransformResult> {

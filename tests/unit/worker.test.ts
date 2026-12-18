@@ -1,12 +1,14 @@
 import assert from 'assert/strict';
 import { join } from 'path';
-import { CssParseError, transform } from '../../src/engine';
+import { ParseError, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
 import type { TransformOptions } from '../../src/types';
-import { runInWorker, type Cancellation } from '../../src/utils/workerRun';
+import { formatCode } from '../../src/languages';
+import { runCodeInWorker, runInWorker, type Cancellation, type CodeJob } from '../../src/utils/workerRun';
 import { fixture } from './helpers';
 
 const script = join(__dirname, '..', '..', 'src', 'worker.js');
+const languagesScript = join(__dirname, '..', '..', 'src', 'languages', 'index.js');
 const options: TransformOptions = { layout: builtInLayout('minify'), level: 'advanced', comments: 'preserveAll', browserslist: 'defaults' };
 
 function token(): Cancellation & { cancel(): void } {
@@ -35,7 +37,7 @@ describe('worker thread', function () {
   });
 
   it('rethrows parse errors with their location', async () => {
-    await assert.rejects(runInWorker(script, '.a{\n.b{', options, token()), (e: unknown) => e instanceof CssParseError && e.line !== undefined);
+    await assert.rejects(runInWorker(script, '.a{\n.b{', options, token()), (e: unknown) => e instanceof ParseError && e.line !== undefined);
   });
 
   it('cancels a long run immediately', async () => {
@@ -45,5 +47,19 @@ describe('worker thread', function () {
     setTimeout(() => t.cancel(), 200);
     assert.equal(await pending, undefined);
     assert.ok(Date.now() - started < 2000, `cancel took ${Date.now() - started} ms`);
+  });
+
+  describe('code jobs', () => {
+    const job = (text: string, action: CodeJob['action'] = 'format'): CodeJob => ({ text, language: 'javascript', action, format: { tabWidth: 2, useTabs: false }, comments: 'removeAll' });
+
+    it('formats and minifies other languages like the inline call', async () => {
+      const text = 'function f(a){return a+1}';
+      assert.equal(await runCodeInWorker(script, languagesScript, job(text), token()), await formatCode(text, 'javascript', { tabWidth: 2, useTabs: false }));
+      assert.equal(await runCodeInWorker(script, languagesScript, job(text, 'minify'), token()), 'function f(n){return n+1}');
+    });
+
+    it('rethrows their parse errors with the location', async () => {
+      await assert.rejects(runCodeInWorker(script, languagesScript, job('a\nconst = ;'), token()), (e: unknown) => e instanceof ParseError && e.line === 2);
+    });
   });
 });

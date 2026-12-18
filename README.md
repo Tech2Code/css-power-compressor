@@ -2,6 +2,8 @@
 
 Minify, optimize and format CSS inside VS Code. It offers five layouts, including **One Rule Per Line** and **Structured Media Query**, and ten presets. A preview panel shows the result side by side with the original and the bytes saved. Every layout and level preserves the CSS's meaning (AGGRESSIVE is the one level that can change rendering, and says so).
 
+Since 2.0 it also formats and minifies the other files a web project has: SCSS, Less, JavaScript, JSX, TypeScript, TSX, JSON, YAML, Markdown, HTML and **EJS** (with its `<% %>` tags kept safe). See [Other languages](#other-languages).
+
 Everything runs locally and offline. Nothing is uploaded, and there is no telemetry.
 
 ## Why
@@ -32,7 +34,37 @@ CSS Power Compressor produces that layout, a normal pretty layout, a production 
 
 ## Supported files
 
-**CSS only.** SCSS and LESS are deliberately not supported. Their syntax (`//` comments, interpolation, mixins, maps, guards) is not CSS, and the optimizer is a CSS optimizer. Running it on them can produce broken output. CSS inside JavaScript or JSX is not treated as CSS.
+| Language | Format | Minify |
+|---|---|---|
+| CSS | Own engine: five layouts, presets, panel | cssnano, five levels |
+| SCSS, Less | Prettier | — (compile to CSS first; the CSS optimizer would break their syntax) |
+| JavaScript | Prettier | terser |
+| JSX, TypeScript, TSX | Prettier | — (compile first) |
+| JSON | Prettier | whitespace removed outside strings |
+| JSON with Comments | Prettier | — |
+| YAML, Markdown | Prettier | — |
+| HTML | Prettier | html-minifier-terser |
+| EJS (`*.ejs`) | Prettier, tags protected | html-minifier-terser, tags protected |
+
+## Other languages
+
+Everything except plain CSS is formatted with [Prettier](https://prettier.io) and minified with terser or html-minifier-terser. These run on the **whole file** (a selection is ignored). The CSS layouts, presets and the panel stay CSS-only.
+
+- **Formatting options**, later ones winning:
+  1. The editor's indentation.
+  2. The `code.*` settings: `printWidth`, `singleQuote`, `semi`, `trailingComma`.
+  3. The nearest `.prettierrc`, `.prettierrc.json` or `package.json` `"prettier"` key in the workspace folder. Only JSON configs are read; YAML or JavaScript configs and `overrides` are ignored. Turn this off with `code.useProjectPrettierConfig`.
+- **Minify** follows `comments.mode`, and saves a backup first.
+  - JavaScript keeps top-level names, so globals used by other scripts keep working.
+  - HTML keeps one space wherever there was whitespace, so inline layout does not change.
+  - JSON keeps numbers and strings exactly as written.
+- **EJS:**
+  - `<% %>` tags are never edited, moved or dropped. If one would be, the file is left unchanged and you get an error.
+  - `<script>` and `<style>` elements that contain EJS, and HTML comments that contain EJS, are kept exactly as written.
+  - A template that opens an element in two `<% if %>` branches and closes it once is not formatted, because the formatter would add a closing tag.
+- **Preview:** turn on `previewBeforeApply`, or pick **Preview…** in the action menu. The result opens in a diff editor with **Apply** / **Discard**.
+- **Format Document** works for these languages once you choose CSS Power Compressor as their formatter.
+- **Performance:** Prettier is loaded the first time it is needed (about 0.2 s). Files above 100 KB run in a worker thread with Cancel.
 
 ## How it works
 
@@ -52,9 +84,9 @@ The two choices combine freely. For example, you can run Advanced optimization w
 
 | Where | What |
 |---|---|
-| Editor title bar | The CSS Power Compressor icon, top right, appears on `.css` files and opens the action menu. |
-| Keyboard | `Ctrl+Alt+Shift+C` (`Cmd+Alt+Shift+C` on macOS) opens the action menu. |
-| Right-click in a CSS editor | **CSS Power Compressor** submenu. |
+| Editor title bar | The CSS Power Compressor icon, top right, appears on supported files and opens the action menu. |
+| Keyboard | `Shift+Alt+X` (`Shift+Option+X` on macOS) opens the action menu. |
+| Right-click in an editor | **CSS Power Compressor** submenu (the CSS layouts are listed only in CSS files). |
 | Command Palette | Commands start with **CSS Power Compressor:**. |
 | Format Document / Format Selection | Works after you choose CSS Power Compressor as the CSS formatter. Formatting only, never optimization. |
 
@@ -62,20 +94,25 @@ In the action menu, the eye button next to a preset previews it before anything 
 
 ### Commands
 
-`Show Actions…`, `Open Panel`, `Minify CSS`, `Format CSS`, `One Rule Per Line`, `Structured Media Query`, `Custom Formatting`, `Compress with Current Preset`, `Apply Preset…`, `Preview Changes`, `Manage Custom Presets…`, `Open Backup…`, `Restore Defaults`, `Open Documentation`.
+`Show Actions…`, `Open Panel`, `Minify`, `Format`, `One Rule Per Line`, `Structured Media Query`, `Custom Formatting`, `Compress with Current Preset`, `Apply Preset…`, `Preview Changes`, `Manage Custom Presets…`, `Open Backup…`, `Restore Defaults`, `Open Documentation`.
 
-If text is selected, commands work on the selection only and keep its indentation. Otherwise they work on the whole file.
+`Minify`, `Format`, `Show Actions…` and `Preview Changes` work in every supported language; the others are CSS-only. In CSS, if text is selected, commands work on the selection only and keep its indentation; otherwise, and in other languages always, they work on the whole file.
 
 ### Keyboard shortcuts
 
+Three keys each, built on the shortcut you already know: VS Code formats with `Shift+Alt+F`.
+
 | Action | Windows / Linux | macOS |
 |---|---|---|
-| Show actions | `Ctrl+Alt+Shift+C` | `Cmd+Alt+Shift+C` |
-| Minify CSS | `Ctrl+Alt+Shift+M` | `Cmd+Alt+Shift+M` |
-| Structured Media Query | `Ctrl+Alt+Shift+S` | `Cmd+Alt+Shift+S` |
-| Preview Changes | `Ctrl+Alt+Shift+P` | `Cmd+Alt+Shift+P` |
+| **Format** (VS Code's Format Document, once this extension is the formatter) | `Shift+Alt+F` | `Shift+Option+F` |
+| **Minify** | `Shift+Alt+M` | `Shift+Option+M` |
+| **Preview** | `Shift+Alt+P` | `Shift+Option+P` |
+| **Action menu** (all layouts and presets) | `Shift+Alt+X` | `Shift+Option+X` |
 
-The shortcuts are active only in CSS editors. The test suite checks that they do not collide with VS Code's default keybindings. You can change them in **Keyboard Shortcuts**.
+- They work in every supported language, while the editor has focus.
+- The 1.x shortcuts `Ctrl+Alt+Shift+C`, `Ctrl+Alt+Shift+M` and `Ctrl+Alt+Shift+P` (`Cmd+Alt+Shift+…` on macOS) still work.
+- `Ctrl+Alt+Shift+S` (Structured Media Query) was removed in 2.0, because current VS Code uses it for a Chat command. Structured is in the action menu.
+- The test suite checks every shortcut against VS Code's default keybindings on Windows. You can change them in **Keyboard Shortcuts**.
 
 ## Presets
 
@@ -117,13 +154,14 @@ Main settings:
 - `customPresets`
 - `showReleaseNotes`
 - the `custom.*` layout options
+- `code.printWidth`, `code.singleQuote`, `code.semi`, `code.trailingComma`, `code.useProjectPrettierConfig` (other languages)
 
 Full list: `docs/SETTINGS.md`. The extension writes only to user settings, never to workspace settings.
 
 ## Install from a VSIX
 
 ```powershell
-code --install-extension .\dist\css-power-compressor-1.1.2.vsix
+code --install-extension .\dist\css-power-compressor-2.0.0.vsix
 ```
 
 Or, in VS Code: **Extensions** view → **…** (More Actions) → **Install from VSIX…** → pick the file.
@@ -137,7 +175,9 @@ After an update, one notification links to the release notes. You can turn it of
 
 ## Known limitations
 
-- CSS only (see above).
+- Minify is not available for SCSS, Less, JSX, TypeScript, TSX, JSON with Comments, YAML and Markdown.
+- Other languages always work on the whole file, not on a selection.
+- Only JSON Prettier configs are read; `overrides` and Prettier plugins are not supported.
 - Inputs above `performance.largeFileThresholdKB` run in a worker thread, so Cancel stops them at once. Smaller inputs run inline and are not cancellable (they finish in well under a second).
 - Comments inside a value or selector (`1px /* a */ 2px`) are dropped when an optimization rewrites that value, or when comments are not set to *preserve all*.
 - In Pretty mode, multi-line values keep their lines. In other modes they are joined onto one line.

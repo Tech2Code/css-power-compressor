@@ -10,15 +10,27 @@ All settings start with `cssPowerCompressor.`. Open them with **Settings → Ext
 | `formatMode` | `pretty` | Layout used by **Format CSS** and by VS Code's Format Document / Format Selection: `pretty`, `oneRulePerLine`, `structured`, `minify`, `custom`. Formatting never optimizes. |
 | `optimization.level` | `advanced` | Level used by **Minify CSS** and the **Custom Preset**: `none`, `conservative`, `standard`, `advanced`, `aggressive`. |
 | `optimization.overrides` | `{}` | Per-switch `true`/`false` on top of the level's defaults. Applies whenever the level is not `none`. Keys: `whitespace`, `emptyRules`, `charset`, `colorHex`, `colorRgb`, `colorHsl`, `colorNames`, `colorTransparent`, `numbersAndUnits`, `quotes`, `urls`, `fonts`, `valueNormalization`, `calc`, `selectors`, `atRuleParams`, `duplicatesAndShorthands`, `mergeRules`, `overridden`, `customProperties`, `unusedAtRules`, `identifiers`, `zindex`. See the [Compression Guide](COMPRESSION-GUIDE.md). |
-| `comments.mode` | `preserveAll` | For presets that do not set their own: `preserveAll`, `preserveImportant` (`/*! */`, `@license`, `@preserve`, patterns), `removeAll`. |
+| `comments.mode` | `preserveAll` | For presets that do not set their own: `preserveAll`, `preserveImportant` (`/*! */`, `@license`, `@preserve`, patterns), `removeAll`. Also used when minifying JavaScript, HTML and EJS. |
 | `comments.preservePatterns` | `[]` | Regular expressions. Under `preserveImportant`, a comment whose trimmed text matches one is kept. Example: `^Section:`. |
 | `browserslist` | `""` | Browser targets as a browserslist query. Empty: the project's browserslist configuration (trusted workspaces only), otherwise `defaults`. |
-| `previewBeforeApply` | `false` | Open the preview panel instead of applying directly. |
+| `previewBeforeApply` | `false` | Open the preview panel instead of applying directly (CSS). In other languages, show a diff with Apply / Discard. |
 | `backup.enabled` | `true` | Before an optimization (not plain formatting) is applied, save the previous content to the extension's private storage. The newest 20 are kept; open them with **Open Backup…**. |
-| `performance.largeFileThresholdKB` | `500` | Inputs larger than this show a progress notification with Cancel. |
+| `performance.largeFileThresholdKB` | `500` | Inputs larger than this show a progress notification with Cancel. In other languages the limit is 100 KB at most, because Prettier is slower. |
 | `performance.maxFileSizeKB` | `10240` | Inputs larger than this ask for confirmation first. |
 | `customPresets` | `[]` | Your saved presets: `{ "name", "mode", "level", "comments"?, "overrides"? }`. Managed from the panel and **Manage Custom Presets…**. Invalid entries are ignored. |
 | `showReleaseNotes` | `true` | After an update, show one notification linking to the release notes. |
+
+## Other languages (Prettier)
+
+These apply to every language except plain CSS. The editor's indentation (tab size, spaces or tabs) is always used as the base.
+
+| Setting | Default | Description |
+|---|---|---|
+| `code.printWidth` | `80` | Line length to wrap at. |
+| `code.singleQuote` | `false` | Single quotes in JavaScript and TypeScript. |
+| `code.semi` | `true` | Semicolons at the end of statements. |
+| `code.trailingComma` | `all` | `all`, `es5` or `none`. |
+| `code.useProjectPrettierConfig` | `true` | Use the nearest JSON Prettier config (`.prettierrc`, `.prettierrc.json`, `package.json` `"prettier"`) between the file and its workspace folder; its values win over the settings above. `overrides` is ignored. |
 
 ## Custom layout (`formatMode: custom`, **Custom Formatting**, Custom Preset)
 
@@ -45,6 +57,8 @@ All settings start with `cssPowerCompressor.`. Open them with **Settings → Ext
 ```json
 "[css]": { "editor.defaultFormatter": "csspowertools.css-power-compressor" }
 ```
+
+The same works for the other languages, for example `"[javascript]"`, `"[html]"`, `"[ejs]"`, `"[json]"`, `"[yaml]"`. Format Document never minifies.
 
 ## Resetting
 

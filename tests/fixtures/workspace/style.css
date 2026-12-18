@@ -1,0 +1,2 @@
+.box { width: 100%; color: #ff0000; }
+@media (max-width: 899px) { .box { margin: 0px 0px 0px 0px; } }

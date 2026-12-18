@@ -21,8 +21,20 @@ src/
 ├── commands/run.ts      Target (document or selection), adaptOutput (indent, EOL), compute (progress,
 │                        size limits, worker for large inputs), applyText (version check, backup,
 │                        WorkspaceEdit), errors.
-├── worker.ts            Worker-thread entry (bundled as dist/worker.js): runs transform() off the
-│                        extension host thread.
+├── worker.ts            Worker-thread entry (bundled as dist/worker.js): runs transform(), or a
+│                        code job through the languages bundle, off the extension host thread.
+├── errors.ts            ParseError (reason, 1-based line/column) and isParseError (by name, since the
+│                        languages bundle has its own copy of the class).
+├── languages/
+│   ├── meta.ts          Language table (label, Prettier parser, minify yes/no), languageFor(), options type.
+│                        No heavy imports: the extension imports it eagerly.
+│   ├── index.ts         formatCode() (Prettier standalone + plugins), minifyCode() (terser,
+│                        html-minifier-terser, own JSON). Bundled as dist/languages/index.js.
+│   └── ejs.ts           EJS tag scanner, placeholder protection and restore checks, end-tag check,
+│                        setting aside <script>/<style> elements that contain EJS.
+├── commands/code.ts     Non-CSS commands: lazy load of the languages bundle, Prettier options
+│                        (editor → code.* → project JSON config), worker above 100 KB, diff preview,
+│                        action menu, Format Document provider.
 ├── config/settings.ts   Reads settings into TransformOptions; saves user presets; restores defaults.
 ├── ui/panel.ts          Preview webview: HTML with CSP + nonce, message validation, apply/copy/reset/save.
 ├── utils/backup.ts      Backups in globalStorage, newest 20 kept.
@@ -57,6 +69,23 @@ applyText    → document still open? same version? backup (optimizations) → o
 
 The preview panel runs the same `compute()`. It keeps the last result together with the document version, and **Apply** applies exactly that text. If the document changed in the meantime, it computes again first.
 
+## Other languages
+
+```text
+Minify / Format command, action menu or Format Document
+        │
+codeLanguageOf(document)          ← language id, or *.ejs by file name; plain CSS goes to the CSS engine
+        │
+makeJob → codeFormatOptions       ← editor indentation, code.* settings, nearest JSON Prettier config
+        │
+transformCode: inline below min(largeFileThreshold, 100 KB), else the worker
+        │   formatCode: Prettier (EJS: set aside script/style with EJS → placeholders → format →
+        │               end tags unchanged? → placeholders back in order? → restore)
+        │   minifyCode: terser / JSON / html-minifier-terser (EJS: tag list must be identical after)
+        ▼
+adaptOutput (EOL) → optional diff preview → applyText (version check, backup for minify)
+```
+
 ## Safety design
 
 | Risk | Guard |
@@ -68,6 +97,7 @@ The preview panel runs the same `compute()`. It keeps the last result together w
 | Selections | Re-indented to the selection's line. Root-level declarations keep every `;`. |
 | Workspace code execution | cssnano always gets inline options. browserslist config is read only in trusted workspaces. |
 | Webview | CSP `default-src 'none'`, nonce script, no `innerHTML`. Every message is validated against fixed enums. |
+| EJS tags (other languages) | Placeholders must all come back once, in order; after minify the tag list must be identical; formatting must not add end tags. Otherwise nothing is applied. |
 | Huge files | Above `performance.largeFileThresholdKB` the engine runs in a worker thread with a progress notification; Cancel terminates the worker. Above `performance.maxFileSizeKB` the user confirms first. |
 
 ## Printer rules
@@ -80,4 +110,12 @@ The preview panel runs the same `compute()`. It keeps the last result together w
 
 ## Bundling
 
-esbuild bundles `src/extension.ts` and its dependencies (PostCSS, cssnano 10, browserslist, caniuse-lite) into `dist/extension.js`, with `vscode` external. The VSIX ships that file, `media/`, the docs and the license files. Activation is on `onLanguage:css` and on the contributed commands.
+esbuild produces three bundles, with `vscode` external:
+
+- `dist/extension.js` — `src/extension.ts` with PostCSS, cssnano 10, browserslist and caniuse-lite.
+- `dist/worker.js` — the worker thread.
+- `dist/languages/index.js` — Prettier and its plugins, terser and html-minifier-terser, about 3 MB.
+
+The languages bundle is `require`d by path on first use, both by the extension and by the worker, so CSS-only sessions never load it.
+
+The VSIX ships the three bundles, `media/`, the docs and the license files. Activation is on `onLanguage` for every supported language and on the contributed commands.
