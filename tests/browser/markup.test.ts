@@ -138,17 +138,11 @@ describe('browser: HTML and EJS render the same after format and minify', functi
       assert.equal(await formatCode(out, 'ejs', options), out, 'formatting twice changes nothing');
     });
   }
-  // Minify completes markup, so it refuses a template whose <div> opens in two branches; the minify
-  // tests use the same template with that <div> opened once.
-  const oneBranch = template.replace(`<% if (wide) { %><div class="wide"><% } else { %><div class="narrow"><% } %>`, `<div class="<%= wide ? 'wide' : 'narrow' %>">`);
-  it('page.ejs: minify refuses the template whose <div> opens in two branches', async () => {
-    assert.notEqual(oneBranch, template, 'the fixture still has the two-branch <div>');
-    await assert.rejects(minifyCode(template, 'ejs', 'removeAll'), /add closing tags/);
-  });
+  // The <div> opens in two branches and closes once: minify must neither refuse nor add a </div>.
   for (const comments of MINIFY) {
     it(`page.ejs: minify (${comments}), rendered with each data set`, async () => {
-      const out = await minifyCode(oneBranch, 'ejs', comments);
-      for (const data of DATA) await assertSameRendering(page, render(oneBranch, data), render(out, data), `minify ${comments}`);
+      const out = await minifyCode(template, 'ejs', comments);
+      for (const data of DATA) await assertSameRendering(page, render(template, data), render(out, data), `minify ${comments}`);
     });
   }
 

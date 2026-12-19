@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
-import { assertWholeCssStatements, transform } from '../engine';
+import { assertWholeCssStatements, parse, transform } from '../engine';
+import { balanceLines } from '../formatter/scan';
 import { isParseError } from '../errors';
 import { backupEnabled, buildOptions, formatMode, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, presetLevel, previewBeforeApply, type Indentation } from '../config/settings';
 import { languageFor } from '../languages/meta';
@@ -86,9 +87,59 @@ function checkCssSelection(target: Target): void {
   assertWholeCssStatements(text, start, end, style?.from ?? 0, style?.to ?? text.length);
 }
 
+/**
+ * Layout-only formatting widens a CSS selection, as VS Code's formatters widen a range: when it is
+ * not whole rules or declarations, or does not parse alone (a block opened or closed outside it), it
+ * grows to whole lines with balanced braces, inside its <style> when it has one. Optimization never
+ * widens: it keeps the exact selection or refuses.
+ */
+export function widenForLayout(target: Target): Target {
+  if (!target.isSelection) return target;
+  try {
+    checkCssSelection(target);
+    parse(target.document.getText(target.range));
+    return target;
+  } catch {
+    // widened below
+  }
+  const document = target.document;
+  const text = document.getText();
+  const [start, end] = [document.offsetAt(target.range.start), document.offsetAt(target.range.end)];
+  const language = languageFor(document.languageId, document.fileName);
+  const style = language === 'html' || language === 'ejs' ? embeddedElementHolding(text, start, end, language === 'ejs') : undefined;
+  const [lo, hi] = [style?.from ?? 0, style?.to ?? text.length];
+  const base = document.positionAt(lo).line;
+  const lastLine = target.range.end.character === 0 && target.range.end.line > target.range.start.line ? target.range.end.line - 1 : target.range.end.line;
+  const [first, last] = balanceLines(text.slice(lo, hi).replace(/\r\n/g, '\n'), target.range.start.line - base, lastLine - base, false);
+  const lines = (f: number, l: number): Target => {
+    const from = Math.max(lo, document.offsetAt(new vscode.Position(f + base, 0)));
+    const to = Math.min(hi, document.offsetAt(document.lineAt(l + base).range.end));
+    return targetFor(document, new vscode.Range(document.positionAt(from), document.positionAt(to)));
+  };
+  // A selector list or a value written over several lines (`grid-template-areas`) can still be cut:
+  // take the nearest lines up and down that make whole statements.
+  const maxLine = document.positionAt(hi).line - base;
+  for (let grow = 0; grow <= 20; grow++) {
+    for (let up = 0; up <= grow; up++) {
+      const [f, l] = [first - up, last + grow - up];
+      if (f < 0 || l > maxLine) continue;
+      const candidate = lines(f, l);
+      try {
+        checkCssSelection(candidate);
+        parse(document.getText(candidate.range));
+        return candidate;
+      } catch {
+        // try a wider range
+      }
+    }
+  }
+  return lines(first, last);
+}
+
 /** Format Document/Selection with the CSS engine: layout only, never optimization. */
 export async function cssFormatEdits(document: vscode.TextDocument, range: vscode.Range | undefined, options: vscode.FormattingOptions): Promise<vscode.TextEdit[]> {
-  const target: Target = range ? targetFor(document, range) : { document, range: fullRange(document), isSelection: false, baseIndent: '' };
+  if (range && !document.getText(range).trim()) return []; // only whitespace selected: nothing to format
+  const target: Target = range ? widenForLayout(targetFor(document, range)) : { document, range: fullRange(document), isSelection: false, baseIndent: '' };
   const preset: Preset = { id: 'format', label: 'Format', description: '', mode: formatMode(), level: 'none', comments: 'preserveAll', builtIn: true };
   const original = document.getText(target.range);
   try {
@@ -223,7 +274,12 @@ export async function executePreset(
 ): Promise<boolean> {
   const editor = activeCssEditor();
   if (!editor) return false;
-  const target = targetFor(editor.document, editor.selection);
+  const selected = targetFor(editor.document, editor.selection);
+  if (selected.isSelection && !editor.document.getText(selected.range).trim()) {
+    vscode.window.setStatusBarMessage('CSS Power Compressor: only whitespace is selected; nothing to change.', 4000);
+    return false;
+  }
+  const target = presetLevel(preset) === 'none' ? widenForLayout(selected) : selected;
   if (preview) {
     openPreview(editor, target, preset);
     return false;

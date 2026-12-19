@@ -11,7 +11,7 @@ import { pathToFileURL } from 'url';
 import { render } from 'ejs';
 import type { Browser, Page } from 'puppeteer-core';
 import { formatLines, minifyCode } from '../../src/languages';
-import { preClasses, protectedSpans, tagSignature } from '../../src/languages/text';
+import { indentOutside, preClasses, protectedSpans, tagSignature } from '../../src/languages/text';
 
 const root = join(__dirname, '..', '..', '..');
 const read = (name: string): string => readFileSync(join(root, 'tests', 'fixtures', 'markup', name), 'utf8').replace(/\r\n/g, '\n');
@@ -78,14 +78,14 @@ describe('audit: HTML and EJS selections render the same', function () {
                 if (!edit) continue;
                 whole = [...lines.slice(0, edit.from), edit.text, ...lines.slice(edit.to + 1)].join('\n');
               } else {
-                // As minifySelection in src/commands/code.ts: boundary check, tag check, edges trimmed, indentation kept.
+                // As minifySelection in src/commands/code.ts: boundary check, tag check, edges trimmed, indentation kept outside <pre>/<textarea>.
                 const [s, e] = [starts[i], starts[j] + lines[j].length];
                 const part = doc.slice(s, e);
                 if (!part.trim() || cuts(s) || cuts(e)) continue;
                 const raw = await minifyCode(part, ejs ? 'ejs' : 'html', 'preserveAll', classes);
                 if (tagSignature(raw, ejs) !== tagSignature(part, ejs)) continue;
                 const indent = /^[ \t]*/.exec(lines[i])?.[0] ?? '';
-                whole = doc.slice(0, s) + raw.trim().split('\n').map((l) => (l ? indent + l : l)).join('\n') + doc.slice(e);
+                whole = doc.slice(0, s) + indentOutside(raw.trim(), indent, ejs, classes) + doc.slice(e);
               }
             } catch {
               continue; // refused: the file is left as it was

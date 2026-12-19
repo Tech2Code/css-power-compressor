@@ -5,7 +5,7 @@ This page tracks the work to grow CSS Power Compressor from a CSS-only tool into
 | Phase | What | Status |
 |---|---|---|
 | 1 | Formatter for every supported file type (Prettier; js-beautify for HTML/EJS since 2.0.1) | ✅ Done in 2.0.0, HTML fixed in 2.0.1 (2026-12-18) |
-| 2 | Minify for JavaScript, JSON, HTML and EJS; diff preview | ✅ Done in 2.0.0 (2026-12-18) |
+| 2 | Minify for JavaScript, JSON, HTML and EJS; diff preview | ✅ Done in 2.0.0 (2026-12-18); large-file audit fixes in 2.0.2 (2026-12-19) |
 | 3 | Template comments: file header and section comments | ⚪ Not started |
 | 4 | AI comments through the VS Code Language Model API (off by default) | ⚪ Not started |
 
@@ -103,7 +103,7 @@ Decisions that apply to every phase:
   - In VS Code 1.151, the Chat view at startup made the integration tests flaky.
 - **Known limits, which are candidates for later:**
   - Only JSON Prettier configs are read, and `overrides` is ignored.
-  - Other languages always work on the whole file, never on a selection.
+  - JSON Format Selection formats the whole file inline to line up its tokens (about 1 ms per KB); very large JSON files could move it to the worker.
   - There is no minify for SCSS, Less, TS, JSX, YAML or Markdown.
 - **Keyboard shortcuts (added in 2.0.0):**
   - `Shift+Alt+M` Minify, `Shift+Alt+P` Preview, `Shift+Alt+X` action menu, next to VS Code's `Shift+Alt+F` Format.
@@ -136,3 +136,4 @@ Decisions that apply to every phase:
 - 2026-12-18: Phases 1 and 2 started; name change postponed at the user's request.
 - 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0, committed (50cf1ad) and merged into main, then published to the Marketplace (tag v2.0.0).
 - 2026-12-18: 2.0.1 switched HTML and EJS formatting to js-beautify, because Prettier broke text onto new lines. It also fixed `<%%` in EJS minify and added browser render-comparison tests for HTML and EJS (`tests/browser/markup.test.ts`).
+- 2026-12-19: 2.0.2 deep audit on large files (`playground/large/`, see docs/TESTING.md). Fixed: HTML minify dropping end tags of partials, clean-css breaking nested CSS and `@layer` in `<style>` (now the extension's own engine), a `<` in text, terser dropping function names, trailing commas added to JSON with Comments. Format Selection now widens to whole blocks like VS Code's formatters (JSON token line-up, balanced braces for SCSS/Less/CSS, whole elements for HTML/EJS, whole statements in `<script>`); EJS two-branch templates minify. Minify menus show only where minify exists. Committed and tagged v2.0.2 (merged into main); publishing is done by hand with `vsce publish --packagePath dist/css-power-compressor-2.0.2.vsix`.

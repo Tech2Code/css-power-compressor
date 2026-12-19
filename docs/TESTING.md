@@ -71,6 +71,14 @@ The suite found every bug in the 2.0.1 "Bug fixes" list that concerns selections
   - It found the custom-property and comment-in-value bugs listed in the 2.0.1 Changelog. After the fixes, the only difference is Bootstrap's striped gradient: `transparent 25%` after a 25% stop becomes `transparent 0`. The computed text differs, but screenshots are identical.
 - **JavaScript:** ejs 7's own `lib/cjs/*.js` were minified and formatted, then used to render templates. The output was identical. Each one also has a unit or integration regression test.
 
+**Large-file audit (manual, 2.0.2).** A generated corpus in the git-ignored `playground/large/` holds real libraries and crafted edge cases: 300–650 KB each of HTML, EJS, JavaScript (js-yaml, js-beautify and marked, plus a probe that prints 63 results), TypeScript (msal sources, the VS Code API declarations), JSON (`package-lock.json` plus big numbers and escapes), JSON with Comments, YAML, Markdown, SCSS, Less and CSS. An `edge.html` page adds glued inline elements of every kind, a `<` in text, implied end tags, and modern CSS (nesting, `@layer`, `@container`).
+
+- **Whole files:** format (2 spaces, and tabs with other options), minify with each comment mode, format then minify, minify then format.
+- **Oracles:** Prettier's AST comparison (`__debug.parse` with `massage`, with `a || b || c` chains flattened); JSON and YAML values; the JavaScript probe run in a VM; every page rendered in a browser (EJS with two data sets: text, element tree, form values, `<pre>`/`<textarea>`, script output, clicks, computed styles); formatting twice changes nothing.
+- **Selections:** 150 seeded random line ranges per file, processed as the extension processes them, with the same oracles. CSS also starts some selections mid-line.
+- It found the 2.0.2 bugs: stray end tags dropped, clean-css breaking nested CSS and `@layer`, a `<` in text, function names lost, trailing commas added to JSON with Comments, a Prettier range failure in TypeScript, and the Format Selection refusals that VS Code's formatters avoid by widening. Each has a unit or integration regression test.
+- The exhaustive audit suite above then found that Minify Selection re-indented the lines of a multi-line `<textarea>` or `<pre>`, once partial markup was no longer refused; its HTML/EJS test now places the result as the extension does (`indentOutside`).
+
 ## Integration tests (`tests/integration`, @vscode/test-electron)
 
 These run inside a downloaded VS Code with `--disable-extensions` and a temporary user-data and extensions folder, so they never touch your own profile. `VSCODE_VERSION` picks the build (default: latest stable). `EXTENSION_PATH` runs them against an unpacked VSIX instead of the source folder.
@@ -104,8 +112,10 @@ They cover:
   - Partial selections are refused and change nothing:
     - Production on CSS selected from after the selector (the `.poem` case);
     - minify of part of a JavaScript expression inside `<script>`;
-    - Minify Selection of a lone `<div>`;
+    - Minify Selection of a lone `<div>` (no end tag added);
     - Format Selection in YAML.
+  - Format Selection widens like VS Code's formatters (2.0.2): a CSS selection that leaves a rule open, a few JSON members, an SCSS selection that closes a block, and part of a statement inside `<script>`.
+  - The EJS template with a `<div>` opened in two branches is minified with one `</div>`.
   - `comments.html`: plain Minify keeps comments under the default `comments.mode`; **Minify — also remove comments** removes the HTML comment, the `/*!` license comment and the `//` comment.
   - `embedded.html`: Structured Media Query, Minify and the CSS menu run on CSS selected inside `<style>`; Format and Minify run on JavaScript inside `<script>`; Format Selection formats CSS inside `<style>`; only the selected rule (or JavaScript line) is minified; a whole `<style>` selected with its tags gets Structured on its CSS; a whole `<script>` opens the JavaScript menu; a selection that leaves `<style>` changes nothing.
   - Results are awaited with `until()`, which polls up to 8 s, instead of fixed sleeps.

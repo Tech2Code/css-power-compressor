@@ -89,9 +89,27 @@ export function protectedSpans(source: string, ejs: boolean, extraClasses: reado
   return spans;
 }
 
+/**
+ * Adds `indent` to every non-empty line of `html`, except lines that start inside a tag, a comment,
+ * an EJS tag, <pre>, <textarea>, <script>, <style> or a whitespace-sensitive element: their text is content.
+ */
+export function indentOutside(html: string, indent: string, ejs: boolean, extraClasses: readonly string[] = []): string {
+  const spans = protectedSpans(html, ejs, extraClasses);
+  let at = 0;
+  return html
+    .split('\n')
+    .map((line) => {
+      const start = at;
+      at += line.length + 1;
+      return line && !spans.some(([s, e]) => start > s && start < e) ? indent + line : line;
+    })
+    .join('\n');
+}
+
 export interface SetAside {
   html: string;
-  restore(output: string): string;
+  /** `change`, when given, is applied to each element put back. */
+  restore(output: string, change?: (element: string) => string): string;
 }
 
 /**
@@ -126,10 +144,61 @@ export function setAsideWhitespaceElements(source: string, ejs: boolean, extraCl
   const pattern = new RegExp(`<([^\\s/>]+) ${prefix}(\\d+)><\\/\\1>`, 'gi');
   return {
     html,
-    restore(output: string): string {
+    restore(output: string, change = (element: string): string => element): string {
       const found = [...output.matchAll(pattern)].map((m) => Number(m[2]));
       if (found.length !== kept.length || found.some((n, i) => n !== i)) throw new Error('Formatting would move or drop an element whose CSS keeps its line breaks (white-space: pre…).');
-      return output.replace(pattern, (_m, _name: string, n: string) => kept[Number(n)]);
+      return output.replace(pattern, (_m, _name: string, n: string) => change(kept[Number(n)]));
+    },
+  };
+}
+
+/**
+ * Swaps every `<` that browsers read as text (not followed by a letter, `/`, `!` or `?`: `a < b`,
+ * `a<-b`, EJS's `<%%`) for a placeholder. js-beautify takes such a `<` for a tag (`c > d` → `c> d`,
+ * `a<-b</p>` → `a<-b< /p>`) and html-minifier cannot parse it at all.
+ */
+export function setAsideTextLessThan(source: string, ejs: boolean): SetAside {
+  let mark = 'cpclt';
+  while (source.includes(mark)) mark += 'x';
+  let count = 0;
+  const html = tokenize(source, ejs)
+    .map((t) => (t.kind === 'text' ? t.text.replace(/<(?![a-zA-Z/!?])/g, () => (count++, mark)) : t.text))
+    .join('');
+  return {
+    html,
+    restore(output: string): string {
+      if (output.split(mark).length - 1 !== count) throw new Error('Processing would move or drop a "<" written in text.');
+      return output.split(mark).join('<');
+    },
+  };
+}
+
+/**
+ * Swaps every end tag with no start tag before it (a footer partial's `</div>`, the end of a selection)
+ * for a text placeholder: html-minifier deletes such end tags, which breaks the page that includes the file.
+ */
+export function setAsideStrayEndTags(source: string, ejs: boolean): SetAside {
+  let mark = 'cpcend';
+  while (source.includes(mark)) mark += 'x';
+  const kept: string[] = [];
+  const open: string[] = [];
+  const html = tokenize(source, ejs)
+    .map((t) => {
+      if (t.kind !== 'tag' || /\/>$/.test(t.text) || VOID.test(tagName(t.text))) return t.text;
+      const name = tagName(t.text);
+      if (!t.text.startsWith('</')) open.push(name);
+      else if (open.includes(name)) open.length = open.lastIndexOf(name);
+      else return `${mark}${kept.push(t.text) - 1}x`;
+      return t.text;
+    })
+    .join('');
+  const pattern = new RegExp(`${mark}(\\d+)x`, 'g');
+  return {
+    html,
+    restore(output: string): string {
+      const found = [...output.matchAll(pattern)].map((m) => Number(m[1]));
+      if (found.length !== kept.length || found.some((n, i) => n !== i)) throw new Error('Processing would move or drop an end tag whose start tag is in another file.');
+      return output.replace(pattern, (_m, n: string) => kept[Number(n)]);
     },
   };
 }

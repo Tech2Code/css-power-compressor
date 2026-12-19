@@ -73,9 +73,11 @@ describe('integration', () => {
       const items = pkg().contributes.menus[entry.submenu] as { command: string; when?: string }[];
       assert.ok(items.length >= 6);
       for (const item of items) {
-        const generic = ['minify', 'format', 'preview', 'showMenu'].includes(item.command.split('.')[1]);
-        // CSS layouts also show for CSS selected inside a <style> (context key set by the extension).
-        assert.equal(item.when, generic ? undefined : 'editorLangId == css || cssPowerCompressor.selectionIn == css', item.command);
+        const name = item.command.split('.')[1];
+        const generic = ['format', 'preview', 'showMenu'].includes(name);
+        // Minify shows only where it exists; CSS layouts also show for CSS selected inside a <style> (context key set by the extension).
+        const expected = name === 'minify' ? '(editorLangId =~ /^(css|javascript|json|html|ejs)$/ || resourceExtname == .ejs)' : generic ? undefined : 'editorLangId == css || cssPowerCompressor.selectionIn == css';
+        assert.equal(item.when, expected, item.command);
       }
     });
 

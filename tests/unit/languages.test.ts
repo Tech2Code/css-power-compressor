@@ -2,8 +2,8 @@ import assert from 'assert/strict';
 import { render as renderEjs } from 'ejs';
 import { isParseError } from '../../src/errors';
 import { ejsTags } from '../../src/languages/ejs';
-import { embeddedAt, tagSignature } from '../../src/languages/text';
-import { assertWholeStatements, formatCode, formatLines, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
+import { embeddedAt, indentOutside, tagSignature } from '../../src/languages/text';
+import { assertJsonSelection, assertWholeStatements, widenToStatements, formatCode, formatLines, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
 const located = (line: number) => (e: unknown) => isParseError(e) && e.line === line;
@@ -28,7 +28,7 @@ describe('languages', () => {
       ['scss', '$c:red;.a{.b{color:$c}}', '$c: red;\n.a {\n  .b {\n    color: $c;\n  }\n}\n'],
       ['less', '@c:red;.a{.b{color:@c}}', '@c: red;\n.a {\n  .b {\n    color: @c;\n  }\n}\n'],
       ['json', '{"a":1,"b":[1,2]}', '{ "a": 1, "b": [1, 2] }\n'],
-      ['jsonc', '{\n// c\n"a":1}', '{\n  // c\n  "a": 1,\n}\n'],
+      ['jsonc', '{\n// c\n"a":1}', '{\n  // c\n  "a": 1\n}\n'],
       ['yaml', 'a:   1\nb:\n    - x', 'a: 1\nb:\n  - x\n'],
       ['markdown', '# T\n*  a\n*  b', '# T\n\n- a\n- b\n'],
       ['html', '<div><p>hi</p></div>', '<div>\n  <p>hi</p>\n</div>\n'],
@@ -87,6 +87,15 @@ describe('languages', () => {
       assert.ok(kept.includes('<pre>  this   spacing\n     must stay</pre>') && kept.includes('<textarea>\n  keep\n  this too</textarea>'), kept);
       const joined = await formatCode(src, 'html', { ...opts, joinPreformattedLines: true });
       assert.ok(joined.includes('<pre>  this   spacing must stay</pre>') && joined.includes('<textarea>  keep this too</textarea>'), joined);
+    });
+
+    it('joinPreformattedLines also joins elements whose CSS is white-space: pre…, keeping their spaces (regression: they stayed on several lines)', async () => {
+      const src = '<style>.poem{white-space:pre-line}</style>\n<div class="poem">Roses,\n   violets</div>\n<p>a <span style="white-space:pre">x  y\n  z</span></p>\n';
+      const kept = await formatCode(src, 'html', opts);
+      assert.ok(kept.includes('<div class="poem">Roses,\n   violets</div>') && kept.includes('x  y\n  z'), kept);
+      const joined = await formatCode(src, 'html', { ...opts, joinPreformattedLines: true });
+      assert.ok(joined.includes('<div class="poem">Roses, violets</div>') && joined.includes('<span style="white-space:pre">x  y z</span>'), joined);
+      assert.ok((await formatCode('<div class="poem">a <%= b %>\n  c</div>\n<style>.poem{white-space:pre}</style>\n', 'ejs', { ...opts, joinPreformattedLines: true })).includes('<div class="poem">a <%= b %> c</div>'));
     });
 
     it('joinPreformattedLines keeps EJS tags inside <pre> exactly, even multi-line ones', async () => {
@@ -188,6 +197,12 @@ describe('languages', () => {
       assert.deepEqual(await formatLines('const a={x:1}\nconst b={y:2}\nconst c={z:3}\n', 'javascript', opts, 1, 1), { from: 1, to: 1, text: 'const b = { y: 2 };' });
     });
 
+    it('TypeScript: a range Prettier itself cannot format (a call signature parameter) falls back to the statement; real errors still show', async () => {
+      const src = 'interface I {\n    (\n        a: A\n    ): Promise<R>;\n  x: number\n}\nlet y   = 1;\n';
+      assert.deepEqual(await formatLines(src, 'typescript', opts, 2, 2), { from: 1, to: 4, text: '  (a: A): Promise<R>;\n  x: number;' });
+      await assert.rejects(formatLines('let a = (;\nlet b=1\n', 'typescript', opts, 1, 1), (e: unknown) => isParseError(e) && e.line === 1);
+    });
+
     it('SCSS: the selected lines are formatted and keep their indentation', async () => {
       assert.deepEqual(await formatLines('.a{color:red}\n  .b{color:blue}\n.c{color:green}\n', 'scss', opts, 1, 1), { from: 1, to: 1, text: '  .b {\n    color: blue;\n  }' });
     });
@@ -197,14 +212,35 @@ describe('languages', () => {
       await assert.rejects(formatLines('*  a\n*  b\n', 'markdown', opts, 0, 0), /not available for Markdown/);
     });
 
-    it('JSON: a complete value works; half an object is refused with a hint and its line', async () => {
+    it('JSON: any selection works, as in VS Code: only the whitespace inside it changes (regression: members of an object were refused)', async () => {
       assert.deepEqual(await formatLines('{\n  "b":\n    {"y":2,"z":[1,2]}\n}', 'json', opts, 2, 2), { from: 2, to: 2, text: '    { "y": 2, "z": [1, 2] }' });
-      await assert.rejects(formatLines('{"a":1,\n"b":{"y":2},\n"c":3}', 'json', opts, 1, 1), (e: unknown) => isParseError(e) && /Select complete code/.test(e.message));
+      assert.deepEqual(await formatLines('{"a":1,\n"b":{"y":2},\n"c":3}', 'json', opts, 1, 1), { from: 1, to: 1, text: '"b": { "y": 2 },' });
+      const doc = '{\n  "a": 1,\n      "b":   [1,2],\n   "c": {"d":   true}\n}\n';
+      assert.deepEqual(await formatLines(doc, 'json', opts, 2, 3), { from: 2, to: 3, text: '  "b": [1, 2],\n  "c": { "d": true }' });
+      assert.deepEqual(await formatLines('// c\n{\n    "a": 1, // x\n  "b": 2,\n}\n', 'jsonc', opts, 2, 3), { from: 2, to: 3, text: '  "a": 1, // x\n  "b": 2,' });
+      await assert.rejects(formatLines('{"a":1,\n"b":\n}', 'json', opts, 1, 1), isParseError);
     });
 
-    it('HTML: joins text, never re-indents a <pre> line, refuses a selection that cuts through <pre>', async () => {
+    it('JSON with Comments gets trailing commas only when the file already has one (regression: tsconfig.json, .eslintrc.json got them)', async () => {
+      assert.equal(await formatCode('{\n// c\n"a": [1,\n2],\n"b": {"c": 1}\n}', 'jsonc', { ...opts, trailingComma: 'all' }), '{\n  // c\n  "a": [1, 2],\n  "b": { "c": 1 }\n}\n');
+      assert.equal(await formatCode('{\n"a": [1, 2],\n"b": 1, // kept\n}', 'jsonc', { ...opts, trailingComma: 'all' }), '{\n  "a": [1, 2],\n  "b": 1, // kept\n}\n');
+    });
+
+    it('SCSS and Less: a selection that opens or closes a block is widened to the whole block (regression: "Unclosed block")', async () => {
+      const scss = '.a {\n  color: red;\n  .b {\n      color:blue;\n  }\n}\n';
+      assert.deepEqual(await formatLines(scss, 'scss', opts, 2, 3), { from: 2, to: 4, text: '  .b {\n    color: blue;\n  }' });
+      assert.deepEqual(await formatLines(scss, 'scss', opts, 4, 4), { from: 2, to: 4, text: '  .b {\n    color: blue;\n  }' });
+      assert.deepEqual(await formatLines('.m(@a) { w: @a; }\n.x {\n  .m(1px);\n      // note\n}\n', 'less', opts, 2, 4), { from: 1, to: 4, text: '.x {\n  .m(1px);\n  // note\n}' });
+    });
+
+    it('HTML: joins text, never re-indents a <pre> line, widens a selection that cuts through <pre> to the whole element', async () => {
       assert.deepEqual(await formatLines('<div>\n    <p>Some\n  text</p>\n    <pre>  x\n y</pre>\n</div>', 'html', opts, 1, 4), { from: 1, to: 4, text: '    <p>Some text</p>\n    <pre>  x\n y</pre>' });
-      await assert.rejects(formatLines('<div>\n<pre>a\nb\nc</pre>\n</div>', 'html', opts, 2, 2), /starts or ends inside/);
+      assert.equal(await formatLines('<div>\n<pre>a\nb\nc</pre>\n</div>', 'html', opts, 2, 2), undefined);
+      assert.deepEqual(await formatLines('<div>\n<p\n  class="x">a\n b</p>\n</div>', 'html', opts, 2, 3), { from: 1, to: 3, text: '<p class="x">a b</p>' });
+    });
+
+    it('a parse error in a selection reports its document line', async () => {
+      await assert.rejects(formatLines('.a {}\n.b {\n  color: red;\n  .c { content: "x; }\n}\n', 'scss', opts, 3, 3), (e: unknown) => isParseError(e) && e.line === 4 && e.column === 17);
     });
 
     it('HTML: a class from the document\'s <style> keeps its element even though the selection has no <style>', async () => {
@@ -244,6 +280,14 @@ describe('languages', () => {
     it('accepts whole statements of one list, with comments around them', async () => {
       for (const [from, to] of [['const t', '2;'], ['y();', 'z();'], ['if (x)', 'return 1;'], ['// c', 'bar();']]) await assertWholeStatements(code, ...range(from, to));
     });
+    it('Format widens a selection to the smallest run of whole statements around it', async () => {
+      const span = async (from: string, to: string): Promise<string> => code.slice(...(await widenToStatements(code, ...range(from, to))));
+      assert.equal(await span('1 + 2', '1 + 2'), 'const t = a *\n  1 + 2;');
+      assert.equal(await span('y()', 'y()'), 'y();');
+      assert.equal(await span('y()', 'z'), 'y(); z();');
+      assert.equal(await span('y()', 'return'), 'if (x) { y(); z(); }\n  return 1;');
+      assert.equal(await span('return 1;', 'foo'), 'function f() {\n  if (x) { y(); z(); }\n  return 1;\n}\n// c\nfoo();');
+    });
     it('refuses part of an expression (regression: `1 + 2` minified to nothing), half a function, or two lists', async () => {
       assert.equal(await minifyCode('1 + 2', 'javascript', 'removeAll'), '', 'why the check exists');
       for (const [from, to] of [['1 + 2', '1 + 2;'], ['function f', 'return 1;'], ['z();', 'return 1;']]) await assert.rejects(assertWholeStatements(code, ...range(from, to)), /whole statements/);
@@ -254,16 +298,52 @@ describe('languages', () => {
   });
 
   describe('tags added by the HTML minifier (tagSignature)', () => {
-    it('the minifier completes partial markup, which tagSignature detects', async () => {
-      for (const part of ['<p>a', '</p>\n<p>b</p>', '<ul><li>x']) assert.notEqual(tagSignature(await minifyCode(part, 'html', 'preserveAll'), false), tagSignature(part, false), part);
-      assert.equal(tagSignature(await minifyCode('<p>a</p>\n<p>b</p>', 'html', 'preserveAll'), false), tagSignature('<p>a</p>\n<p>b</p>', false));
+    it('partial markup is minified as written: never completed, and an end tag without its start tag stays (regression: a partial lost its </div>)', async () => {
+      for (const part of ['<p>a', '<ul><li>x', '<li>a</li>\n<li>b', '</p>\n<p>b</p>', '</div>\n<p>b</p>', '<li>a</li></ul>\n</section>']) assert.equal(await minifyCode(part, 'html', 'preserveAll'), part.replace('\n', ' '), part);
+      const footer = '    </main>\n  <footer><p>&copy; <%= year %></p></footer>\n  </div>\n</body>\n</html>\n';
+      assert.equal(await minifyCode(footer, 'ejs', 'removeAll'), ' </main> <footer><p>&copy; <%= year %></p></footer> </div> </body> </html> ');
+      assert.equal(tagSignature(await minifyCode(footer, 'ejs', 'removeAll'), true), tagSignature(footer, true));
     });
-    it('EJS: minifying a template whose element opens in two branches is refused, not completed', async () => {
-      await assert.rejects(minifyCode('<% if (a) { %><div class="a"><% } else { %><div class="b"><% } %>\n<p>x</p>\n</div>\n', 'ejs', 'removeAll'), /add closing tags/);
+    it('EJS: a template whose element opens in two branches is minified without an added end tag', async () => {
+      const template = '<% if (a) { %><div class="a"><% } else { %><div class="b"><% } %>\n<p>x</p>\n</div>\n';
+      assert.equal(await minifyCode(template, 'ejs', 'removeAll'), '<% if (a) { %><div class="a"><% } else { %><div class="b"><% } %> <p>x</p> </div> ');
+    });
+  });
+
+  describe('indentOutside (Minify Selection re-indents its result)', () => {
+    it('never indents a line inside <textarea>, <pre> or a comment (regression: their text gained spaces)', () => {
+      assert.equal(indentOutside('<p>a</p>\n<textarea>x\n  y</textarea>\n<!-- c\nd -->\n<p>b</p>', '  ', false), '  <p>a</p>\n  <textarea>x\n  y</textarea>\n  <!-- c\nd -->\n  <p>b</p>');
+    });
+  });
+
+  describe('a "<" written in text (regression: js-beautify turned `a<-b</p>` into `a<-b< /p>`)', () => {
+    it('format and minify keep it, for HTML and EJS', async () => {
+      const src = '<p>a < b and c > d, x <= y, a<-b</p>\n<p>1 <2 and <%% literal</p>\n';
+      assert.equal(await formatCode(src, 'html', opts), src);
+      assert.equal(await minifyCode(src, 'html', 'removeAll'), src.replace(/\n/g, ' '));
+      const ejsSrc = '<p>if <%= a %> < b</p>\n<p>a<-b <%% x %></p>\n';
+      assert.equal(await formatCode(ejsSrc, 'ejs', opts), ejsSrc);
+      assert.equal(await minifyCode(ejsSrc, 'ejs', 'removeAll'), ejsSrc.replace(/\n/g, ' '));
     });
   });
 
   describe('minify', () => {
+    it('JSON selection: members or items minify too; the whole file must be one value; a cut string is refused', async () => {
+      assert.equal(await minifyCode('"a": 1,\n  "b": [1, 2],', 'json', 'removeAll', [], true), '"a":1,"b":[1,2],');
+      assert.equal(await minifyCode('{ "x": " keep  spaces " },\n{ "y": 2 }', 'json', 'removeAll', [], true), '{"x":" keep  spaces "},{"y":2}');
+      await assert.rejects(minifyCode('"a": 1,\n"b": 2', 'json', 'removeAll'), isParseError);
+      await assert.rejects(minifyCode('"a": 1, "b":', 'json', 'removeAll', [], true), isParseError);
+      const doc = '{"a": "x  y", "b": 1}';
+      assert.throws(() => assertJsonSelection(doc, doc.indexOf('x'), doc.indexOf('1')), /inside a string/);
+      assertJsonSelection(doc, doc.indexOf('"a"'), doc.indexOf('1') + 1);
+    });
+
+    it('JavaScript: keeps function and class names, which code can read (regression: `fn.name` became "")', async () => {
+      const out = await minifyCode('(function () {\n  var f = function named() {};\n  class Shape {}\n  log(f.name, Shape.name);\n})();\n', 'javascript', 'removeAll');
+      assert.match(out, /function named\(/);
+      assert.match(out, /class Shape/);
+    });
+
     it('JavaScript: keeps top-level names, applies the comment mode', async () => {
       const src = '/*! keep */\n// drop\nfunction helper(value) { return value * 2 }\nvar total = helper(21)\n';
       const out = await minifyCode(src, 'javascript', 'preserveImportant');
@@ -314,8 +394,10 @@ describe('languages', () => {
       assert.equal(await minifyCode('<option selected>x</option><input checked="checked">', 'html', 'removeAll'), '<option selected>x</option><input checked>');
     });
 
-    it('HTML: a minifier parse error is short, has its location and a hint, and never the rest of the document', async () => {
-      await assert.rejects(minifyCode('<p>a</p>\n<p>if a < b then</p>\n' + 'filler '.repeat(50), 'html', 'removeAll'), (e: unknown) => isParseError(e) && e.line === 2 && e.column === 9 && /&lt;/.test(e.message) && e.message.length < 160);
+    it('HTML: a minifier parse error is short, has its location, and never the rest of the document', async () => {
+      await assert.rejects(minifyCode('<p>a</p>\n<p title="x>b</p>\n' + 'filler '.repeat(50), 'html', 'removeAll'), (e: unknown) => isParseError(e) && e.line === 2 && e.column === 1 && e.message.length < 160);
+      // At the end of the file: located there, not at an earlier "</" (regression).
+      await assert.rejects(minifyCode('<p>a</p>\n<p>x</', 'html', 'removeAll'), (e: unknown) => isParseError(e) && e.line === 2 && e.column === 5);
     });
 
     it('refuses languages without a safe minifier', async () => {

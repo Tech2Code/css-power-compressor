@@ -66,6 +66,61 @@ export function splitTopLevel(s: string, sep: string): string[] {
   return parts;
 }
 
+/**
+ * Widens lines `first`–`last` (0-based) of `text` until their brackets balance: no `}`, `]` or `)`
+ * in them closes what opened above, and everything opened in them closes in them. Strings, comments
+ * and escapes are skipped; `lineComments` also skips `//` comments (SCSS, Less, JSONC), except after
+ * `:` or `(` (`url(//cdn…)`, `http://`). Format Selection uses it, as VS Code widens a range to whole blocks.
+ */
+export function balanceLines(text: string, first: number, last: number, lineComments: boolean): [number, number] {
+  const startDepth = [0]; // depth at the start of each line (one extra entry: the end of the text)
+  const lowest: number[] = []; // lowest depth reached on each line
+  let depth = 0;
+  let low = 0;
+  const newline = (): void => {
+    lowest.push(low);
+    startDepth.push(depth);
+    low = depth;
+  };
+  for (let i = 0; i < text.length; ) {
+    const c = text[i];
+    if (c === '\n') {
+      newline();
+      i++;
+      continue;
+    }
+    if (lineComments && c === '/' && text[i + 1] === '/' && !/[:(]/.test(text[i - 1] ?? '')) {
+      while (i < text.length && text[i] !== '\n') i++;
+      continue;
+    }
+    const end = opaqueEnd(text, i);
+    if (end >= 0) {
+      for (let k = i; k < end; k++) if (text[k] === '\n') newline();
+      i = end;
+      continue;
+    }
+    if ('{[('.includes(c)) depth++;
+    else if ('}])'.includes(c)) low = Math.min(low, --depth);
+    i++;
+  }
+  lowest.push(low);
+  startDepth.push(depth);
+  for (;;) {
+    const base = startDepth[first];
+    let min = base;
+    for (let n = first; n <= last; n++) min = Math.min(min, lowest[n]);
+    if (min < base && first > 0) {
+      // Up to the line that opens the block a selected line closes.
+      do first--;
+      while (first > 0 && startDepth[first] > min);
+    } else if (startDepth[last + 1] > base && last < lowest.length - 1) {
+      // Down to the line that closes what the selection opens.
+      do last++;
+      while (last < lowest.length - 1 && startDepth[last + 1] > base);
+    } else return [first, last];
+  }
+}
+
 const COMBINATOR = /[>+~]/;
 
 /**

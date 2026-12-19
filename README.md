@@ -58,14 +58,14 @@ HTML and EJS are formatted with js-beautify, the engine of VS Code's own HTML fo
   - `<pre>`, `<textarea>`, `<script>`, `<style>` and comments;
   - attribute values (a multi-line `title` stays multi-line);
   - **elements that CSS makes whitespace-sensitive**, with `white-space: pre`, `pre-wrap`, `pre-line` or `break-spaces`. These are found through an inline `style`, or a simple `.class` rule in the file's own `<style>`. Minify keeps them too.
-- To also join the lines of `<pre>` and `<textarea>`, pick **Format HTML — also join `<pre>` and `<textarea>` lines** in the action menu, or turn on `code.joinPreformattedLines`. **This changes what the page shows**, because there a line break is part of the text.
+- Plain **Format** keeps the line breaks of `<pre>`, `<textarea>` and elements whose CSS is `white-space: pre…` (inline style or a `.class` rule in the file's `<style>`), because there a line break shows on the page. To join those too, pick **Format HTML — also join `<pre>`, `<textarea>` and white-space: pre… lines** in the action menu, or turn on `code.joinPreformattedLines`. Only line breaks become spaces; other spaces stay. **This changes what the page shows.**
 - Long lines stay long. Turn on VS Code's word wrap (`Alt+Z`, or `"editor.wordWrap": "on"`) to see them wrapped on screen.
 
 The other languages are formatted with [Prettier](https://prettier.io). Minifying uses terser or html-minifier-terser. All of these run on the **whole file** (a selection is ignored). The CSS layouts, presets and the panel stay CSS-only.
 
 - **Formatting options** for the Prettier languages, later ones winning (HTML and EJS use the editor's indentation only):
   1. The editor's indentation.
-  2. The `code.*` settings: `printWidth`, `singleQuote`, `semi`, `trailingComma`.
+  2. The `code.*` settings: `printWidth`, `singleQuote`, `semi`, `trailingComma` (JSON with Comments gets trailing commas only when the file already has one, since tools read `tsconfig.json` and `.eslintrc.json` with `JSON.parse`).
   3. The nearest `.prettierrc`, `.prettierrc.json` or `package.json` `"prettier"` key in the workspace folder. Only JSON configs are read; YAML or JavaScript configs and `overrides` are ignored. Turn this off with `code.useProjectPrettierConfig`.
 - **Minify** follows `comments.mode`, and saves a backup first. For HTML, EJS and JavaScript, the action menu also has **Minify — also remove comments**, which removes every comment (license comments too) for that run, whatever the setting says.
   - JavaScript keeps top-level names, so globals used by other scripts keep working.
@@ -83,19 +83,18 @@ The other languages are formatted with [Prettier](https://prettier.io). Minifyin
 
 ## Format a selection, and CSS or JavaScript inside HTML
 
-- **Format Selection:** select lines, then right-click → **Format Selection** / **Format Selection With…** (or `Ctrl+K Ctrl+F`, or this extension's **Format** with text selected). Only the selected lines change.
-  - JavaScript and TypeScript use Prettier's range formatting, which extends the range to whole statements.
-  - The other languages format the selected lines on their own and keep their indentation.
-  - HTML and EJS refuse a selection that starts or ends inside a tag, a comment or `<pre>`.
-- **A selection must be complete code.** Otherwise nothing changes and the error says why:
+- **Format Selection:** select lines, then right-click → **Format Selection** / **Format Selection With…** (or `Ctrl+K Ctrl+F`, or this extension's **Format** with text selected). Only the selected lines change. Like VS Code's own formatters, the selection grows to whole blocks when it needs to:
+  - JavaScript and TypeScript use Prettier's range formatting, which extends the range to whole statements. JavaScript inside `<script>` is widened to whole statements the same way.
+  - JSON and JSON with Comments: any selection works, even a few members of an object. Only the whitespace inside it changes.
+  - SCSS, Less and CSS: a selection that opens or closes a block grows to the whole block.
+  - HTML and EJS: a selection that starts or ends inside a tag, a comment, `<pre>` or `<textarea>` grows to cover it. Lines inside `<pre>` are never re-indented.
+  - Format Selection is not offered for YAML and Markdown, where a few lines on their own can change what the file means.
+- **Minify and the optimization presets need complete code.** Otherwise nothing changes and the error says why:
   - CSS: whole rules or declarations, never starting after a selector or ending inside a value.
   - JavaScript: whole statements.
-  - HTML/EJS: whole elements.
-  - Format Selection is not offered for YAML and Markdown, where a few lines on their own can change what the file means.
-- **Minify Selection:** select code, then right-click → **Minify Selection** (next to Format Selection), or press `Shift+Alt+M`. Only the selection is minified.
-  - Works in CSS, JavaScript, JSON, HTML and EJS.
-  - HTML and EJS refuse a selection that cuts through a tag, a comment or `<pre>`.
-  - JavaScript and JSON need complete code (a whole statement or value). Otherwise the file is not changed and the error says so.
+  - HTML/EJS: the selection must not cut through a tag, a comment or `<pre>`.
+  - JSON: a whole value, or whole members or items (`"a": 1, "b": 2`), never starting or ending inside a string.
+- **Minify Selection:** select code, then right-click → **Minify Selection** (next to Format Selection), or press `Shift+Alt+M`. Only the selection is minified. It works in CSS, JavaScript, JSON, HTML and EJS, and the menu item and shortcut appear only there.
 - **The action menu with a selection** (`Shift+Alt+X`) labels every item "… selection". Every item then works on the selected lines only: Format, Minify, Minify — also remove comments, and the previews.
 - **CSS inside `<style>`:** in an HTML or EJS file, select the CSS. Every CSS command then works on that CSS only, with the selection's indentation:
   - the action menu (`Shift+Alt+X`) with all presets and layouts, such as Structured Media Query or Production CSS;
@@ -106,7 +105,7 @@ The other languages are formatted with [Prettier](https://prettier.io). Minifyin
 - **A whole `<style>` or `<script>` element selected with its tags** also works. The selection narrows to the code between the tags.
 - **The menus follow the selection.** Right-click → CSS Power Compressor shows the CSS layouts only when the selection is CSS. With JavaScript selected, `Shift+Alt+X` opens the JavaScript menu.
 - **JavaScript inside `<script>`:** select the code. Then Format (Prettier) and Minify (terser) work on it as JavaScript. Scripts of other types (JSON, templates) are not treated as JavaScript.
-- Minify with nothing selected minifies the whole HTML file, including every `<style>` (clean-css) and `<script>` (terser).
+- Minify with nothing selected minifies the whole HTML file, including every `<style>` and `style=""` (this extension's own CSS engine at the Production level, which knows nesting and `@layer`) and `<script>` (terser, function and class names kept). End tags whose start tag is in another file (a footer partial's `</div>`) are kept.
 
 ## How it works
 

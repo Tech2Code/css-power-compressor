@@ -2,6 +2,35 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.2] - 2026-12-19
+
+A deep audit on large files (300–650 KB of HTML, EJS, JavaScript, TypeScript, JSON, YAML, Markdown, SCSS, Less and CSS). The rendered pages were compared in a browser, JavaScript was run before and after, and ASTs were compared. Every whole-file action and thousands of random selections were checked.
+
+### Bug fixes
+
+- **HTML minify deleted end tags whose start tag is in another file.** A partial such as `footer.html` lost its `</div>`, which broke the page that includes it. EJS refused such partials altogether. These end tags are now kept, and HTML minify checks that no tag was added or dropped, as EJS already did.
+- **HTML minify broke modern CSS in `<style>`:** nested rules (`.card { & .inner { … } }`) and `@layer` blocks stopped applying, because html-minifier's CSS minifier (clean-css) does not know them. CSS in `<style>` and `style=""` now goes through this extension's own engine at the Production level. CSS it cannot parse is kept as written.
+- **A `<` written in text broke HTML and EJS.** Format turned `a<-b</p>` into `a<-b< /p>` and `c > d` into `c> d`, and Minify refused the file. Browsers read such a `<` as text, and so does the extension now.
+- **JavaScript minify removed function and class names** (`(function named() {}).name` became `""`), which changes code that reads `fn.name` or `constructor.name`. Names are now kept, in JavaScript files and in HTML `<script>`.
+- **Format added trailing commas to JSON with Comments.** VS Code gives that language to `tsconfig.json`, `.eslintrc.json` and `settings.json`, which many tools read with `JSON.parse` after stripping comments. Trailing commas are now added only when the file already has one.
+- **Minify Selection changed the text of a multi-line `<pre>` or `<textarea>`** inside the selection: the result was re-indented, and those lines gained spaces. The same applied to a multi-line template literal in JavaScript. Such lines are no longer re-indented.
+- **Format Selection in TypeScript reported a valid file as broken** when the selection was a parameter of an interface call signature, which Prettier's range formatting cannot handle. It now falls back to the statement around the selection. A real syntax error is still reported.
+- An HTML minify error at the end of a file pointed to an earlier `</` instead of the real place.
+
+### Changed
+
+- **Format Selection widens the selection the way VS Code's own formatters do,** instead of refusing it:
+  - **JSON and JSON with Comments:** any selection works, even a few members of an object. Only the whitespace inside the selection changes.
+  - **SCSS, Less and CSS** (Format, Format Selection and the layout presets): a selection that opens or closes a block grows to the whole block. In CSS, one that cuts a selector list or a value written over several lines (`grid-template-areas`) grows to the whole statement, and whitespace alone changes nothing.
+  - **HTML and EJS:** a selection that starts or ends inside a tag, a comment, `<pre>` or `<textarea>` grows to cover it.
+  - **JavaScript inside `<script>`:** part of a statement grows to the whole statement, as in a `.js` file.
+  - Minify and the optimization presets still need an exact, complete selection, and refuse anything else.
+- **EJS templates that open an element in two `<% if %>` branches can now be minified.** The minifier no longer adds the end tag it thought was missing; the template is minified as written.
+- **Minify Selection in JSON** also accepts members of an object or items of an array (`"a": 1, "b": 2`). A selection that starts or ends inside a string is refused.
+- **"Format — also join `<pre>` and `<textarea>` lines" left other elements on several lines:** a `<div>` or `<span>` whose CSS is `white-space: pre…` stayed broken, and the menu did not say why. The item (and `code.joinPreformattedLines`) now joins those elements too, keeping their spaces, and both Format items say which elements keep their line breaks.
+- **Minify, Minify Selection and `Shift+Alt+M` appear only where minify is available** (CSS, JavaScript, JSON, HTML, EJS). Before, they also appeared in SCSS, Less, TypeScript, JSX, YAML and Markdown files, where they only showed "not available".
+- A parse error in Format Selection now points to its line in the document, also after the selection was widened.
+
 ## [2.0.1] - 2026-12-18
 
 ### Added

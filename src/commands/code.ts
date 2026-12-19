@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { backupEnabled, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, previewBeforeApply, SECTION, type Indentation } from '../config/settings';
 import { LANGUAGES, PRETTIER_OPTION_KEYS, languageFor, type CodeFormatOptions, type CodeLanguage } from '../languages/meta';
 import type { CommentMode } from '../types';
-import { embeddedElementHolding, preClasses, protectedSpans, tagSignature } from '../languages/text';
+import { embeddedElementHolding, indentOutside, preClasses, protectedSpans, tagSignature } from '../languages/text';
 import { runCodeInWorker, type Cancellation, type CodeJob } from '../utils/workerRun';
 import { adaptOutput, applyText, cssFormatEdits, describeSavings, embeddedIn, narrowToEmbedded, formatBytes, fullRange, reportError, targetFor, workerScriptPath, type Target } from './run';
 
@@ -150,10 +150,6 @@ async function selectionEdit(document: vscode.TextDocument, range: vscode.Range,
   return { target, text: document.eol === vscode.EndOfLine.CRLF ? edit.text.replace(/\n/g, '\r\n') : edit.text };
 }
 
-/** Where a parse error's line counts from: JS/TS report document lines, the other languages lines of the selection. */
-const errorTarget = (document: vscode.TextDocument, language: CodeLanguage, range: vscode.Range): Target =>
-  ['babel', 'typescript'].includes(LANGUAGES[language].parser ?? '') ? wholeFile(document) : { document, range: new vscode.Range(lineSpan(range)[0], 0, lineSpan(range)[0], 0), isSelection: true, baseIndent: '' };
-
 async function formatSelection(context: vscode.ExtensionContext, editor: vscode.TextEditor, language: CodeLanguage, preview: boolean, joinPre?: boolean): Promise<boolean> {
   const document = editor.document;
   const { label } = LANGUAGES[language];
@@ -169,7 +165,7 @@ async function formatSelection(context: vscode.ExtensionContext, editor: vscode.
     if (applied) vscode.window.setStatusBarMessage(`CSS Power Compressor: Format Selection (${label})`, 4000);
     return applied;
   } catch (error) {
-    reportError(error, errorTarget(document, language, editor.selection), label);
+    reportError(error, wholeFile(document), label); // formatLines reports document lines
     return false;
   }
 }
@@ -194,10 +190,11 @@ async function minifySelection(context: vscode.ExtensionContext, editor: vscode.
       }
     }
     if (language === 'javascript') await loadLanguages().assertWholeStatements(document.getText(), document.offsetAt(target.range.start), document.offsetAt(target.range.end));
+    if (language === 'json') loadLanguages().assertJsonSelection(document.getText(), document.offsetAt(target.range.start), document.offsetAt(target.range.end));
     const version = document.version;
     const original = document.getText(target.range);
     const job = await makeJob(document, language, 'minify', indentationFor(document, editor), undefined, comments);
-    let output = await loadLanguages().minifyCode(original, language, job.comments, classes);
+    let output = await loadLanguages().minifyCode(original, language, job.comments, classes, true);
     if (markup && tagSignature(output, language === 'ejs') !== tagSignature(original, language === 'ejs')) {
       throw new Error('The selection does not hold whole elements: a tag in it is opened or closed outside it, and minifying it alone would add tags. Select whole elements.');
     }
@@ -205,7 +202,13 @@ async function minifySelection(context: vscode.ExtensionContext, editor: vscode.
     // next to it is whitespace already, and adaptOutput puts the indentation back.
     if (target.range.start.character === 0) output = output.replace(/^\s+/, '');
     if (target.range.end.character === document.lineAt(target.range.end.line).text.length) output = output.replace(/\s+$/, '');
-    const text = adaptOutput(output, target, original);
+    // Lines inside <pre>, <textarea> or a multi-line template literal are content: never re-indent them.
+    let placed = target;
+    if (target.baseIndent && markup) {
+      output = indentOutside(output.replace(/\r\n/g, '\n').replace(/\n+$/, ''), target.baseIndent, language === 'ejs', classes);
+      placed = { ...target, baseIndent: '' };
+    } else if (target.baseIndent && /`[^`]*\n/.test(output)) placed = { ...target, baseIndent: '' };
+    const text = adaptOutput(output, placed, original);
     if (text === original) {
       vscode.window.setStatusBarMessage('CSS Power Compressor: the selection is already minified.', 4000);
       return true;
@@ -230,15 +233,20 @@ const withReplacement = (document: vscode.TextDocument, range: vscode.Range, tex
  * indented like the selection's first line. Undefined when nothing changes.
  */
 async function embeddedJsEdit(document: vscode.TextDocument, range: vscode.Range, action: CodeAction, format: CodeFormatOptions, comments: CommentMode): Promise<{ target: Target; text: string } | undefined> {
-  const target = targetFor(document, range);
-  const original = document.getText(target.range);
   const languages = loadLanguages();
-  // The selection must be whole statements of its <script>, checked against the script's own code.
   const source = document.getText();
+  let target = targetFor(document, range);
   const [start, end] = [document.offsetAt(target.range.start), document.offsetAt(target.range.end)];
   const script = embeddedElementHolding(source, start, end, languageFor(document.languageId, document.fileName) === 'ejs');
   if (!script) throw new Error('The selection is not inside one <script> element.');
-  await languages.assertWholeStatements(source.slice(script.from, script.to), start - script.from, end - script.from);
+  // Checked against the script's own code: Minify needs whole statements; Format widens to them, as in a .js file.
+  const code = source.slice(script.from, script.to);
+  if (action === 'minify') await languages.assertWholeStatements(code, start - script.from, end - script.from);
+  else {
+    const [s, e] = await languages.widenToStatements(code, start - script.from, end - script.from);
+    if (s + script.from !== start || e + script.from !== end) target = targetFor(document, new vscode.Range(document.positionAt(s + script.from), document.positionAt(e + script.from)));
+  }
+  const original = document.getText(target.range);
   const output = action === 'format' ? await languages.formatCode(original, 'javascript', format) : await languages.minifyCode(original, 'javascript', comments);
   // shortcut: indenting a multi-line template literal would change its text, so such output stays at column 0; a token-aware re-indent would fix that if users ask.
   const placed = /`[^`]*\n/.test(output) ? { ...target, baseIndent: '' } : target;
@@ -322,8 +330,8 @@ export async function showCodeMenu(context: vscode.ExtensionContext, editor: vsc
   const format: Item[] =
     parser === null
       ? [
-          { label: `$(list-flat) Format ${label}`, detail: 'Text joined onto one line; <pre> and <textarea> kept exactly as written (the page does not change).', action: () => runCode(context, editor, language, 'format', false, false) },
-          { label: `$(list-flat) Format ${label} — also join <pre> and <textarea> lines`, detail: 'Their text becomes one line too. This changes what the page shows: there a line break is part of the text.', action: () => runCode(context, editor, language, 'format', false, true) },
+          { label: `$(list-flat) Format ${label}`, detail: 'Text joined onto one line. <pre>, <textarea> and elements whose CSS is white-space: pre… keep their line breaks, because there a line break shows on the page.', action: () => runCode(context, editor, language, 'format', false, false) },
+          { label: `$(list-flat) Format ${label} — also join <pre>, <textarea> and white-space: pre… lines`, detail: 'Their line breaks become spaces too, so everything is joined. This changes what the page shows.', action: () => runCode(context, editor, language, 'format', false, true) },
         ]
       : [{ label: `$(list-flat) Format ${label}`, detail: 'Prettier, with your editor indentation, code.* settings and the project .prettierrc.', action: () => runCode(context, editor, language, 'format', false) }];
   const items: Item[] = [
@@ -366,7 +374,7 @@ export function registerCodeFormatting(context: vscode.ExtensionContext): void {
           const edit = await selectionEdit(document, range, language, (await makeJob(document, language, 'format', { tabSize: options.tabSize, insertSpaces: options.insertSpaces })).format);
           return edit ? [vscode.TextEdit.replace(edit.target.range, edit.text)] : [];
         } catch (error) {
-          reportError(error, errorTarget(document, language, range), LANGUAGES[language].label);
+          reportError(error, wholeFile(document), LANGUAGES[language].label);
           return [];
         }
       },

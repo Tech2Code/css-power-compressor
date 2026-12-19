@@ -29,8 +29,8 @@ These apply to the languages formatted with Prettier: SCSS, Less, JavaScript, JS
 | `code.printWidth` | `80` | Line length to wrap at. |
 | `code.singleQuote` | `false` | Single quotes in JavaScript and TypeScript. |
 | `code.semi` | `true` | Semicolons at the end of statements. |
-| `code.trailingComma` | `all` | `all`, `es5` or `none`. |
-| `code.joinPreformattedLines` | `false` | HTML and EJS: when formatting, join the lines inside `<pre>` and `<textarea>` into one line. **This changes what the page shows**, because a line break is part of the text in these two elements. Other text is always joined in HTML. |
+| `code.trailingComma` | `all` | `all`, `es5` or `none`. JSON with Comments gets trailing commas only when the file already has one. |
+| `code.joinPreformattedLines` | `false` | HTML and EJS: when formatting, also join the lines inside `<pre>`, `<textarea>` and elements whose CSS is `white-space: pre`, `pre-wrap`, `pre-line` or `break-spaces`. Line breaks become spaces; other spaces stay. **This changes what the page shows**, because a line break is part of the text there. Other text is always joined in HTML. |
 | `code.useProjectPrettierConfig` | `true` | Use the nearest JSON Prettier config (`.prettierrc`, `.prettierrc.json`, `package.json` `"prettier"`) between the file and its workspace folder; its values win over the settings above. `overrides` is ignored. |
 
 ## Custom layout (`formatMode: custom`, **Custom Formatting**, Custom Preset)

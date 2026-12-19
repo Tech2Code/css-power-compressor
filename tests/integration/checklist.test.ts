@@ -33,8 +33,11 @@ async function until(check: () => boolean, ms = 8000): Promise<boolean> {
 async function pickFromMenu(down: number): Promise<void> {
   void run('showMenu');
   await wait(800);
-  for (let i = 0; i < down; i++) await vscode.commands.executeCommand('quickInput.next');
-  await vscode.commands.executeCommand('quickInput.accept');
+  // quickInput.* exist in newer VS Code builds; older ones (1.102) only have the quick-open commands.
+  const commands = await vscode.commands.getCommands(true);
+  const [next, accept] = commands.includes('quickInput.accept') ? ['quickInput.next', 'quickInput.accept'] : ['workbench.action.quickOpenSelectNext', 'workbench.action.acceptSelectedQuickOpenItem'];
+  for (let i = 0; i < down; i++) await vscode.commands.executeCommand(next);
+  await vscode.commands.executeCommand(accept);
 }
 
 /** Undo in the given editor; focus first, or the command goes to whatever else holds the focus. */
@@ -176,6 +179,13 @@ describe('release checklist (fixture workspace)', () => {
       const out = text(editor);
       assert.equal(out.match(/<\/div>/g)?.length, 1, out);
       assert.deepEqual(ejsTags(out).map((t) => t.text), ejsTags(original).map((t) => t.text));
+    });
+
+    it('minifies that template without adding a closing tag (regression: Minify refused it)', async () => {
+      const editor = await openFixture('branches.ejs');
+      await run('minify');
+      assert.ok(await until(() => !text(editor).includes('\n')), text(editor));
+      assert.equal(text(editor).match(/<\/div>/g)?.length, 1, text(editor));
     });
   });
 
@@ -391,6 +401,13 @@ describe('release checklist (fixture workspace)', () => {
       assert.deepEqual([after[0], ...after.slice(2)], [before[0], ...before.slice(2)], 'only the selected line changed');
     });
 
+    it('HTML: a selection holding a multi-line <pre> keeps the <pre> lines exactly (regression: they gained indentation)', async () => {
+      const editor = await openFixture('page.html');
+      editor.selection = new vscode.Selection(1, 0, 3, editor.document.lineAt(3).text.length); // `  <p>…` to `    this</pre>`
+      await run('minifySelection');
+      assert.ok(await until(() => text(editor) === '<div>\n  <p> Hello world </p> <pre>  keep\n    this</pre>\n</div>\n'), text(editor));
+    });
+
     it('JavaScript: only the selected statement is minified', async () => {
       const editor = await openFixture('app.js');
       const line1 = editor.document.lineAt(1).text;
@@ -431,7 +448,7 @@ describe('release checklist (fixture workspace)', () => {
       await unchanged(editor, () => run('minify'));
     });
 
-    it('HTML: Minify Selection of a start tag without its end tag is refused', async () => {
+    it('HTML: Minify Selection of a start tag without its end tag adds no end tag (nothing changes)', async () => {
       const editor = await openFixture('page.html');
       editor.selection = new vscode.Selection(0, 0, 0, editor.document.lineAt(0).text.length); // `<div>`
       await unchanged(editor, () => run('minifySelection'));
@@ -441,6 +458,52 @@ describe('release checklist (fixture workspace)', () => {
       const editor = await openFixture('config.yml');
       editor.selection = new vscode.Selection(1, 0, 2, editor.document.lineAt(2).text.length);
       await unchanged(editor, () => run('format'));
+    });
+  });
+
+  describe('11. Format Selection widens to whole blocks, as VS Code\'s formatters do (2.0.2)', () => {
+    const untitled = async (language: string, content: string): Promise<vscode.TextEditor> => vscode.window.showTextDocument(await vscode.workspace.openTextDocument({ language, content }));
+
+    it('CSS: a selection that leaves a rule open is formatted as the whole rule', async () => {
+      const editor = await openFixture('style.css');
+      editor.selection = new vscode.Selection(0, 0, 0, 19); // `.box { width: 100%;`
+      await run('format');
+      assert.ok(await until(() => text(editor).startsWith('.box {\n  width: 100%;\n  color: #ff0000;\n}\n@media')), text(editor));
+    });
+
+    it('CSS: a selection that ends inside a value written over several lines takes the whole declaration; whitespace alone changes nothing', async () => {
+      const editor = await untitled('css', '.g {\n  display:grid;\n  grid-template-areas:\n    "a b"\n    "c d";\n}\n\n.h { color: red; }\n');
+      editor.selection = new vscode.Selection(1, 0, 2, editor.document.lineAt(2).text.length);
+      await run('format');
+      assert.ok(await until(() => editor.document.getText().startsWith('.g {\n  display: grid;\n  grid-template-areas: "a b"\n    "c d";\n}')), editor.document.getText());
+      const version = editor.document.version;
+      const blank = editor.document.getText().split(/\r?\n/).indexOf('', 1);
+      editor.selection = new vscode.Selection(blank, 0, blank + 1, 0); // the blank line between the rules
+      await run('format');
+      await wait(500);
+      assert.equal(editor.document.version, version, 'a blank line alone was changed');
+    });
+
+    it('JSON: a few members of an object are formatted on their own', async () => {
+      const editor = await untitled('json', '{\n  "a": 1,\n  "b":   [1,2],\n  "c": {"d":   true}\n}\n');
+      editor.selection = new vscode.Selection(2, 0, 3, editor.document.lineAt(3).text.length);
+      await run('format');
+      assert.ok(await until(() => editor.document.getText() === '{\n  "a": 1,\n  "b": [1, 2],\n  "c": { "d": true }\n}\n'), editor.document.getText());
+    });
+
+    it('SCSS: a selection that closes a block is widened to the block', async () => {
+      const editor = await untitled('scss', '.a {\n  color: red;\n  .b {\n      color:blue;\n  }\n}\n');
+      editor.selection = new vscode.Selection(3, 0, 4, 3);
+      await run('format');
+      assert.ok(await until(() => editor.document.getText() === '.a {\n  color: red;\n  .b {\n    color: blue;\n  }\n}\n'), editor.document.getText());
+    });
+
+    it('JavaScript in <script>: Format widens part of an expression to its statement (as Prettier does in a .js file)', async () => {
+      const editor = await openFixture('embedded.html');
+      const line = editor.document.lineAt(10).text; // `    function add(a,b){return a+b}`
+      editor.selection = new vscode.Selection(10, line.indexOf('a+b'), 10, line.indexOf('a+b') + 3);
+      await run('format');
+      assert.ok(await until(() => text(editor).includes('    function add(a,b){return a + b;}')), text(editor));
     });
   });
 
