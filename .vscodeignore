@@ -10,3 +10,4 @@
 !media/**
 !docs/*.md
 !dist/languages/index.js
+media/screenshots/**

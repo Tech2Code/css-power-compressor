@@ -6,6 +6,14 @@ Since 2.0 it also formats and minifies the other files a web project has: SCSS, 
 
 Everything runs locally and offline. Nothing is uploaded, and there is no telemetry.
 
+![The CSS Power Compressor action menu on a CSS file, listing Production CSS, the format-only layouts and the compression levels](media/screenshots/action-menu.png)
+
+![The preview panel next to a CSS file, showing the preset, format, optimization and comment options and the result: 651 B to 585 B, 10.1% smaller](media/screenshots/preview-panel.png)
+
+![A stylesheet after Structured Media Query: each rule on one line, @media blocks opened with their rules indented](media/screenshots/structured-media-query.png)
+
+![Minify JavaScript shown as a diff preview, with Apply and Discard buttons in the notification](media/screenshots/minify-diff-preview.png)
+
 ## Why
 
 Most CSS tools do one job: a minifier gives you one unreadable line, and a formatter gives you one declaration per line. Many hand-written stylesheets use a compact style in between, with each rule on one line and `@media` blocks kept readable:
