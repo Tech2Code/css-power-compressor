@@ -481,4 +481,28 @@ describe('languages', () => {
       assert.equal(await formatCode(once, 'javascript', options), once);
     });
   });
+  describe('final review fixes', () => {
+    it('Markdown fences and CSS-in-JS templates are kept as written, not re-formatted by Prettier', async () => {
+      const md = '# T\n\n```js\nx\n```\n\n```css\n.a{color:red}\n```\n';
+      assert.equal(await formatCode(md, 'markdown', opts), md);
+      const js = 'const A = styled.div`\ncolor:red;\n`;\n';
+      assert.equal(await formatCode(js, 'javascript', opts), js);
+      assert.match(await formatCode('const c = css`.a{color:red}`', 'typescript', opts), /css`\.a\{color:red\}`/);
+    });
+    it('Markdown prose may be re-wrapped or joined (proseWrap) without a refusal', async () => {
+      const long = 'word '.repeat(30).trim() + '\n';
+      assert.ok((await formatCode(long, 'markdown', { ...opts, printWidth: 40, proseWrap: 'always' } as CodeFormatOptions)).split('\n').length > 2);
+      assert.equal(await formatCode('short line one\nline two\n', 'markdown', { ...opts, proseWrap: 'never' } as CodeFormatOptions), 'short line one line two\n');
+    });
+    it('template and ECMAScript scripts in HTML', async () => {
+      const tpl = '<div><script type="text/html" id="t">\n  <div class="a">\n    <span>{{x}}</span>\n  </div>\n</script></div>';
+      assert.ok((await formatCode(tpl, 'html', opts)).includes('<script type="text/html" id="t">\n  <div class="a">\n    <span>{{x}}</span>\n  </div>\n</script>'));
+      assert.match(await formatCode('<body>\n<script type="text/ecmascript">\nif(a){b()}\n</script>\n</body>\n', 'html', opts), /if \(a\) \{/);
+      const x = '<p>a</p>\n<script type="text/x-template">\n   <b>  x </b>\n\t<i>y</i>\n</script>\n';
+      assert.ok((await formatCode(x, 'html', opts)).includes('<script type="text/x-template">\n   <b>  x </b>\n\t<i>y</i>\n</script>'));
+    });
+    it('an already formatted CRLF file formats to its LF form', async () => {
+      assert.equal(await formatCode('const a = 1;\r\nconst b = 2;\r\n', 'javascript', opts), 'const a = 1;\nconst b = 2;\n');
+    });
+  });
 });

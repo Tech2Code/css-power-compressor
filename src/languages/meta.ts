@@ -46,3 +46,6 @@ export const PRETTIER_OPTION_KEYS: readonly (keyof CodeFormatOptions)[] = [
   'tabWidth', 'useTabs', 'printWidth', 'singleQuote', 'semi', 'trailingComma', 'bracketSpacing', 'arrowParens',
   'proseWrap', 'htmlWhitespaceSensitivity', 'quoteProps', 'jsxSingleQuote', 'bracketSameLine', 'singleAttributePerLine',
 ];
+
+/** The `type` values of a <script> that holds JavaScript (an absent type counts too). One list for the formatter and the verifier, so they cannot drift. */
+export const JS_SCRIPT_TYPES: readonly string[] = ['', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript', 'module'];

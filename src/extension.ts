@@ -121,7 +121,7 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
       sep('Recommended'),
       ...BUILT_IN_PRESETS.filter((p) => p.id === 'production').map(presetItem),
       sep('Format (layout only, values unchanged)'),
-      // Preserve Everything matches Readable unless comments.mode removes comments, so the menu leaves it out; the panel and defaultPreset still offer it.
+      // Preserve Everything is the same as Readable (format-only presets always keep comments), so the menu leaves it out; the panel and defaultPreset still offer it.
       ...BUILT_IN_PRESETS.filter((p) => p.level === 'none' && p.mode !== 'custom' && p.id !== 'preserveEverything').map(presetItem),
       { label: '$(settings) Custom Formatting', description: 'format only', detail: 'Your own indentation, spacing and blank-line settings (gear button to edit them).', preset: CUSTOM_FORMAT, buttons: [previewButton, customSettingsButton] },
       sep('Compress (single line + optimization)'),

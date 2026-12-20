@@ -256,7 +256,7 @@ function embeddedElements(source: string, ejs: boolean): Embedded[] {
     if (!open) continue;
     const type = /\stype\s*=\s*["']?([^"'\s>]+)/i.exec(open[0])?.[1].toLowerCase();
     const isCss = open[1].toLowerCase() === 'style';
-    if (!isCss && type && !['text/javascript', 'application/javascript', 'module'].includes(type)) continue;
+    if (!isCss && type && !JS_SCRIPT_TYPES.includes(type)) continue;
     const close = /<\/\w+\s*>$/.exec(token.text)?.[0].length ?? 0;
     found.push({ kind: isCss ? 'css' : 'js', from: start + open[0].length, to: at - close, start, end: at });
   }

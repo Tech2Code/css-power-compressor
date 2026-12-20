@@ -9,7 +9,7 @@ import * as babel from 'prettier/plugins/babel';
 import * as markdown from 'prettier/plugins/markdown';
 import * as typescript from 'prettier/plugins/typescript';
 import { layoutTokens, lineCommentAt, opaqueEnd } from '../formatter/scan';
-import { LANGUAGES, type CodeLanguage } from './meta';
+import { JS_SCRIPT_TYPES, LANGUAGES, type CodeLanguage } from './meta';
 import { markupSignature } from './text';
 
 export class SafetyError extends Error {
@@ -303,7 +303,7 @@ const yamlTokens = (text: string, type: 'comment' | 'tag'): string[] => [...new 
 
 function verifyYaml(before: string, after: string): void {
   const input = parseAllDocuments(before);
-  // shortcut: when the yaml library rejects text Prettier accepted the check is skipped without a log; Task 9's output channel reports it.
+  // shortcut: when the yaml library rejects text Prettier accepted the check is skipped silently (the lazy bundle has no vscode to log with); report it in the output channel if users need to know.
   if (input.some((d) => d.errors.length > 0)) return;
   const output = parseAllDocuments(after);
   if (output.some((d) => d.errors.length > 0)) throw new SafetyError('the YAML result does not parse, so nothing was changed.');
@@ -320,7 +320,7 @@ function verifyYaml(before: string, after: string): void {
 }
 
 /** The mdast tree without positions: Prettier may respell markers and escapes but the tree (text, structure, `spread`, urls) must stay equal. */
-// Only `position`, Prettier's `__*` fields and space runs inside plain `text` go (Prettier squeezes them, HTML renders them as one space; `code`, `inlineCode` and `html` keep theirs):
+// Only `position`, Prettier's `__*` fields and space and line-break runs inside plain `text` go (Prettier squeezes them, HTML renders them as one space; `code`, `inlineCode` and `html` keep theirs):
 // every other key (`start` of a list, `spread`, `url`, ...) is meaning.
 function stripMd(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(stripMd);
@@ -328,7 +328,7 @@ function stripMd(node: unknown): unknown {
   return Object.fromEntries(
     Object.entries(node)
       .filter(([k]) => k !== 'position' && !k.startsWith('__'))
-      .map(([k, v]) => [k, node.type === 'text' && k === 'value' && typeof v === 'string' ? v.replace(/[ \t]+/g, ' ') : stripMd(v)]),
+      .map(([k, v]) => [k, node.type === 'text' && k === 'value' && typeof v === 'string' ? v.replace(/[ \t\n]+/g, ' ') : stripMd(v)]),
   );
 }
 
@@ -365,7 +365,7 @@ async function verifyMarkupFormat(before: string, after: string, language: 'html
 
 export function scriptKind(open: string): 'js' | 'json' | 'other' {
   const type = /\stype=["']?([^"'\s>]*)/i.exec(open)?.[1].toLowerCase() ?? '';
-  if (['', 'text/javascript', 'application/javascript', 'module'].includes(type)) return 'js';
+  if (JS_SCRIPT_TYPES.includes(type)) return 'js';
   return type.endsWith('json') || type === 'importmap' ? 'json' : 'other';
 }
 

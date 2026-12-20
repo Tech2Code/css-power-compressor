@@ -88,7 +88,10 @@ function setAsideBrokenScripts(source: string): { html: string; restore(output: 
   let mark = 'cpcrawscript';
   while (source.includes(mark)) mark += 'x';
   const html = source.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi, (element, open: string, body: string, close: string) => {
-    if (scriptKind(open) !== 'js' || body.trim() === '') return element;
+    if (body.trim() === '') return element;
+    // Template and unknown-type bodies stay exactly as written (JSON is formatted and verified by its tokens).
+    if (scriptKind(open) === 'other') return `${open}/*${mark}${kept.push(body) - 1}*/${close}`;
+    if (scriptKind(open) === 'json') return element;
     try {
       babel.parsers.babel.parse(body, {} as Parameters<typeof babel.parsers.babel.parse>[1]);
       return element;
@@ -129,7 +132,7 @@ function joinLineBreaks(html: string): string {
 async function prettierFixedPoint(text: string, options: Parameters<typeof prettier.format>[1]): Promise<string> {
   let previous = await prettier.format(text, options);
   // Unchanged by one pass means already stable (the usual format-on-save case): no second pass needed.
-  if (previous === text) return previous;
+  if (previous === text.replace(/\r\n?/g, '\n')) return previous;
   for (let pass = 2; pass <= 3; pass++) {
     const next = await prettier.format(previous, options);
     if (next === previous) return next;
@@ -153,9 +156,11 @@ export async function formatCode(text: string, language: CodeLanguage, options: 
  * trailing commas only when the file already has one: VS Code gives that language to tsconfig.json,
  * .eslintrc.json and settings.json, and many tools read those with JSON.parse after stripping comments.
  */
-function prettierOnly(options: CodeFormatOptions, parser: string, text: string): Omit<CodeFormatOptions, 'joinPreformattedLines'> {
+function prettierOnly(options: CodeFormatOptions, parser: string, text: string): Omit<CodeFormatOptions, 'joinPreformattedLines'> & { embeddedLanguageFormatting: 'off' } {
   const { joinPreformattedLines: _markupOnly, ...rest } = options; // eslint-disable-line @typescript-eslint/no-unused-vars -- dropped on purpose
-  return parser === 'jsonc' ? { ...rest, trailingComma: hasTrailingComma(text) ? 'all' : 'none' } : rest;
+  // Code inside Markdown fences and template literals is kept as written: the check could not tell a re-formatted sample from a damaged one.
+  const base = { ...rest, embeddedLanguageFormatting: 'off' as const };
+  return parser === 'jsonc' ? { ...base, trailingComma: hasTrailingComma(text) ? 'all' : 'none' } : base;
 }
 
 /** A replacement for lines `from`–`to` (0-based, inclusive) of the original text. */
