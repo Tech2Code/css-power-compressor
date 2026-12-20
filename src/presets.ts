@@ -8,10 +8,10 @@ export const BUILT_IN_PRESETS: readonly Preset[] = [
   { id: 'standard', label: 'Standard Compression', description: 'Values shortened too: #ff0000 → red, 0.50 → .5, 500ms → .5s', mode: 'minify', level: 'standard', builtIn: true },
   { id: 'maximumSafe', label: 'Maximum Safe Compression', description: 'Also merges margin-top/right/bottom/left → margin and duplicate rules. Keeps comments.', mode: 'minify', level: 'advanced', builtIn: true },
   { id: 'aggressive', label: 'Aggressive Compression', description: '⚠ Also renames @keyframes and rebases z-index. Can break CSS used by other files.', mode: 'minify', level: 'aggressive', builtIn: true },
-  { id: 'readable', label: 'Standard Readable CSS', description: 'One declaration per line:  .a {↵  color: red;↵  top: 0;↵}', mode: 'pretty', level: 'none', builtIn: true },
-  { id: 'oneRulePerLine', label: 'One Rule Per Line', description: 'Every rule, even @media, on one line:  .a { color: red; }  @media x { .b { top: 0; } }', mode: 'oneRulePerLine', level: 'none', builtIn: true },
-  { id: 'structured', label: 'Structured Media Query', description: 'Rules on one line, @media opened:  .a { color: red; }↵↵@media x {↵  .b { top: 0; }↵}', mode: 'structured', level: 'none', builtIn: true },
-  { id: 'preserveEverything', label: 'Preserve Everything', description: 'Same layout as Readable, but always keeps every comment, whatever your comment setting says.', mode: 'pretty', level: 'none', comments: 'preserveAll', builtIn: true },
+  { id: 'readable', label: 'Standard Readable CSS', description: 'One declaration per line:  .a {↵  color: red;↵  top: 0;↵}', mode: 'pretty', level: 'none', comments: 'preserveAll', builtIn: true },
+  { id: 'oneRulePerLine', label: 'One Rule Per Line', description: 'Every rule, even @media, on one line:  .a { color: red; }  @media x { .b { top: 0; } }', mode: 'oneRulePerLine', level: 'none', comments: 'preserveAll', builtIn: true },
+  { id: 'structured', label: 'Structured Media Query', description: 'Rules on one line, @media opened:  .a { color: red; }↵↵@media x {↵  .b { top: 0; }↵}', mode: 'structured', level: 'none', comments: 'preserveAll', builtIn: true },
+  { id: 'preserveEverything', label: 'Preserve Everything', description: 'Same as Readable CSS: pretty-printed, every comment kept. Kept for existing settings.', mode: 'pretty', level: 'none', comments: 'preserveAll', builtIn: true },
   { id: 'custom', label: 'Custom Preset', description: 'Your custom.* layout settings with the optimization.level setting.', mode: 'custom', level: 'none', builtIn: true },
 ];
 

@@ -4,6 +4,10 @@ All notable changes to this extension are documented here. The format follows [K
 
 ## Unreleased
 
+### Changed
+
+- **Format presets never remove comments.** Format, Standard Readable CSS, One Rule Per Line, Structured Media Query and Custom Formatting used to drop comments when `comments.mode` was `preserveImportant` or `removeAll`. They now always keep every comment. To remove comments, use a compress preset or the preview panel's Comments control. "Preserve Everything" is now the same as "Readable" (its id is unchanged).
+
 ### Fixed
 
 - **Format was not always idempotent.** On some JavaScript (for example minified code with comments) Prettier moved a comment on the first pass and re-wrapped the next line on the second, so formatting twice gave a different result than formatting once. Format now repeats until the output is stable (at most three passes) and refuses the file, leaving it unchanged, if it never settles.

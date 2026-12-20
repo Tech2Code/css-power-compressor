@@ -89,6 +89,12 @@ describe('engine', () => {
     assert.equal(BUILT_IN_PRESETS[0].id, 'production');
   });
 
+  it('every format-only built-in preset keeps comments', () => {
+    const formatOnly = BUILT_IN_PRESETS.filter((p) => p.level === 'none' && p.id !== 'custom');
+    assert.ok(formatOnly.length > 0);
+    for (const p of formatOnly) assert.equal(p.comments, 'preserveAll', p.id);
+  });
+
   it('validates custom presets from settings', () => {
     assert.equal(parseCustomPreset({ name: 'x', mode: 'nope', level: 'none' }), undefined);
     assert.equal(parseCustomPreset({ name: '', mode: 'minify', level: 'none' }), undefined);

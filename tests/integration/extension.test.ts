@@ -148,6 +148,21 @@ describe('integration', () => {
       assert.equal(editor.document.getText(), '.a {\n    x: 1;\n}\n');
     });
 
+    it('format commands keep comments even when comments.mode is removeAll', async () => {
+      await cfg().update('comments.mode', 'removeAll', vscode.ConfigurationTarget.Global);
+      try {
+        for (const command of ['format', 'oneRulePerLine', 'structured', 'customFormat']) {
+          const editor = await open('/* keep me */\n.a{color:red /* note */}');
+          await run(command);
+          const text = editor.document.getText();
+          assert.ok(text.includes('/* keep me */') && text.includes('/* note */'), `${command}: ${text}`);
+          await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+        }
+      } finally {
+        await cfg().update('comments.mode', undefined, vscode.ConfigurationTarget.Global);
+      }
+    });
+
     it('Custom Formatting uses the custom.* settings', async () => {
       await cfg().update('custom.indentStyle', 'tab', vscode.ConfigurationTarget.Global);
       await cfg().update('custom.declarations', 'inline', vscode.ConfigurationTarget.Global);

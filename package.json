@@ -331,7 +331,7 @@
             "Standard Readable CSS: pretty-print, no optimization.",
             "One Rule Per Line, no optimization.",
             "Structured Media Query: rules on one line, @media blocks expanded. No optimization.",
-            "Preserve Everything: pretty-print, keep all comments, no optimization.",
+            "Preserve Everything: same as Standard Readable CSS (format presets always keep comments).",
             "Custom Preset: your custom.* layout with optimization.level."
           ],
           "markdownDescription": "Preset used by **Compress with Current Preset**, **Preview Changes** and **Open Panel**.",
@@ -491,7 +491,7 @@
             "Keep /*! … */ comments, comments containing @license or @preserve, and comments matching comments.preservePatterns.",
             "Remove every comment, license comments included."
           ],
-          "markdownDescription": "Comment handling for presets that do not set their own (Production CSS keeps license comments only). Also applies to JavaScript, HTML and EJS minification (`/*! … */`, `@license` and `@preserve` count as important there too). Formatting never removes comments.",
+          "markdownDescription": "Comment handling for compress presets that do not set their own (Production CSS keeps license comments only). Format presets (Format, Standard Readable, One Rule Per Line, Structured, Custom Formatting) always keep every comment. Also applies to JavaScript, HTML and EJS minification (`/*! … */`, `@license` and `@preserve` count as important there too). Formatting never removes comments.",
           "order": 4
         },
         "cssPowerCompressor.comments.preservePatterns": {

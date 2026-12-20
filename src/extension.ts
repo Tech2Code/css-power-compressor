@@ -58,11 +58,11 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
   register('minifySelection', minify);
   register('format', () => {
     const code = codeOutsideStyle();
-    return code ? runCode(context, code.editor, code.language, 'format') : run({ id: 'format', label: 'Format CSS', description: '', mode: formatMode(), level: 'none', builtIn: true });
+    return code ? runCode(context, code.editor, code.language, 'format') : run({ id: 'format', label: 'Format CSS', description: '', mode: formatMode(), level: 'none', comments: 'preserveAll', builtIn: true });
   });
   register('oneRulePerLine', () => run(builtIn('oneRulePerLine')));
   register('structured', () => run(builtIn('structured')));
-  register('customFormat', () => run({ id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', builtIn: true }));
+  register('customFormat', () => run({ id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', comments: 'preserveAll', builtIn: true }));
   register('compressWithPreset', () => run(defaultPreset()));
   register('preview', () => (codeOutsideStyle() ? showMenu() : run(defaultPreset(), true)));
   register('openPanel', () => run(defaultPreset(), true));
