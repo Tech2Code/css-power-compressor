@@ -169,4 +169,6 @@ JavaScript/TypeScript format results are verified by comparing normalized ASTs (
 | 2.1.0, already formatted (LF) | 1.01 s |
 | 2.1.0, already formatted (CRLF) | 0.87 s (same as LF within noise) |
 
+The same measurement on `playground/large/large.ts` (about 460 KB, TypeScript): 1.43 s when the file is not yet formatted, 0.90 s when it already is (LF), 0.94 s (CRLF).
+
 The extra time is the second Prettier pass that proves the output is stable plus the AST comparison. An already formatted file skips the second pass. Accepted because it guards against silently changing code.

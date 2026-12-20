@@ -355,13 +355,25 @@ describe('integration', () => {
       assert.equal(editor.document.getText(), CSS);
     });
 
-    it('Copy Output puts the full result on the clipboard', async () => {
+    it('Copy Output puts the full result on the clipboard', async function () {
+      // The clipboard is shared with other programs (and absent in some sessions): poll up to ~2 s for a value to show up.
+      const read = async (expected: string): Promise<string> => {
+        let text = await vscode.env.clipboard.readText();
+        for (let i = 0; i < 20 && text !== expected; i++) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+          text = await vscode.env.clipboard.readText();
+        }
+        return text;
+      };
+      await vscode.env.clipboard.writeText('clipboard probe');
+      if ((await read('clipboard probe')) !== 'clipboard probe') this.skip(); // this session's clipboard does not hold anything: nothing to assert against
       await open(CSS);
       await run('preview');
       const panel = api.currentPanel();
       await panel?.handleMessage({ type: 'update', state: { presetId: 'modified', mode: 'minify', level: 'advanced', comments: 'preserveAll', overrides: {} } });
       await panel?.handleMessage({ type: 'copy' });
-      assert.equal(await vscode.env.clipboard.readText(), '.box{width:100%;color:red}.title{font-size:20px}');
+      const expected = '.box{width:100%;color:red}.title{font-size:20px}';
+      assert.equal(await read(expected), expected);
       panel?.dispose();
     });
 

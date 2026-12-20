@@ -238,6 +238,8 @@ After an update, one notification links to the release notes. You can turn it of
 - JavaScript, TypeScript, Markdown and YAML are formatted by Prettier, which may change quote style (`'x'` → `"x"`), number spelling (`1.50` → `1.5`) or list markers (`*` → `-`). The meaning is verified to be the same. CSS, SCSS, Less and JSON keep their original spelling.
 - Code inside Markdown fences, JavaScript template literals (styled-components, `css` tags) and non-JavaScript `<script>` bodies (templates), and any JavaScript `<script>` that does not parse, is kept exactly as written while the rest of the file is formatted.
 - Minifying JavaScript removes `debugger;` statements.
+- SCSS and Less: the whitespace between tokens is not compared when a format is verified (Prettier never changes it); values, strings, comments and names are compared exactly.
+- JavaScript and TypeScript: a comment's exact position relative to the code is not verified, only each comment's kind (line or block), order and text.
 - Formatting CSS collapses whitespace inside custom property values (`--x:   2px    3px` → `--x: 2px 3px`). Scripts reading it with `getPropertyValue()` see the shorter text.
 - If Prettier or the built-in formatters are also installed, VS Code asks which formatter to use. Pick one per language with `"editor.defaultFormatter": "csspowertools.css-power-compressor"` in that language's settings block.
 - Format-on-save errors appear in the status bar and in **Output › CSS Power Compressor**, not as pop-ups.

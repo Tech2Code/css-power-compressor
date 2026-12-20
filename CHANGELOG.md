@@ -20,13 +20,12 @@ Zero code damage: every format and minify is now checked against your original b
 ### Changed
 
 - **Restricted Mode:** in untrusted workspaces, workspace values of `cssPowerCompressor.comments.preservePatterns` and `cssPowerCompressor.browserslist` are ignored. A pattern there could hang the extension.
-- **Format presets never remove comments.** Format, Standard Readable CSS, One Rule Per Line, Structured Media Query and Custom Formatting used to drop comments when `comments.mode` was `preserveImportant` or `removeAll`. They now always keep every comment. To remove comments, use a compress preset or the preview panel's Comments control. "Preserve Everything" is now the same as "Readable" (its id is unchanged).
+- **Format presets never remove comments.** Format, Standard Readable CSS, One Rule Per Line, Structured Media Query and Custom Formatting (the built-in format presets) used to drop comments when `comments.mode` was `preserveImportant` or `removeAll`. They now always keep every comment. To remove comments, use a compress preset or the preview panel's Comments control. Your own presets with level "none" still follow `comments.mode`. "Preserve Everything" is now the same as "Readable" (its id is unchanged).
 
 ### Fixed
 
 - **On Linux, `Ctrl+Alt+Shift+C` hid VS Code's own Copy Path.** On Linux the three `Ctrl+Alt+Shift+C/M/P` shortcuts now use `Shift+Alt+X/M/P`, which they duplicate anyway.
 - **Formatting minified HTML or EJS with Windows line endings twice gave a different result.** Markup is now formatted in LF, so it is idempotent with CRLF files too.
-
 - **Formatting JSON and JSON with Comments respelled numbers** (`1.50` to `1.5`, `1E3` to `1e3`, `1e+5` to `1e5`). Format and Format Selection now keep numbers as written.
 - **Formatting SCSS and Less changed how values were written.** Prettier rewrote `0.50px` to `0.5px`, `0PX` to `0px`, `#FF0000` to `#ff0000`, `10.0em` to `10em`, `1E3` to `1e3`, `+.5` to `+0.5` and `'x'` to `"x"`, and added or removed a trailing comma before `)` in Sass maps. Format (and Format Selection) now changes only layout and keeps every value as you wrote it. If Prettier changes anything else, the file is left unchanged.
 - **Format was not always idempotent.** On some JavaScript (for example minified code with comments) Prettier moved a comment on the first pass and re-wrapped the next line on the second, so formatting twice gave a different result than formatting once. Format now repeats until the output is stable (at most three passes) and refuses the file, leaving it unchanged, if it never settles.

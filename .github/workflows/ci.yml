@@ -35,6 +35,11 @@ jobs:
       - name: Integration tests (Windows)
         if: runner.os == 'Windows'
         run: npm run test:integration
+      - name: Browser tests (Linux)
+        if: runner.os == 'Linux'
+        run: npm run test:browser
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
       - run: npm audit --omit=dev --audit-level=low
       - run: npx vsce package --no-dependencies --out dist/
       - uses: actions/upload-artifact@v4
