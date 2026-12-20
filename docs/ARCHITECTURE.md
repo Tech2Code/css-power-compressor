@@ -94,6 +94,11 @@ adaptOutput (EOL) → optional diff preview → applyText (version check, backup
 |---|---|
 | Invalid input | The parse fails, so the edit is never built. The error shows a location and **Go to Error**. |
 | Optimizer or printer bug producing invalid CSS | The output is parsed again before it is returned. |
+| Printer changing more than layout | At level `none`, `assertSameLayoutTokens` (`engine.ts`, `layoutTokens` in `formatter/scan.ts`) requires the same tokens before and after printing. |
+| Formatter or minifier changing meaning (other languages) | `src/languages/verify.ts`: `verifyFormat`/`verifyMinify` per language (SCSS/Less token restore, JS/TS AST, JSON tokens, YAML data + comments + tags, Markdown tree, HTML/EJS ordered structure). A failure throws `SafetyError`; nothing is applied. |
+| Unstable formatter output | `prettierFixedPoint` (`languages/index.ts`) formats until stable, at most 3 passes, else refuses. |
+| Errors during format-on-save | Providers report to the status bar and **Output › CSS Power Compressor** instead of a pop-up. |
+| Malicious workspace settings | `comments.preservePatterns` and `browserslist` are restricted configurations in untrusted workspaces. |
 | User typed while processing | `document.version` is compared before applying. On mismatch nothing is applied and a warning is shown. |
 | Losing work | One `WorkspaceEdit` means one undo step. Optimizations also write a backup first. |
 | Selections | Re-indented to the selection's line. Root-level declarations keep every `;`. |

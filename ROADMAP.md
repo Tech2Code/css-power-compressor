@@ -6,6 +6,7 @@ This page tracks the work to grow CSS Power Compressor from a CSS-only tool into
 |---|---|---|
 | 1 | Formatter for every supported file type (Prettier; js-beautify for HTML/EJS since 2.0.1) | ✅ Done in 2.0.0, HTML fixed in 2.0.1 (2026-12-18) |
 | 2 | Minify for JavaScript, JSON, HTML and EJS; diff preview | ✅ Done in 2.0.0 (2026-12-18); large-file audit fixes in 2.0.2 (2026-12-19) |
+| 2.1 | Zero code damage: every format/minify verified per language; SCSS/Less/JSON keep value spelling; CI | ✅ Done in 2.1.0 (2026-12-20), plan: docs/superpowers/plans/2026-12-20-zero-damage-and-production-readiness.md |
 | 3 | Template comments: file header and section comments | ⚪ Not started |
 | 4 | AI comments through the VS Code Language Model API (off by default) | ⚪ Not started |
 

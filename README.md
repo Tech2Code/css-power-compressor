@@ -112,7 +112,23 @@ The other languages are formatted with [Prettier](https://prettier.io). Minifyin
 1. **Parse.** PostCSS builds an abstract syntax tree. If parsing fails, the command stops, shows the line and column, and does not change your file.
 2. **Optimize (optional).** cssnano 10 runs with exactly the switches the chosen level and overrides allow. Comments are filtered before this step according to your comment setting.
 3. **Print.** The extension's own printer lays the tree out in the chosen mode. It changes only whitespace and optional semicolons. Strings, escapes and comments are copied byte for byte.
-4. **Verify.** The output is parsed again. If it does not parse, nothing is applied.
+4. **Verify.** The output is parsed again. If it does not parse, nothing is applied. When only formatting, the result must also have exactly the same tokens as the input: only whitespace and optional semicolons may differ.
+
+### What is checked before anything is applied
+
+Every format and minify is checked against your original. If the check fails, your file is left unchanged and the message starts with "Safety check failed".
+
+| Language | Check | What it proves |
+|---|---|---|
+| CSS (format) | Same tokens, ignoring layout whitespace | Selectors, values, comments, strings, escapes and order are unchanged |
+| SCSS, Less | Same tokens; numbers, colors and quotes keep their original spelling | `0.50px`, `#FF0000` and `'x'` stay as written |
+| JavaScript, TypeScript, JSX, TSX | Same syntax tree and same comments; minified output must parse | The code means the same |
+| JSON, JSON with Comments | Same tokens; numbers keep their spelling | Values, comments and big numbers are unchanged |
+| YAML | Same data in every document, same comments and tags (`!Ref`) | The data is unchanged |
+| Markdown | Same document tree | Code blocks, links, lists and text render the same |
+| HTML, EJS | Same elements in the same order, same attributes and text; EJS tags identical | The page structure is unchanged |
+
+Formatting is also idempotent: formatting a formatted file changes nothing.
 
 ### Formatting vs. minification
 
@@ -217,8 +233,13 @@ After an update, one notification links to the release notes. You can turn it of
 ## Known limitations
 
 - Minify is not available for SCSS, Less, JSX, TypeScript, TSX, JSON with Comments, YAML and Markdown.
-- Other languages always work on the whole file, not on a selection.
+- YAML and Markdown have no Format Selection; use Format Document.
 - Only JSON Prettier configs are read; `overrides` and Prettier plugins are not supported.
+- JavaScript, TypeScript, Markdown and YAML are formatted by Prettier, which may change quote style (`'x'` → `"x"`), number spelling (`1.50` → `1.5`) or list markers (`*` → `-`). The meaning is verified to be the same. CSS, SCSS, Less and JSON keep their original spelling.
+- Minifying JavaScript removes `debugger;` statements.
+- Formatting CSS collapses whitespace inside custom property values (`--x:   2px    3px` → `--x: 2px 3px`). Scripts reading it with `getPropertyValue()` see the shorter text.
+- If Prettier or the built-in formatters are also installed, VS Code asks which formatter to use. Pick one per language with `"editor.defaultFormatter": "csspowertools.css-power-compressor"` in that language's settings block.
+- Format-on-save errors appear in the status bar and in **Output › CSS Power Compressor**, not as pop-ups.
 - HTML formatting puts block elements (`<li>`, `<div>`, …) on their own lines. If your CSS turns such elements inline and they were written with no space between them, a visible space can appear. Every HTML formatter, including VS Code's and Prettier's, does this, because none of them reads your CSS. Minify never adds space.
 - `white-space: pre…` is detected only from inline styles and simple `.class` rules in the same file. A rule in an external stylesheet, or one with a more complex selector, is not seen.
 - A literal `<` in HTML text (`a < b`) must be written `&lt;`. Otherwise minify stops with an error at that line, and the file is not changed.
