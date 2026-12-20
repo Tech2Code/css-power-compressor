@@ -3,6 +3,9 @@
  * away and the document stays untouched. Lives in the lazy bundle (src/languages), never in the extension bundle.
  * Both texts are LF-normalized by the caller. Each language's check is added by its own task.
  */
+import { isDeepStrictEqual } from 'util';
+import * as babel from 'prettier/plugins/babel';
+import * as typescript from 'prettier/plugins/typescript';
 import { lineCommentAt, opaqueEnd } from '../formatter/scan';
 import { LANGUAGES, type CodeLanguage } from './meta';
 
@@ -24,8 +27,14 @@ export async function verifyFormat(before: string, after: string, language: Code
     case 'javascript':
     case 'javascriptreact':
     case 'typescript':
-    case 'typescriptreact':
-      return; // verified in Task 5
+    case 'typescriptreact': {
+      const parser = LANGUAGES[language].parser === 'typescript' ? 'typescript' : 'babel';
+      const [a, b] = await Promise.all([normalizedAst(before, parser), normalizedAst(after, parser)]).catch(() => {
+        throw new SafetyError(`the ${LANGUAGES[language].label} result does not parse like the original, so nothing was changed.`);
+      });
+      if (!isDeepStrictEqual(a, b)) throw new SafetyError(`the ${LANGUAGES[language].label} formatter would change code, so nothing was changed.`);
+      return;
+    }
     case 'json':
     case 'jsonc':
     case 'yaml':
@@ -45,14 +54,19 @@ export async function verifyFormat(before: string, after: string, language: Code
 /** Throws a SafetyError when `after` is not `before` minified. */
 export async function verifyMinify(before: string, after: string, language: CodeLanguage): Promise<void> {
   void before;
-  void after;
   switch (language) {
-    case 'scss':
-    case 'less':
     case 'javascript':
     case 'javascriptreact':
     case 'typescript':
     case 'typescriptreact':
+      try {
+        await parseJs(after, 'babel');
+      } catch {
+        throw new SafetyError(`the minified ${LANGUAGES[language].label} does not parse, so nothing was changed.`);
+      }
+      return;
+    case 'scss':
+    case 'less':
     case 'json':
     case 'jsonc':
     case 'yaml':
@@ -65,6 +79,77 @@ export async function verifyMinify(before: string, after: string, language: Code
       throw new Error(`No minify check for ${String(unhandled)}`);
     }
   }
+}
+
+type JsParser = 'babel' | 'typescript';
+type Ast = { comments?: { value: string }[]; errors?: { reasonCode?: string }[]; [key: string]: unknown };
+
+// The parser needs none of Prettier's printing options; the typings demand them all.
+const parseJs = (code: string, parser: JsParser): Promise<Ast> => {
+  const parse = (parser === 'babel' ? babel.parsers.babel : typescript.parsers.typescript).parse;
+  return Promise.resolve(parse(code, {} as Parameters<typeof parse>[1])) as Promise<Ast>;
+};
+
+// Positions, raw spellings (`extra`, `raw`), comments and Prettier's own `__*` fields say nothing about meaning.
+const DROPPED = new Set(['start', 'end', 'loc', 'range', 'extra', 'comments', 'leadingComments', 'trailingComments', 'innerComments', 'tokens']);
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+/** JSX text as React sees it: lines trimmed, blank lines dropped, joined by one space. */
+function jsxText(value: string): string {
+  const lines = value.split(/\r\n|\n|\r/);
+  return lines
+    .map((l, i) => (i > 0 ? l.replace(/^[ \t]+/, '') : l).replace(i < lines.length - 1 ? /[ \t]+$/ : /(?:)/, ''))
+    .filter((l) => l !== '')
+    .join(' ');
+}
+
+/** Prettier re-indents JSX text and turns `{" "}` into text and back: compare the text children as rendered, merged. */
+function jsxChildren(children: unknown[]): unknown[] {
+  const out: unknown[] = [];
+  let text = '';
+  const flush = (): void => {
+    if (text !== '') out.push({ type: 'JSXText', value: text });
+    text = '';
+  };
+  for (const c of children) {
+    if (isObj(c) && c.type === 'JSXText' && typeof c.value === 'string') text += jsxText(c.value);
+    else if (isObj(c) && c.type === 'JSXExpressionContainer' && isObj(c.expression) && typeof c.expression.value === 'string' && /^(?:Str|Lit)/.test(String(c.expression.type))) text += c.expression.value;
+    else {
+      flush();
+      out.push(c);
+    }
+  }
+  flush();
+  return out;
+}
+
+/** The property name of a non-computed key: `{'a': 1}` and `{a: 1}` are the same property (Prettier unquotes keys). */
+function keyName(key: unknown): string | undefined {
+  if (!isObj(key)) return undefined;
+  if (key.type === 'Identifier' && typeof key.name === 'string') return key.name;
+  return /^(?:StringLiteral|NumericLiteral|Literal)$/.test(String(key.type)) && (typeof key.value === 'string' || typeof key.value === 'number') ? String(key.value) : undefined;
+}
+
+function strip(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(strip);
+  if (!isObj(node)) return node;
+  const out: Obj = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (DROPPED.has(k) || k.startsWith('__') || (k === 'raw' && typeof node.type === 'string')) continue;
+    if (k === 'children' && Array.isArray(v) && /^JSX(?:Element|Fragment)$/.test(String(node.type))) out[k] = strip(jsxChildren(v));
+    else if ((k === 'key' || (k === 'id' && node.type === 'TSEnumMember')) && node.computed !== true && keyName(v) !== undefined) out[k] = { property: keyName(v) };
+    else out[k] = strip(v);
+  }
+  return out;
+}
+
+/** The AST without positions and spellings, plus the ordered comment texts (whitespace runs collapsed: Prettier re-indents block comments). */
+export async function normalizedAst(code: string, parser: JsParser): Promise<unknown> {
+  const ast = await parseJs(code, parser);
+  // Babel's recoverable errors (a redeclared `let`) carry positions and a position in the message: compare their kinds.
+  const { errors, ...rest } = ast;
+  return { ast: strip(rest), errors: (errors ?? []).map((e) => e.reasonCode), comments: (ast.comments ?? []).map((c) => c.value.trim().replace(/\s+/g, ' ')) };
 }
 
 const changesCode = (language: 'scss' | 'less'): SafetyError => new SafetyError(`the ${LANGUAGES[language].label} formatter would change code, so nothing was changed.`);

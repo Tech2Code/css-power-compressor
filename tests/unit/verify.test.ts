@@ -18,4 +18,25 @@ describe('verify', () => {
     assert.equal(error.message, 'Safety check failed: boom');
     assert.ok(error instanceof Error);
   });
+
+  describe('JavaScript and TypeScript', () => {
+    it('accepts a same-meaning respelling', async () => {
+      await verifyFormat("const a='it\\'s'", 'const a = "it\'s";\n', 'javascript');
+      await verifyFormat('x = 0XFF + 1.50', 'x = 0xff + 1.5;\n', 'javascript');
+    });
+    it('rejects changed code', async () => {
+      await assert.rejects(verifyFormat('a = b + c', 'a = b - c', 'javascript'), SafetyError);
+      await assert.rejects(verifyFormat('a = 1 // x', 'a = 1 // y', 'typescript'), SafetyError);
+    });
+    it('handles hashbang, JSX in .js, decorators, regex vs division', async () => {
+      await verifyFormat('#!/usr/bin/env node\nlet x=1', '#!/usr/bin/env node\nlet x = 1;\n', 'javascript');
+      await verifyFormat('const e=<div a="1"/>', 'const e = <div a="1" />;\n', 'javascript');
+      await verifyFormat('@d class A{}', '@d\nclass A {}\n', 'typescript');
+      await verifyFormat('const r = /a\\/b/g, q = a / b / c;', 'const r = /a\\/b/g,\n  q = a / b / c;\n', 'javascript');
+    });
+    it('rejects minified output that does not parse', async () => {
+      await assert.rejects(verifyMinify('let x=1', 'let x=', 'javascript'), SafetyError);
+      await verifyMinify('let x = 1;', 'let x=1;', 'javascript');
+    });
+  });
 });

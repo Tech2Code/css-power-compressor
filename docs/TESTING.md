@@ -157,3 +157,7 @@ Last run (1.1.2, 2026-12-17, Windows 11 x64, Node 22.22.3), in wall-clock time:
 ## Writing tests
 
 Every bug fix gets a regression test that fails without the fix. Test behavior (output text, document state), not internals.
+
+## Format verification cost
+
+JavaScript/TypeScript format results are verified by comparing normalized ASTs (`src/languages/verify.ts`). Measured on `playground/large/large.js` (about 420 KB, Node 22, Windows): Format takes about 1.36 s without the check and about 1.70 s with it (+25%, 0.35 s). Accepted because it guards against silently changing code.

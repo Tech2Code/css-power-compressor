@@ -7,6 +7,7 @@ All notable changes to this extension are documented here. The format follows [K
 ### Added
 
 - **CSS formatting is now verified.** After a format-only run (no optimization) the extension checks that the printer changed only whitespace and optional semicolons. If anything else differs, the file is left unchanged.
+- **JavaScript and TypeScript are verified.** Format (JS, JSX, TS, TSX) checks that the code still has the same syntax tree and the same comments, ignoring layout and spelling that does not change meaning (quote style, `0XFF`, `1.50`, unquoted keys, JSX indentation). Minified JavaScript must still parse. A result that fails is discarded and the file is left unchanged.
 
 ### Changed
 
