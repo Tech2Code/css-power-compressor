@@ -4,6 +4,7 @@
  * Both texts are LF-normalized by the caller. Each language's check is added by its own task.
  */
 import { isDeepStrictEqual } from 'util';
+import { CST, Lexer, parseAllDocuments } from 'yaml';
 import * as babel from 'prettier/plugins/babel';
 import * as typescript from 'prettier/plugins/typescript';
 import { lineCommentAt, opaqueEnd } from '../formatter/scan';
@@ -37,8 +38,13 @@ export async function verifyFormat(before: string, after: string, language: Code
     }
     case 'json':
     case 'jsonc':
+      assertSameJsonTokens(before, after);
+      // The formatter adds a trailing comma only where the file already had one.
+      if (hasTrailingComma(after) && !hasTrailingComma(before)) throw new SafetyError(`the ${LANGUAGES[language].label} formatter would add a trailing comma, so nothing was changed.`);
+      return;
     case 'yaml':
-      return; // verified in Task 6
+      verifyYaml(before, after);
+      return;
     case 'markdown':
       return; // verified in Task 7
     case 'html':
@@ -53,7 +59,6 @@ export async function verifyFormat(before: string, after: string, language: Code
 
 /** Throws a SafetyError when `after` is not `before` minified. */
 export async function verifyMinify(before: string, after: string, language: CodeLanguage): Promise<void> {
-  void before;
   switch (language) {
     case 'javascript':
     case 'javascriptreact':
@@ -65,10 +70,12 @@ export async function verifyMinify(before: string, after: string, language: Code
         throw new SafetyError(`the minified ${LANGUAGES[language].label} does not parse, so nothing was changed.`);
       }
       return;
-    case 'scss':
-    case 'less':
     case 'json':
     case 'jsonc':
+      assertSameJsonTokens(before, after); // minifying only removes whitespace
+      return;
+    case 'scss':
+    case 'less':
     case 'yaml':
     case 'markdown':
     case 'html':
@@ -235,4 +242,62 @@ export function restoreCssTokens(original: string, formatted: string, language: 
   if (i < a.length) throw changesCode(language);
   parts.push(formatted.slice(at));
   return parts.join('');
+}
+
+/** JSON/JSONC tokens: strings, comments, punctuation, and literals (numbers, true, false, null). */
+const JSON_TOKEN = /"(?:[^"\\\n]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[{}[\],:]|[^\s{}[\],:"/]+|\//g;
+export interface JsonToken {
+  text: string;
+  start: number;
+  end: number;
+}
+const isJsonComment = (t: string): boolean => t.startsWith('//') || t.startsWith('/*');
+
+export const jsonTokens = (source: string): JsonToken[] => [...source.matchAll(JSON_TOKEN)].map((m) => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
+
+/** A `,` before `}` or `]` (comments between allowed): the file's tools accept trailing commas. */
+export const hasTrailingComma = (text: string): boolean => [...text.matchAll(JSON_TOKEN)].some((m, i, all) => m[0] === ',' && /^[}\]]/.test(all.slice(i + 1).find((n) => !isJsonComment(n[0]))?.[0] ?? ''));
+
+/** Prettier may add or drop trailing commas; they are layout, so they stay out of the line-up. */
+export const withoutTrailingCommas = (all: JsonToken[]): JsonToken[] => all.filter((t, i) => t.text !== ',' || !/^[}\]]/.test(all.slice(i + 1).find((n) => !isJsonComment(n.text))?.text ?? ']'));
+
+const isJsonNumber = (t: string): boolean => !/^["/]/.test(t) && !Number.isNaN(Number(t));
+
+/**
+ * Prettier respells JSON numbers (`1.50` → `1.5`, `1E3` → `1e3`, `1e+5` → `1e5`). Returns `formatted` with each
+ * such number spelled as in `original`: JSON numbers can exceed double precision, so the text is the value.
+ * Tokens that do not line up are left for assertSameJsonTokens to refuse.
+ */
+export function restoreJsonNumbers(original: string, formatted: string): string {
+  const a = withoutTrailingCommas(jsonTokens(original));
+  const b = withoutTrailingCommas(jsonTokens(formatted));
+  if (a.length !== b.length) return formatted;
+  let out = '';
+  let at = 0;
+  b.forEach((t, i) => {
+    if (t.text === a[i].text || !isJsonNumber(t.text) || Number(t.text) !== Number(a[i].text)) return;
+    out += formatted.slice(at, t.start) + a[i].text;
+    at = t.end;
+  });
+  return out + formatted.slice(at);
+}
+
+/** Throws a SafetyError unless both JSON texts have the same tokens (exact text, numbers included), ignoring trailing commas. */
+export function assertSameJsonTokens(a: string, b: string): void {
+  const x = withoutTrailingCommas(jsonTokens(a));
+  const y = withoutTrailingCommas(jsonTokens(b));
+  if (x.length !== y.length || x.some((t, i) => t.text !== y[i].text)) throw new SafetyError('the JSON result does not line up with the original, so nothing was changed. Use Format Document.');
+}
+
+/** The `#` comments of a YAML text in order, from the lexer (it knows block scalars, quoted strings and flow collections). */
+const yamlComments = (text: string): string[] => [...new Lexer().lex(text)].filter((s) => CST.tokenType(s) === 'comment').map((s) => s.trimEnd());
+
+function verifyYaml(before: string, after: string): void {
+  const input = parseAllDocuments(before);
+  // shortcut: when the yaml library rejects text Prettier accepted the check is skipped without a log; Task 9's output channel reports it.
+  if (input.some((d) => d.errors.length > 0)) return;
+  const output = parseAllDocuments(after);
+  if (output.some((d) => d.errors.length > 0)) throw new SafetyError('the YAML result does not parse, so nothing was changed.');
+  const data = (docs: typeof input): unknown[] => docs.map((d) => d.toJS({ maxAliasCount: -1 }));
+  if (!isDeepStrictEqual(data(input), data(output)) || !isDeepStrictEqual(yamlComments(before), yamlComments(after))) throw new SafetyError('the YAML formatter would change data or comments, so nothing was changed.');
 }

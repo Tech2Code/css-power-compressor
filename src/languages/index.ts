@@ -21,7 +21,7 @@ import type { CommentMode } from '../types';
 import { applyEjsWhitespaceControl, assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
 import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
 import { joinTextLines, preClasses, protectedSpans, setAsideStrayEndTags, setAsideTextLessThan, setAsideWhitespaceElements, tagSignature } from './text';
-import { restoreCssTokens, verifyFormat, verifyMinify } from './verify';
+import { hasTrailingComma, jsonTokens, restoreCssTokens, restoreJsonNumbers, verifyFormat, verifyMinify, withoutTrailingCommas, assertSameJsonTokens } from './verify';
 
 export { ParseError };
 export * from './meta';
@@ -109,6 +109,7 @@ export async function formatCode(text: string, language: CodeLanguage, options: 
   const { parser } = LANGUAGES[language];
   let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
   if (language === 'scss' || language === 'less') result = restoreCssTokens(text.replace(/\r\n?/g, '\n'), result, language); // Prettier prints LF
+  if (language === 'json' || language === 'jsonc') result = restoreJsonNumbers(text.replace(/\r\n?/g, '\n'), result);
   await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
   return result;
 }
@@ -122,9 +123,6 @@ function prettierOnly(options: CodeFormatOptions, parser: string, text: string):
   const { joinPreformattedLines: _markupOnly, ...rest } = options; // eslint-disable-line @typescript-eslint/no-unused-vars -- dropped on purpose
   return parser === 'jsonc' ? { ...rest, trailingComma: hasTrailingComma(text) ? 'all' : 'none' } : rest;
 }
-
-/** A `,` before `}` or `]` (comments between allowed): the file's tools accept trailing commas. */
-const hasTrailingComma = (text: string): boolean => [...text.matchAll(JSON_TOKEN)].some((m, i, all) => m[0] === ',' && /^[}\]]/.test(all.slice(i + 1).find((n) => !/^\/[/*]/.test(n[0]))?.[0] ?? ''));
 
 /** A replacement for lines `from`–`to` (0-based, inclusive) of the original text. */
 export interface LineEdit {
@@ -161,9 +159,6 @@ function mapLines(text: string, spans: readonly [number, number][], change: (lin
     .join('\n');
 }
 
-/** JSON/JSONC tokens: strings, comments, punctuation, and literals (numbers, true, false, null). */
-const JSON_TOKEN = /"(?:[^"\\\n]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[{}[\],:]|[^\s{}[\],:"/]+|\//g;
-
 /**
  * Format Selection for JSON and JSON with Comments, as VS Code's own JSON formatter does it: the whole
  * file is formatted, its tokens are lined up with the original's, and only the whitespace between
@@ -171,17 +166,10 @@ const JSON_TOKEN = /"(?:[^"\\\n]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[{}[\],:]|[^
  * shortcut: formats the whole file inline (~1 ms per KB); move to the worker if huge JSON files make Format Selection slow.
  */
 async function formatJsonRange(text: string, parser: string, options: CodeFormatOptions, start: number, end: number): Promise<string | undefined> {
-  const formatted = await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
-  const tokens = (source: string): { text: string; start: number; end: number }[] => [...source.matchAll(JSON_TOKEN)].map((m) => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
-  const isComment = (t: string): boolean => t.startsWith('//') || t.startsWith('/*');
-  // Prettier may add or drop trailing commas; leave those out of the line-up (one outside the selection stays as written).
-  const withoutTrailingCommas = (all: ReturnType<typeof tokens>): ReturnType<typeof tokens> => all.filter((t, i) => t.text !== ',' || !/^[}\]]/.test(all.slice(i + 1).find((n) => !isComment(n.text))?.text ?? ']'));
-  const a = withoutTrailingCommas(tokens(text));
-  const b = withoutTrailingCommas(tokens(formatted));
-  const same = (x: string, y: string): boolean => x === y || (!/^["/]/.test(x) && Number(x) === Number(y) && !Number.isNaN(Number(x)));
-  if (a.length !== b.length || a.some((t, i) => !same(t.text, b[i].text))) {
-    throw new Error('Format Selection could not line up this JSON with its formatted form. Use Format Document.');
-  }
+  const formatted = restoreJsonNumbers(text, await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow));
+  assertSameJsonTokens(text, formatted);
+  const a = withoutTrailingCommas(jsonTokens(text));
+  const b = withoutTrailingCommas(jsonTokens(formatted));
   const first = a.findIndex((t) => t.start >= start && t.end <= end);
   if (first === -1) return undefined;
   let last = first;

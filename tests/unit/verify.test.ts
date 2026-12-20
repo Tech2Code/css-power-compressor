@@ -1,6 +1,9 @@
 import assert from 'assert/strict';
 import { LANGUAGES, type CodeLanguage } from '../../src/languages/meta';
+import { formatCode, formatLines, type CodeFormatOptions } from '../../src/languages';
 import { SafetyError, verifyFormat, verifyMinify } from '../../src/languages/verify';
+
+const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
 
 describe('verify', () => {
   const languages = Object.keys(LANGUAGES) as CodeLanguage[];
@@ -43,6 +46,53 @@ describe('verify', () => {
     it('rejects minified output that does not parse', async () => {
       await assert.rejects(verifyMinify('let x=1', 'let x=', 'javascript'), SafetyError);
       await verifyMinify('let x = 1;', 'let x=1;', 'javascript');
+    });
+  });
+
+  describe('JSON, JSONC and YAML', () => {
+    it('JSON keeps number spelling and rejects changed data', async () => {
+      await verifyFormat('{"a":1}', '{\n  "a": 1\n}\n', 'json');
+      await assert.rejects(verifyFormat('{"a":1.50}', '{ "a": 1.5 }', 'json'), SafetyError);
+      await assert.rejects(verifyFormat('{"a":1}', '{ "a": 2 }', 'json'), SafetyError);
+      await assert.rejects(verifyFormat('{"a":1}', '{ "a": "1" }', 'jsonc'), SafetyError);
+      await verifyMinify('{ "a": 1.50 }', '{"a":1.50}', 'json');
+      await assert.rejects(verifyMinify('{ "a": 1.50 }', '{"a":1.5}', 'json'), SafetyError);
+    });
+    it('JSONC allows a trailing comma only when the file had one', async () => {
+      await verifyFormat('{"a":1,}', '{ "a": 1 }', 'jsonc');
+      await verifyFormat('{"a":1,}', '{ "a": 1, }', 'jsonc');
+      await verifyFormat('// c\n{"a":[1,2,]}', '// c\n{ "a": [1, 2,] }', 'jsonc');
+      await assert.rejects(verifyFormat('{"a":1}', '{ "a": 1, }', 'jsonc'), SafetyError);
+    });
+    it('Prettier respells JSON numbers; formatCode puts the original spelling back', async () => {
+      const input = '{"a":1.50,"b":1E3,"c":-0,"d":12345678901234567890,"e":1e+5,"f":0.10}';
+      for (const language of ['json', 'jsonc'] as const) {
+        const out = await formatCode(input, language, opts);
+        for (const n of ['1.50', '1E3', '-0', '12345678901234567890', '1e+5', '0.10']) assert.ok(out.includes(n), `${n} in ${out}`);
+      }
+    });
+    it('Format Selection in JSON keeps number spelling', async () => {
+      const text = '{\n"a":1.50,\n"b":1E3\n}';
+      const edit = await formatLines(text, 'json', opts, 1, 2);
+      assert.ok(edit);
+      assert.ok(edit.text.includes('1.50') && edit.text.includes('1E3'), edit.text);
+    });
+    it('YAML accepts quote changes and rejects changed meaning', async () => {
+      await verifyFormat("a: 'x'\n", 'a: "x"\n', 'yaml');
+      await assert.rejects(verifyFormat('a: 1\n', 'a: "1"\n', 'yaml'), SafetyError);
+      await assert.rejects(verifyFormat('a: 1 # x\n', 'a: 1 # y\n', 'yaml'), SafetyError);
+      await assert.rejects(verifyFormat('a: 1 # x\n', 'a: 1\n', 'yaml'), SafetyError);
+      await assert.rejects(verifyFormat('a: 1\n', 'a: [1\n', 'yaml'), SafetyError);
+    });
+    it('YAML handles several documents, custom tags, anchors and aliases', async () => {
+      const before = '---\nr: !Ref Foo\nb: &x {k: 1}\nc: *x\ns: !Sub "${A}"\n---\n# second\nz:   [1,2]\n';
+      const after = '---\nr: !Ref Foo\nb: &x { k: 1 }\nc: *x\ns: !Sub "${A}"\n---\n# second\nz: [1, 2]\n';
+      await verifyFormat(before, after, 'yaml');
+      await assert.rejects(verifyFormat(before, after.replace('[1, 2]', '[1, 3]'), 'yaml'), SafetyError);
+      await assert.rejects(verifyFormat(before, after.replace('---\n# second', '# second'), 'yaml'), SafetyError);
+    });
+    it('YAML the library cannot parse is not refused', async () => {
+      await verifyFormat('a: 1\n\tb: 2\n', 'a: 1\n\tb: 2\n', 'yaml');
     });
   });
 });
