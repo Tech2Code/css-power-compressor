@@ -15,6 +15,8 @@ export interface CorpusCase {
   mayRefuse: boolean;
   /** Text holds UNICODE_LITERAL; the output must keep it. */
   unicode: boolean;
+  /** For a CRLF copy: the LF original, whose output must equal this one's after LF-normalizing. */
+  lfTwin?: string;
 }
 
 const root = join(__dirname, '..', '..', '..');
@@ -56,7 +58,7 @@ const TINY: Record<CorpusLanguage, string> = {
 };
 
 export const UNICODE_LITERAL = 'héllo 😀 مرحبا';
-const UNICODE = '"héllo 😀 مرحبا"';
+const UNICODE = `"${UNICODE_LITERAL}"`;
 const withUnicode = (lang: CorpusLanguage, text: string): string => {
   switch (lang) {
     case 'css': case 'scss': case 'less': return `\uFEFF/* ${UNICODE} */\n${text}`;
@@ -86,13 +88,19 @@ export function corpusCases(): CorpusCase[] {
     ];
     if (lang === 'html') sources.push(['edge', read('playground', 'large', 'edge.html')]);
     if (REPEAT.includes(lang)) sources.push(['1 MB', repeated(lang, large)]);
+    const cut = large.slice(0, Math.floor(large.length * 0.6));
+    sources.push(['truncated', cut]);
+    const twins = new Map<string, string>();
     for (const [label, text] of [...sources]) {
       if (label === '1 MB' || label === 'empty') continue;
       sources.push([`${label} CRLF`, text.replace(/\r?\n/g, '\r\n')]);
+      twins.set(`${label} CRLF`, text.replace(/\r\n?/g, '\n'));
     }
     sources.push(['BOM + unicode', withUnicode(lang, TINY[lang])], ['BOM + unicode large', withUnicode(lang, large)]);
-    sources.push(['truncated', large.slice(0, Math.floor(large.length * 0.6))]);
-    for (const [label, text] of sources) out.push({ name: `${lang}: ${label}`, language: lang, text, mayRefuse: label === 'truncated', unicode: label.startsWith('BOM') });
+    sources.push(['truncated BOM + unicode', withUnicode(lang, cut)]);
+    for (const [label, text] of sources) {
+      out.push({ name: `${lang}: ${label}`, language: lang, text, mayRefuse: label.startsWith('truncated'), unicode: label.includes('BOM'), lfTwin: twins.get(label) });
+    }
   }
   return out;
 }
