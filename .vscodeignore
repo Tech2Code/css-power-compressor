@@ -7,7 +7,11 @@
 !THIRD-PARTY-NOTICES.txt
 !dist/extension.js
 !dist/worker.js
-!media/**
+!media/icon.png
+!media/icon.svg
+!media/panel.css
+!media/panel.js
+!media/toolbar-*.svg
+!media/walkthrough/**
 !docs/*.md
 !dist/languages/index.js
-media/screenshots/**
