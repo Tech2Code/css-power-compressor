@@ -134,6 +134,8 @@ Decisions that apply to every phase:
 
 ## Changelog of this roadmap
 
+- 2026-12-20: 2.1.0 zero-damage release prepared on `development`: verification for every language, comment and value-spelling fixes, Restricted Mode hardening, quiet format-on-save errors, CI. Deferred: YAML `.prettierrc` support.
+
 - 2026-12-18: Phases 1 and 2 started; name change postponed at the user's request.
 - 2026-12-18: Phases 1 and 2 finished and packaged as 2.0.0, committed (50cf1ad) and merged into main, then published to the Marketplace (tag v2.0.0).
 - 2026-12-18: 2.0.1 switched HTML and EJS formatting to js-beautify, because Prettier broke text onto new lines. It also fixed `<%%` in EJS minify and added browser render-comparison tests for HTML and EJS (`tests/browser/markup.test.ts`).
