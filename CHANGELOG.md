@@ -2,19 +2,23 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [2.1.0] - 2026-12-20
+
+Zero code damage: every format and minify is now checked against your original before it is applied, and three formatters that silently changed values were fixed.
 
 ### Added
 
+- **Format-on-save errors no longer pop up.** A file that cannot be formatted shows a status-bar note, and the details go to **Output › CSS Power Compressor**. Commands still show the error with **Go to Error**.
+- **Continuous integration** builds, lints, tests and packages the extension on Linux and Windows.
 - **CSS formatting is now verified.** After a format-only run (no optimization) the extension checks that the printer changed only whitespace and optional semicolons. If anything else differs, the file is left unchanged.
 - **JavaScript and TypeScript are verified.** Format (JS, JSX, TS, TSX) checks that the code still has the same syntax tree and the same comments, ignoring layout and spelling that does not change meaning (quote style, `0XFF`, `1.50`, unquoted keys, JSX indentation). Minified JavaScript must still parse. A result that fails is discarded and the file is left unchanged.
-
 - **JSON, JSON with Comments and YAML are verified.** Format and Format Selection check that the JSON tokens are the same (numbers as written), and that the YAML data, tags and comments are the same. JSON minify checks the tokens too. If anything else differs, the file is left unchanged.
 - **Markdown format results are verified too.** The formatted document must have the same structure and text (list markers and `*em*` → `_em_` may change). Otherwise the file is left unchanged.
 - **HTML and EJS format and minify results are verified for element order, attributes and text.** Format checks that every element stays in place with the same attributes, comments, EJS tags and text (only whitespace may change), that `<pre>` and `<textarea>` keep their text (unless you asked to join their lines), and that re-indented `<script>` and `<style>` code is the same code. The body of a non-JavaScript `<script>` (`application/ld+json`, `text/template`) is treated as text, not as tags. Minify checks that no tag was added, dropped or moved. If anything else differs, the file is left unchanged.
 
 ### Changed
 
+- **Restricted Mode:** in untrusted workspaces, workspace values of `cssPowerCompressor.comments.preservePatterns` and `cssPowerCompressor.browserslist` are ignored. A pattern there could hang the extension.
 - **Format presets never remove comments.** Format, Standard Readable CSS, One Rule Per Line, Structured Media Query and Custom Formatting used to drop comments when `comments.mode` was `preserveImportant` or `removeAll`. They now always keep every comment. To remove comments, use a compress preset or the preview panel's Comments control. "Preserve Everything" is now the same as "Readable" (its id is unchanged).
 
 ### Fixed
