@@ -91,6 +91,17 @@ describe('verify', () => {
       await assert.rejects(verifyFormat(before, after.replace('[1, 2]', '[1, 3]'), 'yaml'), SafetyError);
       await assert.rejects(verifyFormat(before, after.replace('---\n# second', '# second'), 'yaml'), SafetyError);
     });
+    it('YAML refuses a text that expands too many aliases instead of hanging', async function () {
+      this.timeout(5000);
+      let bomb = 'a0: &a0 [x, x, x, x, x, x, x, x, x, x]\n';
+      for (let i = 1; i < 6; i++) bomb += `a${i}: &a${i} [${Array(10).fill(`*a${i - 1}`).join(', ')}]\n`;
+      await assert.rejects(verifyFormat(bomb, bomb, 'yaml'), SafetyError);
+    });
+    it('YAML tags are compared: a dropped or changed tag is refused', async () => {
+      await verifyFormat('a: !Ref Foo\nb: !GetAtt [X, y]\nc: !Sub z\n', 'a: !Ref Foo\nb: !GetAtt [X, y]\nc: !Sub z\n', 'yaml');
+      await assert.rejects(verifyFormat('r: !Ref Foo\n', 'r: Foo\n', 'yaml'), SafetyError);
+      await assert.rejects(verifyFormat('r: !Ref Foo\n', 'r: !Sub Foo\n', 'yaml'), SafetyError);
+    });
     it('YAML the library cannot parse is not refused', async () => {
       await verifyFormat('a: 1\n\tb: 2\n', 'a: 1\n\tb: 2\n', 'yaml');
     });

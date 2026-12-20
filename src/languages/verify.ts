@@ -289,8 +289,8 @@ export function assertSameJsonTokens(a: string, b: string): void {
   if (x.length !== y.length || x.some((t, i) => t.text !== y[i].text)) throw new SafetyError('the JSON result does not line up with the original, so nothing was changed. Use Format Document.');
 }
 
-/** The `#` comments of a YAML text in order, from the lexer (it knows block scalars, quoted strings and flow collections). */
-const yamlComments = (text: string): string[] => [...new Lexer().lex(text)].filter((s) => CST.tokenType(s) === 'comment').map((s) => s.trimEnd());
+/** The `#` comments or `!tags` of a YAML text in order (unknown tags are plain strings in the data), from the lexer (it knows block scalars, quoted strings and flow collections). */
+const yamlTokens = (text: string, type: 'comment' | 'tag'): string[] => [...new Lexer().lex(text)].filter((s) => CST.tokenType(s) === type).map((s) => s.trimEnd());
 
 function verifyYaml(before: string, after: string): void {
   const input = parseAllDocuments(before);
@@ -298,6 +298,14 @@ function verifyYaml(before: string, after: string): void {
   if (input.some((d) => d.errors.length > 0)) return;
   const output = parseAllDocuments(after);
   if (output.some((d) => d.errors.length > 0)) throw new SafetyError('the YAML result does not parse, so nothing was changed.');
-  const data = (docs: typeof input): unknown[] => docs.map((d) => d.toJS({ maxAliasCount: -1 }));
-  if (!isDeepStrictEqual(data(input), data(output)) || !isDeepStrictEqual(yamlComments(before), yamlComments(after))) throw new SafetyError('the YAML formatter would change data or comments, so nothing was changed.');
+  // The library's default alias limit stops an alias bomb (nested aliases that expand exponentially) before isDeepStrictEqual walks it.
+  const data = (docs: typeof input): unknown[] => {
+    try {
+      return docs.map((d) => d.toJS());
+    } catch (error) {
+      if (error instanceof ReferenceError) throw new SafetyError('this YAML expands too many aliases to verify, so nothing was changed.');
+      throw error;
+    }
+  };
+  if (!isDeepStrictEqual(data(input), data(output)) || (['comment', 'tag'] as const).some((type) => !isDeepStrictEqual(yamlTokens(before, type), yamlTokens(after, type)))) throw new SafetyError('the YAML formatter would change data, tags or comments, so nothing was changed.');
 }
