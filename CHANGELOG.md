@@ -14,6 +14,7 @@ All notable changes to this extension are documented here. The format follows [K
 
 ### Fixed
 
+- **Formatting SCSS and Less changed how values were written.** Prettier rewrote `0.50px` to `0.5px`, `0PX` to `0px`, `#FF0000` to `#ff0000`, `10.0em` to `10em`, `1E3` to `1e3`, `+.5` to `+0.5` and `'x'` to `"x"`, and added or removed a trailing comma before `)` in Sass maps. Format (and Format Selection) now changes only layout and keeps every value as you wrote it. If Prettier changes anything else, the file is left unchanged.
 - **Format was not always idempotent.** On some JavaScript (for example minified code with comments) Prettier moved a comment on the first pass and re-wrapped the next line on the second, so formatting twice gave a different result than formatting once. Format now repeats until the output is stable (at most three passes) and refuses the file, leaving it unchanged, if it never settles.
 
 ## [2.0.2] - 2026-12-19

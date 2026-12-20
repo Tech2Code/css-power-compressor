@@ -5,6 +5,7 @@ import { render as renderEjs } from 'ejs';
 import { isParseError } from '../../src/errors';
 import { ejsTags } from '../../src/languages/ejs';
 import { embeddedAt, indentOutside, tagSignature } from '../../src/languages/text';
+import { restoreCssTokens, SafetyError } from '../../src/languages/verify';
 import { assertJsonSelection, assertWholeStatements, widenToStatements, formatCode, formatLines, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
@@ -404,6 +405,51 @@ describe('languages', () => {
 
     it('refuses languages without a safe minifier', async () => {
       await assert.rejects(minifyCode('let a: number = 1', 'typescript', 'removeAll'), /not available for TypeScript/);
+    });
+  });
+
+  describe('SCSS and Less keep the spelling of every value (regression: Prettier rewrote 0.50px, #FF0000, 1E3, +.5)', () => {
+    it('SCSS: numbers, units, hex colours and signs stay as written', async () => {
+      const out = await formatCode('.a{margin:0.50px 0PX;color:#FF0000;width:10.0em;b:1E3;c:+.5}\n', 'scss', opts);
+      for (const kept of ['margin: 0.50px 0PX;', 'color: #FF0000;', 'width: 10.0em;', 'b: 1E3;', 'c: +.5;']) assert.ok(out.includes(kept), `${kept} in ${out}`);
+    });
+
+    it('Less: values, mixin calls and escaped strings stay as written', async () => {
+      const out = await formatCode('.a{margin:0.50px;color:#FF0000; .m(); @x: ~"a  b";}\n', 'less', opts);
+      for (const kept of ['0.50px', '#FF0000', '~"a  b"']) assert.ok(out.includes(kept), `${kept} in ${out}`);
+    });
+
+    it('SCSS: string quotes stay as written', async () => {
+      assert.ok((await formatCode(".a{content:'x'}", 'scss', opts)).includes("content: 'x'"));
+    });
+
+    it('!IMPORTANT keeps its case', async () => {
+      assert.ok((await formatCode('.a{color:red !IMPORTANT}', 'scss', opts)).includes('!IMPORTANT'));
+    });
+
+    it('restoreCssTokens refuses a difference that is not only spelling', () => {
+      assert.throws(() => restoreCssTokens('.a{color:red}', '.a {\n  color: blue;\n}'), (e: unknown) => e instanceof SafetyError && /^Safety check failed: the SCSS formatter would change code/.test(e.message));
+      assert.throws(() => restoreCssTokens('.a{width:1px}', '.a{width:1em}', 'less'), /the Less formatter/);
+      assert.throws(() => restoreCssTokens('.a{width:1px}', '.a{width:2px}'), SafetyError);
+    });
+
+    it('restoreCssTokens allows a `;` added before `}` and keeps `//` comments, `url(//…)` and `http://` as tokens', () => {
+      assert.equal(restoreCssTokens('.a{b:1.0}', '.a { b: 1; }'), '.a { b: 1.0; }');
+      const src = '.a{\n  // Note  \n  b: url(//cdn.x/A.png);\n  c: http://x;\n}';
+      assert.equal(restoreCssTokens(src, '.a {\n  // Note\n  b: url(//cdn.x/A.png);\n  c: http://x;\n}'), '.a {\n  // Note\n  b: url(//cdn.x/A.png);\n  c: http://x;\n}');
+      assert.throws(() => restoreCssTokens('// a\n.a{}', '// b\n.a{}'), SafetyError);
+    });
+
+    it('a trailing comma before `)` stays as written: Prettier neither adds nor drops it (playground/large/large.scss was refused)', async () => {
+      const map = '$m:(sm:576px,md:768px,lg:992px,xl:1200px,xxl:1400px,xxxl:1600px,huge:2000px)';
+      assert.ok((await formatCode(`${map};\n`, 'scss', opts)).includes('  huge: 2000px\n);'));
+      assert.ok((await formatCode(`${map.slice(0, -1)},);\n`, 'scss', { ...opts, trailingComma: 'none' })).includes('  huge: 2000px,\n);'));
+      assert.throws(() => restoreCssTokens('$a:(1 2)', '$a:(1,2)'), SafetyError);
+    });
+
+    it('Format Selection keeps spelling too, and a CRLF document formats with its spelling kept (LF-normalized verification)', async () => {
+      assert.deepEqual(await formatLines('.a{color:red}\n.b{width:0.50PX;color:#ABCDEF}\n.c{}\n', 'scss', opts, 1, 1), { from: 1, to: 1, text: '.b {\n  width: 0.50PX;\n  color: #ABCDEF;\n}' });
+      assert.equal(await formatCode('.a{\r\nwidth:0.50PX;\r\ncolor:#ABCDEF}\r\n', 'scss', opts), '.a {\n  width: 0.50PX;\n  color: #ABCDEF;\n}\n');
     });
   });
 

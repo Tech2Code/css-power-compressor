@@ -106,6 +106,9 @@ export function splitTopLevel(s: string, sep: string): string[] {
   return parts;
 }
 
+/** A `//` comment starts at `i` (SCSS, Less, JSONC), except after `:` or `(` (`url(//cdn…)`, `http://`). */
+export const lineCommentAt = (s: string, i: number): boolean => s[i] === '/' && s[i + 1] === '/' && !/[:(]/.test(s[i - 1] ?? '');
+
 /**
  * Widens lines `first`–`last` (0-based) of `text` until their brackets balance: no `}`, `]` or `)`
  * in them closes what opened above, and everything opened in them closes in them. Strings, comments
@@ -129,7 +132,7 @@ export function balanceLines(text: string, first: number, last: number, lineComm
       i++;
       continue;
     }
-    if (lineComments && c === '/' && text[i + 1] === '/' && !/[:(]/.test(text[i - 1] ?? '')) {
+    if (lineComments && lineCommentAt(text, i)) {
       while (i < text.length && text[i] !== '\n') i++;
       continue;
     }

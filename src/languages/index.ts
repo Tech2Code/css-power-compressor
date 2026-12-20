@@ -21,7 +21,7 @@ import type { CommentMode } from '../types';
 import { applyEjsWhitespaceControl, assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
 import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
 import { joinTextLines, preClasses, protectedSpans, setAsideStrayEndTags, setAsideTextLessThan, setAsideWhitespaceElements, tagSignature } from './text';
-import { verifyFormat, verifyMinify } from './verify';
+import { restoreCssTokens, verifyFormat, verifyMinify } from './verify';
 
 export { ParseError };
 export * from './meta';
@@ -107,7 +107,8 @@ async function prettierFixedPoint(text: string, options: Parameters<typeof prett
 
 export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
   const { parser } = LANGUAGES[language];
-  const result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  if (language === 'scss' || language === 'less') result = restoreCssTokens(text, result, language);
   await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
   return result;
 }
@@ -296,6 +297,7 @@ async function formatLinesUnchecked(text: string, language: CodeLanguage, option
   } catch (error) {
     return hint(error);
   }
+  if (language === 'scss' || language === 'less') formatted = restoreCssTokens(body, formatted, language);
   formatted = formatted.replace(/\n$/, '');
   const out = mapLines(formatted, markupSpans(formatted), (l) => (l ? indent + l : l));
   return out === fragment ? undefined : { from: first, to: last, text: out };
