@@ -21,6 +21,7 @@ import type { CommentMode } from '../types';
 import { applyEjsWhitespaceControl, assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
 import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
 import { joinTextLines, preClasses, protectedSpans, setAsideStrayEndTags, setAsideTextLessThan, setAsideWhitespaceElements, tagSignature } from './text';
+import { verifyFormat, verifyMinify } from './verify';
 
 export { ParseError };
 export * from './meta';
@@ -106,8 +107,9 @@ async function prettierFixedPoint(text: string, options: Parameters<typeof prett
 
 export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
   const { parser } = LANGUAGES[language];
-  if (parser === null) return formatMarkup(text, language === 'ejs', options);
-  return prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  const result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
+  return result;
 }
 
 /**
@@ -215,6 +217,16 @@ async function formatJsonRange(text: string, parser: string, options: CodeFormat
  * are never re-indented). Parse errors carry document lines.
  */
 export async function formatLines(text: string, language: CodeLanguage, options: CodeFormatOptions, first: number, last: number): Promise<LineEdit | undefined> {
+  const edit = await formatLinesUnchecked(text, language, options, first, last);
+  if (edit) {
+    const lines = text.split('\n');
+    const rebuilt = [...lines.slice(0, edit.from), edit.text, ...lines.slice(edit.to + 1)].join('\n');
+    await verifyFormat(text, rebuilt, language);
+  }
+  return edit;
+}
+
+async function formatLinesUnchecked(text: string, language: CodeLanguage, options: CodeFormatOptions, first: number, last: number): Promise<LineEdit | undefined> {
   // In YAML and Markdown a line means what its surroundings make it (indentation, block scalars,
   // lists, code fences); a sweep over every selection broke both when formatted alone.
   if (language === 'yaml' || language === 'markdown') {
@@ -513,6 +525,12 @@ export async function widenToStatements(code: string, start: number, end: number
 
 /** `part`: `text` is a selection (JSON may then be members or items). */
 export async function minifyCode(text: string, language: CodeLanguage, comments: CommentMode, classes: readonly string[] = [], part = false): Promise<string> {
+  const result = await minifyUnchecked(text, language, comments, classes, part);
+  await verifyMinify(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
+  return result;
+}
+
+async function minifyUnchecked(text: string, language: CodeLanguage, comments: CommentMode, classes: readonly string[], part: boolean): Promise<string> {
   switch (language) {
     case 'javascript':
       return minifyJavaScript(text, comments);
