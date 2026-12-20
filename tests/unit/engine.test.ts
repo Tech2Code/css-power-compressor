@@ -1,8 +1,13 @@
 import assert from 'assert/strict';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { ParseError, assertSameLayoutTokens, assertWholeCssStatements, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
 import { BUILT_IN_PRESETS, CUSTOM_FORMAT, parseCustomPreset } from '../../src/presets';
 import { run } from './helpers';
+
+// A CommonJS require: an `import *` namespace is a copy, and the test must replace the function the engine calls.
+const printer = require('../../src/formatter/printer') as { print: (...args: unknown[]) => string }; // eslint-disable-line @typescript-eslint/no-require-imports
 
 describe('engine', () => {
   it('rejects invalid CSS with a location and never returns output', async () => {
@@ -111,5 +116,45 @@ describe('engine', () => {
   it('refuses a format that changed more than whitespace', () => {
     assert.throws(() => assertSameLayoutTokens('a{x:1;y:2}', 'a{x:1}'), /Safety check failed/);
     assert.doesNotThrow(() => assertSameLayoutTokens('a{x:1;y:2}', 'a {\n  x: 1;\n  y: 2\n}'));
+  });
+
+  describe('the format-only guard (assertSameLayoutTokens, transform level none)', () => {
+    const refused = (a: string, b: string): void => assert.throws(() => assertSameLayoutTokens(a, b), /Safety check failed: formatting would change more than whitespace/);
+    const o = (level: 'none' | 'standard') => ({ layout: builtInLayout('pretty'), level, comments: 'preserveAll' as const, browserslist: 'defaults' });
+    it('refuses a dropped, duplicated or reordered comment', () => {
+      refused('/* a */ x{y:1} /* b */', 'x{y:1} /* b */');
+      refused('/* a */ x{y:1}', '/* a */ /* a */ x{y:1}');
+      refused('/* a */ x{y:1} /* b */', '/* b */ x{y:1} /* a */');
+    });
+    it('refuses a changed value, a changed string and reordered declarations', () => {
+      refused('a{x:1}', 'a{x:2}');
+      refused('a{content:"x"}', 'a{content:"y"}');
+      refused('a{x:1;y:2}', 'a{y:2;x:1}');
+    });
+    it('accepts a BOM on the input and whitespace changes', () => {
+      assert.doesNotThrow(() => assertSameLayoutTokens('\uFEFFa{x:1}', 'a {\n  x: 1;\n}\n'));
+    });
+    it('transform level none runs the guard: a legit run passes, a tampered printer output is refused', async () => {
+      const css = '/* c */ a{x:1;y:2}';
+      assert.match((await transform(css, o('none'))).output, /x: 1;/);
+      const real = printer.print;
+      printer.print = (...args: unknown[]) => real(...args).replace('y: 2', 'y: 3');
+      try {
+        await assert.rejects(transform(css, o('none')), /Safety check failed/);
+        await transform(css, o('standard')); // not guarded: it optimizes
+      } finally {
+        printer.print = real;
+      }
+    });
+    it('level standard does not run the guard: an optimized output with other tokens is not refused', async () => {
+      const r = await transform('a{margin:0px 0px 0px 0px}', { ...o('standard'), layout: builtInLayout('minify') });
+      assert.match(r.output, /margin:0/);
+    });
+  });
+
+  it('the custom-format preset is the shared CUSTOM_FORMAT constant, never an inline literal', () => {
+    const src = readFileSync(join(__dirname, '..', '..', '..', 'src', 'extension.ts'), 'utf8');
+    assert.doesNotMatch(src, /mode:\s*'custom',\s*level:\s*'none'/);
+    assert.ok((src.match(/\bCUSTOM_FORMAT\b/g) ?? []).length >= 3, 'the import, the customFormat command and the menu item');
   });
 });

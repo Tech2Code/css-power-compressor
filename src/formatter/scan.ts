@@ -52,7 +52,8 @@ const LAYOUT_PUNCT = '{}();:,>+~!';
 /**
  * Tokens of CSS with layout ignored: whitespace counts only between two non-punctuation tokens
  * (`.a .b`), and a `;` before `}` or at the end is dropped. Comment padding is normalized.
- * A format-only run must leave this list unchanged. Misses a bug that only alters whitespace next to punctuation.
+ * A format-only run must leave this list unchanged. Misses a bug that only alters whitespace next to punctuation,
+ * and whitespace next to a comment (`.a`, comment, `.b` written with or without spaces around the comment) is not compared either: an accepted limit.
  */
 export function layoutTokens(css: string): string[] {
   const out: string[] = [];

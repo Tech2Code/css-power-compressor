@@ -6,7 +6,8 @@ import { isParseError } from '../../src/errors';
 import { ejsTags } from '../../src/languages/ejs';
 import { embeddedAt, indentOutside, tagSignature } from '../../src/languages/text';
 import { restoreCssTokens, SafetyError } from '../../src/languages/verify';
-import { assertJsonSelection, assertWholeStatements, widenToStatements, formatCode, formatLines, languageFor, minifyCode, type CodeFormatOptions } from '../../src/languages';
+import { assertJsonSelection, assertWholeStatements, widenToStatements, formatCode, formatLines, languageFor, minifyCode, prettierFixedPoint, type CodeFormatOptions } from '../../src/languages';
+import { redactForLog } from '../../src/errors';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
 const located = (line: number) => (e: unknown) => isParseError(e) && e.line === line;
@@ -491,6 +492,60 @@ describe('languages', () => {
         assert.equal(await formatCode(once, language, opts), once);
       });
     }
+  });
+
+  describe('prettierFixedPoint (injected formatter)', () => {
+    const run = (format: (text: string) => Promise<string>): Promise<string> => prettierFixedPoint('x', {}, (text) => format(text));
+    it('refuses with a safety message when the output never settles', async () => {
+      let n = 0;
+      await assert.rejects(run(async () => `v${n++ % 2}`), (e: unknown) => e instanceof SafetyError && /^Safety check failed: the formatter does not produce stable output/.test(e.message));
+      assert.equal(n, 3);
+    });
+    it('returns the pass-2 result when it matches pass 1, and stops there', async () => {
+      let n = 0;
+      assert.equal(await run(async () => (++n === 1 ? 'one' : 'two')), 'two'); // settles at pass 3
+      n = 0;
+      assert.equal(await run(async () => (++n <= 2 ? 'a' : 'b')), 'a'); // stable at pass 2
+      let calls = 0;
+      assert.equal(await run(async () => (++calls, 'same')), 'same');
+      assert.equal(calls, 2);
+      calls = 0;
+      assert.equal(await prettierFixedPoint('x', {}, async () => (++calls, 'x')), 'x'); // unchanged by pass 1: no second pass
+      assert.equal(calls, 1);
+    });
+  });
+
+  describe('SCSS and Less restored tokens (more cases)', () => {
+    it('Format Selection of a multi-line Sass map keeps the trailing-comma choice as written', async () => {
+      const without = '$m:(\na:1,\nb:2\n);\n.x{y:0.50px}\n';
+      const withComma = '$m:(\na:1,\nb:2,\n);\n.x{y:0.50px}\n';
+      assert.ok((await formatLines(without, 'scss', opts, 0, 3))?.text.includes('  b: 2\n);'));
+      assert.ok((await formatLines(withComma, 'scss', { ...opts, trailingComma: 'none' }, 0, 3))?.text.includes('  b: 2,\n);'));
+    });
+    it('a restored token next to non-BMP text keeps both', async () => {
+      const out = await formatCode('😀.a{b:0.50px}\n', 'scss', opts);
+      assert.ok(out.includes('b: 0.50px;') && out.includes('😀'), out);
+    });
+  });
+
+  describe('LF text goes into verification (CRLF documents are not refused)', () => {
+    const samples = [['scss', '.a{\r\nb:0.50px;\r\n/* x\r\n y */}\r\n'], ['json', '{\r\n"a":1.50,\r\n"b":[1,2]}\r\n'], ['yaml', '# c\r\na:   1\r\nb:\r\n    - x\r\n'], ['markdown', '# T\r\n\r\n*  a\r\n*  b\r\n\r\ntext   here\r\n']] as const;
+    it('formatCode and formatLines format CRLF input without refusal and print LF', async () => {
+      for (const [language, text] of samples) {
+        const out = await formatCode(text, language, opts);
+        assert.ok(!out.includes('\r'), `${language}: ${JSON.stringify(out)}`);
+        if (language === 'yaml' || language === 'markdown') continue; // no Format Selection for these
+        const edit = await formatLines(text.replace(/\r\n/g, '\n'), language, opts, 0, 0);
+        assert.ok(edit === undefined || !edit.text.includes('\r'), language);
+      }
+    });
+  });
+
+  describe('log redaction', () => {
+    it('quoted segments (a piece of the file) are replaced, the rest of the message stays', () => {
+      assert.equal(redactForLog('The HTML minifier could not parse the markup that starts with "<a href="x">secret" (line 1, column 2)'), 'The HTML minifier could not parse the markup that starts with "…" (line 1, column 2)');
+      assert.equal(redactForLog('Unexpected token (3:5)'), 'Unexpected token (3:5)');
+    });
   });
 
   describe('final review fixes', () => {

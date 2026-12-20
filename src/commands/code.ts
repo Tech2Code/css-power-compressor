@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { backupEnabled, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, previewBeforeApply, SECTION, type Indentation } from '../config/settings';
-import { LANGUAGES, PRETTIER_OPTION_KEYS, languageFor, type CodeFormatOptions, type CodeLanguage } from '../languages/meta';
+import { LANGUAGES, PRETTIER_OPTION_KEYS, languageFor, toLf, type CodeFormatOptions, type CodeLanguage } from '../languages/meta';
 import type { CommentMode } from '../types';
 import { embeddedElementHolding, indentOutside, preClasses, protectedSpans, tagSignature } from '../languages/text';
 import { runCodeInWorker, type Cancellation, type CodeJob } from '../utils/workerRun';
@@ -144,7 +144,7 @@ const lineSpan = (range: vscode.Range): [number, number] => [range.start.line, r
  */
 async function selectionEdit(document: vscode.TextDocument, range: vscode.Range, language: CodeLanguage, format: CodeFormatOptions): Promise<{ target: Target; text: string } | undefined> {
   const [first, last] = lineSpan(range);
-  const edit = await loadLanguages().formatLines(document.getText().replace(/\r\n/g, '\n'), language, format, first, last);
+  const edit = await loadLanguages().formatLines(toLf(document.getText()), language, format, first, last);
   if (!edit) return undefined;
   const target: Target = { document, range: new vscode.Range(edit.from, 0, edit.to, document.lineAt(edit.to).text.length), isSelection: true, baseIndent: '' };
   return { target, text: document.eol === vscode.EndOfLine.CRLF ? edit.text.replace(/\n/g, '\r\n') : edit.text };
@@ -205,7 +205,7 @@ async function minifySelection(context: vscode.ExtensionContext, editor: vscode.
     // Lines inside <pre>, <textarea> or a multi-line template literal are content: never re-indent them.
     let placed = target;
     if (target.baseIndent && markup) {
-      output = indentOutside(output.replace(/\r\n/g, '\n').replace(/\n+$/, ''), target.baseIndent, language === 'ejs', classes);
+      output = indentOutside(toLf(output).replace(/\n+$/, ''), target.baseIndent, language === 'ejs', classes);
       placed = { ...target, baseIndent: '' };
     } else if (target.baseIndent && /`[^`]*\n/.test(output)) placed = { ...target, baseIndent: '' };
     const text = adaptOutput(output, placed, original);

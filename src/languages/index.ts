@@ -19,7 +19,7 @@ import { builtInLayout } from '../formatter/layouts';
 import { balanceLines } from '../formatter/scan';
 import type { CommentMode } from '../types';
 import { applyEjsWhitespaceControl, assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
-import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
+import { LANGUAGES, toLf, type CodeFormatOptions, type CodeLanguage } from './meta';
 import { joinTextLines, preClasses, protectedSpans, setAsideStrayEndTags, setAsideTextLessThan, setAsideWhitespaceElements, tagSignature } from './text';
 import { hasTrailingComma, jsonTokens, restoreCssTokens, restoreJsonNumbers, SafetyError, scriptKind, verifyFormat, verifyMinify, withoutTrailingCommas, assertSameJsonTokens } from './verify';
 
@@ -128,29 +128,28 @@ function joinLineBreaks(html: string): string {
     .join('');
 }
 
-/** Prettier can move a comment on one pass and re-wrap on the next; format again until the output stops changing. */
-async function prettierFixedPoint(text: string, options: Parameters<typeof prettier.format>[1]): Promise<string> {
-  let previous = await prettier.format(text, options);
+/** Prettier can move a comment on one pass and re-wrap on the next; format again until the output stops changing. `format` is injectable for tests. */
+export async function prettierFixedPoint(text: string, options: Parameters<typeof prettier.format>[1], format: (text: string, options: Parameters<typeof prettier.format>[1]) => Promise<string> = prettier.format): Promise<string> {
+  let previous = await format(text, options);
   // Unchanged by one pass means already stable (the usual format-on-save case): no second pass needed.
-  if (previous === text.replace(/\r\n?/g, '\n')) return previous;
+  if (previous === toLf(text)) return previous;
   for (let pass = 2; pass <= 3; pass++) {
-    const next = await prettier.format(previous, options);
+    const next = await format(previous, options);
     if (next === previous) return next;
-    if (pass === 3) throw new Error('Safety check failed: the formatter does not produce stable output for this file, so nothing was changed.');
     previous = next;
   }
-  return previous;
+  throw new SafetyError('the formatter does not produce stable output for this file, so nothing was changed.');
 }
 
 export async function formatCode(source: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
   // Work in LF, as Prettier does: js-beautify takes its EOL from the first line break it sees (one in
   // a <pre> of minified CRLF markup), so CRLF input gave CRLF output once and LF the next time.
-  const text = source.replace(/\r\n?/g, '\n');
+  const text = toLf(source);
   const { parser } = LANGUAGES[language];
   let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
-  if (language === 'scss' || language === 'less') result = restoreCssTokens(text.replace(/\r\n?/g, '\n'), result, language); // Prettier prints LF
-  if (language === 'json' || language === 'jsonc') result = restoreJsonNumbers(text.replace(/\r\n?/g, '\n'), result);
-  await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language, options.joinPreformattedLines);
+  if (language === 'scss' || language === 'less') result = restoreCssTokens(text, result, language); // Prettier prints LF
+  if (language === 'json' || language === 'jsonc') result = restoreJsonNumbers(text, result);
+  await verifyFormat(text, toLf(result), language, options.joinPreformattedLines);
   return result;
 }
 
@@ -209,7 +208,7 @@ function mapLines(text: string, spans: readonly [number, number][], change: (lin
  */
 async function formatJsonRange(text: string, parser: string, options: CodeFormatOptions, start: number, end: number): Promise<string | undefined> {
   const formatted = restoreJsonNumbers(text, await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow));
-  assertSameJsonTokens(text, formatted);
+  assertSameJsonTokens(text, formatted, ' Use Format Document.');
   const a = withoutTrailingCommas(jsonTokens(text));
   const b = withoutTrailingCommas(jsonTokens(formatted));
   const first = a.findIndex((t) => t.start >= start && t.end <= end);
@@ -252,7 +251,7 @@ export async function formatLines(text: string, language: CodeLanguage, options:
   if (edit) {
     const lines = text.split('\n');
     const rebuilt = [...lines.slice(0, edit.from), edit.text, ...lines.slice(edit.to + 1)].join('\n');
-    await verifyFormat(text.replace(/\r\n?/g, '\n'), rebuilt.replace(/\r\n?/g, '\n'), language, options.joinPreformattedLines);
+    await verifyFormat(toLf(text), toLf(rebuilt), language, options.joinPreformattedLines);
   }
   return edit;
 }
@@ -327,7 +326,7 @@ async function formatLinesUnchecked(text: string, language: CodeLanguage, option
   } catch (error) {
     return hint(error);
   }
-  if (language === 'scss' || language === 'less') formatted = restoreCssTokens(body.replace(/\r\n?/g, '\n'), formatted, language);
+  if (language === 'scss' || language === 'less') formatted = restoreCssTokens(toLf(body), formatted, language);
   formatted = formatted.replace(/\n$/, '');
   const out = mapLines(formatted, markupSpans(formatted), (l) => (l ? indent + l : l));
   return out === fragment ? undefined : { from: first, to: last, text: out };
@@ -558,7 +557,7 @@ export async function widenToStatements(code: string, start: number, end: number
 /** `part`: `text` is a selection (JSON may then be members or items). */
 export async function minifyCode(text: string, language: CodeLanguage, comments: CommentMode, classes: readonly string[] = [], part = false): Promise<string> {
   const result = await minifyUnchecked(text, language, comments, classes, part);
-  await verifyMinify(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
+  await verifyMinify(toLf(text), toLf(result), language);
   return result;
 }
 

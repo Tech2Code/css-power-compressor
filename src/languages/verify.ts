@@ -98,7 +98,7 @@ export async function verifyMinify(before: string, after: string, language: Code
 }
 
 type JsParser = 'babel' | 'typescript';
-type Ast = { comments?: { value: string }[]; errors?: { reasonCode?: string }[]; [key: string]: unknown };
+type Ast = { comments?: { type?: string; value: string }[]; errors?: { reasonCode?: string }[]; [key: string]: unknown };
 
 // The parser needs none of Prettier's printing options; the typings demand them all.
 const parseJs = (code: string, parser: JsParser): Promise<Ast> => {
@@ -160,12 +160,12 @@ function strip(node: unknown): unknown {
   return out;
 }
 
-/** The AST without positions and spellings, plus the ordered comment texts (whitespace runs collapsed: Prettier re-indents block comments). */
+/** The AST without positions and spellings, plus the ordered comments: kind (line or block) and text (whitespace runs collapsed: Prettier re-indents block comments). Where a comment sits relative to code is not compared. */
 export async function normalizedAst(code: string, parser: JsParser): Promise<unknown> {
   const ast = await parseJs(code, parser);
   // Babel's recoverable errors (a redeclared `let`) carry positions and a position in the message: compare their kinds.
   const { errors, ...rest } = ast;
-  return { ast: strip(rest), errors: (errors ?? []).map((e) => e.reasonCode), comments: (ast.comments ?? []).map((c) => c.value.trim().replace(/\s+/g, ' ')) };
+  return { ast: strip(rest), errors: (errors ?? []).map((e) => e.reasonCode), comments: (ast.comments ?? []).map((c) => `${c.type}:${c.value.trim().replace(/\s+/g, ' ')}`) };
 }
 
 const changesCode = (language: 'scss' | 'less'): SafetyError => new SafetyError(`the ${LANGUAGES[language].label} formatter would change code, so nothing was changed.`);
@@ -292,10 +292,10 @@ export function restoreJsonNumbers(original: string, formatted: string): string 
 }
 
 /** Throws a SafetyError unless both JSON texts have the same tokens (exact text, numbers included), ignoring trailing commas. */
-export function assertSameJsonTokens(a: string, b: string): void {
+export function assertSameJsonTokens(a: string, b: string, hint = ''): void {
   const x = withoutTrailingCommas(jsonTokens(a));
   const y = withoutTrailingCommas(jsonTokens(b));
-  if (x.length !== y.length || x.some((t, i) => t.text !== y[i].text)) throw new SafetyError('the JSON result does not line up with the original, so nothing was changed. Use Format Document.');
+  if (x.length !== y.length || x.some((t, i) => t.text !== y[i].text)) throw new SafetyError('the JSON result does not line up with the original, so nothing was changed.' + hint);
 }
 
 /** The `#` comments or `!tags` of a YAML text in order (unknown tags are plain strings in the data), from the lexer (it knows block scalars, quoted strings and flow collections). */
@@ -310,9 +310,10 @@ function verifyYaml(before: string, after: string): void {
   // The library's default alias limit stops an alias bomb (nested aliases that expand exponentially) before isDeepStrictEqual walks it.
   const data = (docs: typeof input): unknown[] => {
     try {
-      return docs.map((d) => d.toJS());
+      // mapAsMap: `1:` and `"1":` are different keys, which plain objects would merge.
+      return docs.map((d) => d.toJS({ mapAsMap: true }));
     } catch (error) {
-      if (error instanceof ReferenceError) throw new SafetyError('this YAML expands too many aliases to verify, so nothing was changed.');
+      if (error instanceof ReferenceError) throw new SafetyError(/Excessive alias count/.test(error.message) ? 'this YAML expands too many aliases to verify, so nothing was changed.' : 'this YAML has an alias without a matching anchor, so it cannot be verified and nothing was changed.');
       throw error;
     }
   };

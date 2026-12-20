@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { assertWholeCssStatements, parse, transform } from '../engine';
 import { balanceLines } from '../formatter/scan';
-import { isParseError } from '../errors';
+import { isParseError, redactForLog } from '../errors';
 import { backupEnabled, buildOptions, formatMode, indentationFor, largeFileThresholdBytes, maxFileSizeBytes, presetLevel, previewBeforeApply, type Indentation } from '../config/settings';
 import { languageFor } from '../languages/meta';
 import { embeddedAt, embeddedElementAt, embeddedElementHolding } from '../languages/text';
@@ -200,7 +200,7 @@ export function disposeLog(): void {
  */
 export function reportError(error: unknown, target: Target, language = 'CSS', interactive = true): void {
   const detail = error instanceof Error ? error.message : String(error);
-  log().error(`${language} in ${target.document.uri.path}: ${detail}`);
+  log().error(`${language} in ${target.document.uri.path}: ${redactForLog(detail)}`);
   if (!interactive) {
     vscode.window.setStatusBarMessage('CSS Power Compressor: could not format (see Output › CSS Power Compressor)', 6000);
     return;

@@ -1,7 +1,7 @@
 import assert from 'assert/strict';
 import { LANGUAGES, type CodeLanguage } from '../../src/languages/meta';
 import { formatCode, formatLines, type CodeFormatOptions } from '../../src/languages';
-import { SafetyError, verifyFormat, verifyMinify } from '../../src/languages/verify';
+import { assertSameJsonTokens, SafetyError, verifyFormat, verifyMinify } from '../../src/languages/verify';
 import { fixture } from './helpers';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
@@ -31,6 +31,17 @@ describe('verify', () => {
     it('rejects changed code', async () => {
       await assert.rejects(verifyFormat('a = b + c', 'a = b - c', 'javascript'), SafetyError);
       await assert.rejects(verifyFormat('a = 1 // x', 'a = 1 // y', 'typescript'), SafetyError);
+    });
+    it('rejects the changes the normalizations must not hide', async () => {
+      await assert.rejects(verifyFormat('const a = String.raw`\\n`;', 'const a = String.raw`\n`;', 'javascript'), SafetyError); // raw `\n` vs a real newline
+      await assert.rejects(verifyFormat('x = {1.0: x};', "x = {'1.0': x};", 'javascript'), SafetyError); // key `1.0` is the property "1", not "1.0"
+      await assert.rejects(verifyFormat('x = <a>a  b</a>;', 'x = <a>a b</a>;', 'javascript'), SafetyError); // not whitespace JSX collapses
+      await assert.rejects(verifyFormat('a = 1; // x\nb = 2;', 'a = 1;\nb = 2;', 'javascript'), SafetyError); // dropped comment
+    });
+    it('compares the kind of each comment: a line comment is not a block comment', async () => {
+      await assert.rejects(verifyFormat('a = 1; // a\n', 'a = 1; /* a */\n', 'javascript'), SafetyError);
+      await assert.rejects(verifyFormat('a = 1; /* a */\n', 'a = 1; // a\n', 'typescript'), SafetyError);
+      await verifyFormat('a = 1;   // a\n', 'a = 1; // a\n', 'javascript');
     });
     it('handles hashbang, JSX in .js, decorators, regex vs division', async () => {
       await verifyFormat('#!/usr/bin/env node\nlet x=1', '#!/usr/bin/env node\nlet x = 1;\n', 'javascript');
@@ -98,6 +109,21 @@ describe('verify', () => {
       for (let i = 1; i < 6; i++) bomb += `a${i}: &a${i} [${Array(10).fill(`*a${i - 1}`).join(', ')}]\n`;
       await assert.rejects(verifyFormat(bomb, bomb, 'yaml'), SafetyError);
     });
+    it('YAML keys keep their type: `1:` is not `"1":`', async () => {
+      await assert.rejects(verifyFormat('1: a\n', '"1": a\n', 'yaml'), SafetyError);
+      await verifyFormat('1: a\n', '1:   a\n', 'yaml');
+    });
+    it('YAML says which alias problem it found: too many, or one with no anchor', async () => {
+      let bomb = 'a0: &a0 [x, x, x, x, x, x, x, x, x, x]\n';
+      for (let i = 1; i < 6; i++) bomb += `a${i}: &a${i} [${Array(10).fill(`*a${i - 1}`).join(', ')}]\n`;
+      await assert.rejects(verifyFormat(bomb, bomb, 'yaml'), /too many aliases/);
+      await assert.rejects(verifyFormat('a: &x 1\nb: *x\n', 'a: &x 1\nb: *nope\n', 'yaml'), (e: unknown) => e instanceof SafetyError && /alias without a matching anchor/.test(e.message));
+    });
+    it('the "Use Format Document" hint belongs to Format Selection only', async () => {
+      await assert.rejects(verifyFormat('{"a":1}', '{"a":2}', 'json'), (e: unknown) => e instanceof SafetyError && !/Format Document/.test(e.message));
+      assert.throws(() => assertSameJsonTokens('{"a":1}', '{"a":2}'), (e: unknown) => e instanceof SafetyError && !/Format Document/.test(e.message));
+      assert.throws(() => assertSameJsonTokens('{"a":1}', '{"a":2}', ' Use Format Document.'), /nothing was changed\. Use Format Document\.$/);
+    });
     it('YAML tags are compared: a dropped or changed tag is refused', async () => {
       await verifyFormat('a: !Ref Foo\nb: !GetAtt [X, y]\nc: !Sub z\n', 'a: !Ref Foo\nb: !GetAtt [X, y]\nc: !Sub z\n', 'yaml');
       await assert.rejects(verifyFormat('r: !Ref Foo\n', 'r: Foo\n', 'yaml'), SafetyError);
@@ -120,6 +146,12 @@ describe('verify', () => {
       await assert.rejects(verifyFormat('`a   b`\n', '`a b`\n', 'markdown'), SafetyError);
       await assert.rejects(verifyFormat('ab\n', 'a b\n', 'markdown'), SafetyError);
       await assert.rejects(verifyFormat('[x](http://a)\n', '[x](http://b)\n', 'markdown'), SafetyError);
+    });
+    it('compares front matter, reference definitions, raw HTML and HTML comments strictly', async () => {
+      await assert.rejects(verifyFormat('---\ntitle: a\n---\n\n# x\n', '---\ntitle: b\n---\n\n# x\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('[a]: http://x\n\n[a]\n', '[a]: http://y\n\n[a]\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('<div>x</div>\n', '<div>y</div>\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('<!-- a -->\n\ntext\n', '<!-- b -->\n\ntext\n', 'markdown'), SafetyError);
     });
   });
   describe('HTML and EJS', () => {

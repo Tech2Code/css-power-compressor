@@ -14,6 +14,9 @@ export const LANGUAGES = {
   ejs: { label: 'EJS', parser: null, minify: true },
 } as const;
 
+/** CRLF and lone CR to LF: verification and formatting work in LF so Windows files compare equal. */
+export const toLf = (text: string): string => text.replace(/\r\n?/g, '\n');
+
 export type CodeLanguage = keyof typeof LANGUAGES;
 
 /** VS Code language id → handled language. Any *.ejs file is EJS, whatever language id it was given. */

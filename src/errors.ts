@@ -8,3 +8,6 @@ export class ParseError extends Error {
 
 /** By name, not instanceof: the lazily loaded languages bundle has its own copy of the class. */
 export const isParseError = (error: unknown): error is ParseError => error instanceof Error && error.name === 'ParseError';
+
+/** An error message for the log: text in double quotes may be a piece of the user's file (the HTML minifier quotes the markup it choked on), so it is replaced. Greedy per line: the quoted markup can hold quotes itself. */
+export const redactForLog = (message: string): string => message.replace(/"[^\n]*"/g, '"…"');
