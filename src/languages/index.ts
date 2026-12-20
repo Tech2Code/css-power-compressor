@@ -110,7 +110,7 @@ export async function formatCode(text: string, language: CodeLanguage, options: 
   let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
   if (language === 'scss' || language === 'less') result = restoreCssTokens(text.replace(/\r\n?/g, '\n'), result, language); // Prettier prints LF
   if (language === 'json' || language === 'jsonc') result = restoreJsonNumbers(text.replace(/\r\n?/g, '\n'), result);
-  await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
+  await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language, options.joinPreformattedLines);
   return result;
 }
 
@@ -210,7 +210,7 @@ export async function formatLines(text: string, language: CodeLanguage, options:
   if (edit) {
     const lines = text.split('\n');
     const rebuilt = [...lines.slice(0, edit.from), edit.text, ...lines.slice(edit.to + 1)].join('\n');
-    await verifyFormat(text.replace(/\r\n?/g, '\n'), rebuilt.replace(/\r\n?/g, '\n'), language);
+    await verifyFormat(text.replace(/\r\n?/g, '\n'), rebuilt.replace(/\r\n?/g, '\n'), language, options.joinPreformattedLines);
   }
   return edit;
 }

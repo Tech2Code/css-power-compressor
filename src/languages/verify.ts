@@ -8,8 +8,9 @@ import { CST, Lexer, parseAllDocuments } from 'yaml';
 import * as babel from 'prettier/plugins/babel';
 import * as markdown from 'prettier/plugins/markdown';
 import * as typescript from 'prettier/plugins/typescript';
-import { lineCommentAt, opaqueEnd } from '../formatter/scan';
+import { layoutTokens, lineCommentAt, opaqueEnd } from '../formatter/scan';
 import { LANGUAGES, type CodeLanguage } from './meta';
+import { markupSignature } from './text';
 
 export class SafetyError extends Error {
   constructor(reason: string) {
@@ -18,8 +19,8 @@ export class SafetyError extends Error {
   }
 }
 
-/** Throws a SafetyError when `after` is not `before` formatted. */
-export async function verifyFormat(before: string, after: string, language: CodeLanguage): Promise<void> {
+/** Throws a SafetyError when `after` is not `before` formatted. `joinPre`: HTML/EJS <pre> and <textarea> lines were joined on request. */
+export async function verifyFormat(before: string, after: string, language: CodeLanguage, joinPre = false): Promise<void> {
   switch (language) {
     case 'scss':
     case 'less':
@@ -51,7 +52,8 @@ export async function verifyFormat(before: string, after: string, language: Code
       return;
     case 'html':
     case 'ejs':
-      return; // verified in Task 8
+      await verifyMarkupFormat(before, after, language, joinPre);
+      return;
     default: {
       const unhandled: never = language;
       throw new Error(`No format check for ${String(unhandled)}`);
@@ -76,12 +78,17 @@ export async function verifyMinify(before: string, after: string, language: Code
     case 'jsonc':
       assertSameJsonTokens(before, after); // minifying only removes whitespace
       return;
+    case 'html':
+    case 'ejs':
+      // Names only: attributes lose quotes and values, comments may go, inline CSS and JS are checked by their own minifiers.
+      if (!isDeepStrictEqual(markupSignature(before, language === 'ejs', false), markupSignature(after, language === 'ejs', false))) {
+        throw new SafetyError(`the ${LANGUAGES[language].label} minifier would add, drop or reorder a tag, so nothing was changed.`);
+      }
+      return;
     case 'scss':
     case 'less':
     case 'yaml':
     case 'markdown':
-    case 'html':
-    case 'ejs':
       return; // verified in Tasks 4–8
     default: {
       const unhandled: never = language;
@@ -335,4 +342,47 @@ async function verifyMarkdown(before: string, after: string): Promise<void> {
     throw new SafetyError('the Markdown result does not parse like the original, so nothing was changed.');
   });
   if (!isDeepStrictEqual(a, b)) throw new SafetyError('the Markdown formatter would change the document, so nothing was changed.');
+}
+
+/**
+ * The markup must keep its elements in order, with the same attributes, comments, EJS tags and text
+ * (whitespace aside). js-beautify re-indents <script> and <style> bodies, so those are compared as code:
+ * CSS by its layout tokens, JavaScript by syntax tree, JSON by tokens; other script types (templates)
+ * may only gain or lose whitespace at both ends, which js-beautify re-indents.
+ */
+async function verifyMarkupFormat(before: string, after: string, language: 'html' | 'ejs', joinPre: boolean): Promise<void> {
+  const a = markupSignature(before, language === 'ejs', true, joinPre);
+  const b = markupSignature(after, language === 'ejs', true, joinPre);
+  const changed = new SafetyError(`the ${LANGUAGES[language].label} formatter would change elements, attributes or text, so nothing was changed.`);
+  if (a.length !== b.length) throw changed;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    // A raw element is `<open>`, body, `/name`; earlier entries already matched, the end tag is checked next.
+    const name = /^<(script|style)\b/i.exec(a[i - 1] ?? '')?.[1].toLowerCase();
+    if (!name || a[i + 1] !== `/${name}` || !(await sameEmbeddedCode(a[i], b[i], name === 'style' ? 'css' : scriptKind(a[i - 1])))) throw changed;
+  }
+}
+
+function scriptKind(open: string): 'js' | 'json' | 'other' {
+  const type = /\stype=["']?([^"'\s>]*)/i.exec(open)?.[1].toLowerCase() ?? '';
+  if (['', 'text/javascript', 'application/javascript', 'module'].includes(type)) return 'js';
+  return type.endsWith('json') || type === 'importmap' ? 'json' : 'other';
+}
+
+async function sameEmbeddedCode(a: string, b: string, kind: 'css' | 'js' | 'json' | 'other'): Promise<boolean> {
+  switch (kind) {
+    case 'css':
+      return isDeepStrictEqual(layoutTokens(a), layoutTokens(b));
+    case 'js':
+      try {
+        return isDeepStrictEqual(await normalizedAst(a, 'babel'), await normalizedAst(b, 'babel'));
+      } catch {
+        return false; // a script that does not parse can only be kept exactly as written
+      }
+    case 'json':
+      return isDeepStrictEqual(jsonTokens(a).map((t) => t.text), jsonTokens(b).map((t) => t.text));
+    case 'other':
+      // shortcut: a template's leading and trailing whitespace is not checked; compare it exactly if a template type ever needs it.
+      return a.replace(/^[ \t\n\f\r]+|[ \t\n\f\r]+$/g, '') === b.replace(/^[ \t\n\f\r]+|[ \t\n\f\r]+$/g, ''); // HTML whitespace: a non-breaking space is text
+  }
 }

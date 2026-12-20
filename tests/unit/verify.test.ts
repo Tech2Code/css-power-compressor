@@ -2,6 +2,7 @@ import assert from 'assert/strict';
 import { LANGUAGES, type CodeLanguage } from '../../src/languages/meta';
 import { formatCode, formatLines, type CodeFormatOptions } from '../../src/languages';
 import { SafetyError, verifyFormat, verifyMinify } from '../../src/languages/verify';
+import { fixture } from './helpers';
 
 const opts: CodeFormatOptions = { tabWidth: 2, useTabs: false };
 
@@ -119,6 +120,52 @@ describe('verify', () => {
       await assert.rejects(verifyFormat('`a   b`\n', '`a b`\n', 'markdown'), SafetyError);
       await assert.rejects(verifyFormat('ab\n', 'a b\n', 'markdown'), SafetyError);
       await assert.rejects(verifyFormat('[x](http://a)\n', '[x](http://b)\n', 'markdown'), SafetyError);
+    });
+  });
+  describe('HTML and EJS', () => {
+    it('format: swapped sibling elements are refused (a sorted tag list would accept them)', async () => {
+      await assert.rejects(verifyFormat('<ul><li>a</li><b>x</b></ul>', '<ul>\n  <b>x</b>\n  <li>a</li>\n</ul>\n', 'html'), SafetyError);
+    });
+    it('format: a changed attribute value, text or comment is refused', async () => {
+      await assert.rejects(verifyFormat('<a href="/a" class="x  y">t</a>', '<a href="/b" class="x  y">t</a>', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<a href="/a" class="x  y">t</a>', '<a href="/a" class="x y">t</a>', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<p>a b</p>', '<p>ab</p>', 'html'), SafetyError);
+      // A non-breaking space is text, not whitespace HTML collapses.
+      await assert.rejects(verifyFormat('<p>a\u00A0\u00A0b</p>', '<p>a b</p>', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<p class="a">x</p>', '<p\u00A0class="a">x</p>', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<p>a<!-- c --></p>', '<p>a</p>', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<% if (a) { %><p>x</p><% } %>', '<% if (b) { %><p>x</p><% } %>', 'ejs'), SafetyError);
+    });
+    it('format: whitespace between attributes and in text is layout', async () => {
+      await verifyFormat('<div><a  href = "/a"\n   id=x >one\n two</a><br/></div>', '<div>\n  <a href="/a" id=x>one two</a><br />\n</div>\n', 'html');
+    });
+    it('format: <pre> and <textarea> keep their text exactly, unless joining them was asked for', async () => {
+      await assert.rejects(verifyFormat('<pre>a\n  b</pre>', '<pre>a b</pre>', 'html'), SafetyError);
+      await verifyFormat('<pre>a\n  b</pre>', '<pre>a b</pre>', 'html', true);
+    });
+    it('format: re-indented <script> and <style> pass, changed code in them does not', async () => {
+      await verifyFormat('<style>.a{color:red}</style><script>var a=1</script>', '<style>\n  .a {\n    color: red\n  }\n</style>\n<script>\n  var a = 1\n</script>\n', 'html');
+      await assert.rejects(verifyFormat('<style>.a .b{color:red}</style>', '<style>\n  .a.b {\n    color: red\n  }\n</style>\n', 'html'), SafetyError);
+      await assert.rejects(verifyFormat('<script>var a=1</script>', '<script>\n  var a = 2\n</script>\n', 'html'), SafetyError);
+    });
+    it('format: js-beautify output for the markup fixtures passes', async () => {
+      for (const [name, language] of [['site.html', 'html'], ['tricky.html', 'html'], ['page.ejs', 'ejs']] as const) {
+        for (const joinPreformattedLines of [false, true]) await formatCode(fixture(`markup/${name}`), language, { ...opts, joinPreformattedLines });
+      }
+    });
+    it('a non-JavaScript <script> body is text, not tags', async () => {
+      const json = '<script type="application/ld+json">{"a":"<b>"}</script>';
+      await verifyFormat(json, '<script type="application/ld+json">\n  {\n    "a": "<b>"\n  }\n</script>\n', 'html');
+      await assert.rejects(verifyFormat(json, '<script type="application/ld+json">{"a":"< b >"}</script>', 'html'), SafetyError);
+      const template = '<script type="text/template"><li><%= x %></li></script><p>y</p>';
+      await verifyFormat(template, '<script type="text/template">\n  <li><%= x %></li></script>\n<p>y</p>\n', 'html');
+      await assert.rejects(verifyFormat(template, '<script type="text/template"><li><%= x %></script><p>y</p>', 'html'), SafetyError);
+    });
+    it('minify: attributes may be respelled, but reordered or dropped tags are refused', async () => {
+      await verifyMinify('<input checked="checked" class="a">\n<p>x</p>', '<input checked class=a> <p>x</p>', 'html');
+      await assert.rejects(verifyMinify('<b>x</b><i>y</i>', '<i>y</i><b>x</b>', 'html'), SafetyError);
+      await assert.rejects(verifyMinify('<div><p>x</p></div>', '<div>x</div>', 'html'), SafetyError);
+      await assert.rejects(verifyMinify('<% if (a) { %><p>x</p><% } %>', '<% if(a){ %><p>x</p><% } %>', 'ejs'), SafetyError);
     });
   });
 });

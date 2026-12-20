@@ -293,3 +293,41 @@ export function tagSignature(html: string, ejs: boolean): string {
     .sort()
     .join(' ');
 }
+
+/** A raw element's start tag, body and end tag. */
+const RAW_PARTS = new RegExp(String.raw`^(<[^\s/>]+(?:${EJS_TAG}|"[^"]*"|'[^']*'|[^'">])*>)([\s\S]*)(<\/[^>]*>)$`);
+
+/** HTML's whitespace: unlike `\s`, not a non-breaking space, which the page shows. */
+const HTML_WS = /[ \t\n\f\r]+/g;
+
+/** A tag with whitespace outside quoted values and EJS tags collapsed: only that whitespace is layout. */
+const normalizedTag = (tag: string): string =>
+  tag
+    .split(new RegExp(`(${EJS_TAG}|"[^"]*"|'[^']*')`))
+    .map((part, i) => (i % 2 ? part : part.replace(HTML_WS, ' ').replace(/ ?= ?/g, '=').replace(/ ?(\/?>)$/, '$1')))
+    .join('');
+
+/**
+ * The markup in order, for checking that formatting or minifying kept it: tag names (`/` for end tags)
+ * and EJS tags verbatim, plus, `withAttributes`, each tag with its attributes, comments, the bodies
+ * of <script>, <style>, <pre> and <textarea> as written (`joinPre`: <pre> and <textarea> with their
+ * whitespace collapsed) and text runs with whitespace collapsed. A <script> body is never read as
+ * tags, whatever its type (`application/ld+json`, `text/template`).
+ */
+export function markupSignature(html: string, ejs: boolean, withAttributes: boolean, joinPre = false): string[] {
+  const collapse = (text: string): string => text.replace(HTML_WS, ' ').replace(/^ | $/g, '');
+  const out: string[] = [];
+  for (const token of tokenize(html, ejs)) {
+    if (token.kind === 'ejs') out.push(token.text);
+    else if (token.kind === 'tag') out.push(withAttributes ? normalizedTag(token.text) : (token.text.startsWith('</') ? '/' : '') + tagName(token.text));
+    else if (token.kind === 'raw') {
+      const [, open, body] = RAW_PARTS.exec(token.text) ?? ['', token.text, ''];
+      const name = tagName(open);
+      if (!withAttributes) out.push(name, '/' + name);
+      else out.push(normalizedTag(open), joinPre && (name === 'pre' || name === 'textarea') ? collapse(body) : body, '/' + name);
+    } else if (!withAttributes) continue;
+    else if (token.kind === 'comment') out.push(token.text);
+    else if (collapse(token.text)) out.push(collapse(token.text));
+  }
+  return out;
+}
