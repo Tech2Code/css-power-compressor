@@ -305,6 +305,26 @@ describe('integration', () => {
       assert.equal(editor.document.getText(), '.a { x: 1; }\n.b { y: 2; }\n');
       await vscode.workspace.getConfiguration('', { languageId: 'css' }).update('editor.defaultFormatter', undefined, vscode.ConfigurationTarget.Global, true);
     });
+
+    it('Format Document on a broken file shows no error notification and changes nothing', async () => {
+      await vscode.workspace.getConfiguration('', { languageId: 'css' }).update('editor.defaultFormatter', ID, vscode.ConfigurationTarget.Global, true);
+      const window = vscode.window as unknown as Record<string, unknown>;
+      const original = window.showErrorMessage;
+      let calls = 0;
+      window.showErrorMessage = () => {
+        calls++;
+        return Promise.resolve(undefined);
+      };
+      try {
+        const editor = await open('.a{color:red');
+        await vscode.commands.executeCommand('editor.action.formatDocument');
+        assert.equal(calls, 0, 'format-on-save style errors must not pop up');
+        assert.equal(editor.document.getText(), '.a{color:red');
+      } finally {
+        window.showErrorMessage = original;
+        await vscode.workspace.getConfiguration('', { languageId: 'css' }).update('editor.defaultFormatter', undefined, vscode.ConfigurationTarget.Global, true);
+      }
+    });
   });
 
   describe('preview panel', () => {

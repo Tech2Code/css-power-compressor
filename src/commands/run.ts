@@ -147,7 +147,7 @@ export async function cssFormatEdits(document: vscode.TextDocument, range: vscod
     const result = await transform(original, buildOptions(preset, document, { tabSize: options.tabSize, insertSpaces: options.insertSpaces }));
     return [vscode.TextEdit.replace(target.range, adaptOutput(result.output, target, original))];
   } catch (error) {
-    reportError(error, target);
+    reportError(error, target, 'CSS', false);
     return [];
   }
 }
@@ -186,8 +186,25 @@ export function describeSavings(r: Pick<TransformResult, 'originalBytes' | 'outp
   return `${formatBytes(r.originalBytes)} → ${formatBytes(r.outputBytes)} (${saved >= 0 ? '−' : '+'}${Math.abs(pct).toFixed(1)}%)`;
 }
 
-/** Shows a parse or engine error. The document is never modified when this runs. */
-export function reportError(error: unknown, target: Target, language = 'CSS'): void {
+let channel: vscode.LogOutputChannel | undefined;
+/** Output › CSS Power Compressor. Created on first use; never receives file contents. */
+export const log = (): vscode.LogOutputChannel => (channel ??= vscode.window.createOutputChannel('CSS Power Compressor', { log: true }));
+export function disposeLog(): void {
+  channel?.dispose();
+  channel = undefined;
+}
+
+/**
+ * Shows a parse or engine error. The document is never modified when this runs. `interactive: false`
+ * (Format Document providers, so also format-on-save) logs it and shows a status-bar note instead of a pop-up.
+ */
+export function reportError(error: unknown, target: Target, language = 'CSS', interactive = true): void {
+  const detail = error instanceof Error ? error.message : String(error);
+  log().error(`${language} in ${target.document.uri.path}: ${detail}`);
+  if (!interactive) {
+    vscode.window.setStatusBarMessage('CSS Power Compressor: could not format (see Output › CSS Power Compressor)', 6000);
+    return;
+  }
   if (isParseError(error) && error.line !== undefined) {
     const line = target.range.start.line + error.line - 1;
     const column = (error.line === 1 ? target.range.start.character : 0) + (error.column ?? 1) - 1;
@@ -201,8 +218,7 @@ export function reportError(error: unknown, target: Target, language = 'CSS'): v
       });
     return;
   }
-  const message = error instanceof Error ? error.message : String(error);
-  void vscode.window.showErrorMessage(`CSS Power Compressor: ${message} Your file was left unchanged.`);
+  void vscode.window.showErrorMessage(`CSS Power Compressor: ${detail} Your file was left unchanged.`);
 }
 
 /** Runs the engine; for large inputs shows a cancellable notification. Returns undefined when cancelled. */

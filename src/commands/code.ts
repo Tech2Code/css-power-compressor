@@ -374,7 +374,7 @@ export function registerCodeFormatting(context: vscode.ExtensionContext): void {
           const edit = await selectionEdit(document, range, language, (await makeJob(document, language, 'format', { tabSize: options.tabSize, insertSpaces: options.insertSpaces })).format);
           return edit ? [vscode.TextEdit.replace(edit.target.range, edit.text)] : [];
         } catch (error) {
-          reportError(error, wholeFile(document), LANGUAGES[language].label);
+          reportError(error, wholeFile(document), LANGUAGES[language].label, false);
           return [];
         }
       },
@@ -391,7 +391,7 @@ export function registerCodeFormatting(context: vscode.ExtensionContext): void {
           const text = adaptOutput(output, target, original);
           return text === original ? [] : [vscode.TextEdit.replace(target.range, text)];
         } catch (error) {
-          reportError(error, target, LANGUAGES[language].label);
+          reportError(error, target, LANGUAGES[language].label, false);
           return [];
         }
       },

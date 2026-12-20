@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { activeCodeEditor, registerCodeFormatting, runCode, setLanguagesScript, showCodeMenu } from './commands/code';
-import { activeCssEditor, cssFormatEdits, embeddedIn, executePreset, selectionLanguage, setWorkerScript, type Target } from './commands/run';
+import { activeCssEditor, cssFormatEdits, disposeLog, embeddedIn, executePreset, selectionLanguage, setWorkerScript, type Target } from './commands/run';
 import {
   customPresets, defaultPreset, findPreset, formatMode, optimizationLevel, restoreDefaults, saveCustomPresets, showReleaseNotes,
 } from './config/settings';
@@ -263,4 +263,5 @@ function showWelcomeOrReleaseNotes(context: vscode.ExtensionContext): void {
 
 export function deactivate(): void {
   PreviewPanel.current?.dispose();
+  disposeLog();
 }
