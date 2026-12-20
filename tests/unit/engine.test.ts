@@ -1,5 +1,5 @@
 import assert from 'assert/strict';
-import { ParseError, assertWholeCssStatements, transform } from '../../src/engine';
+import { ParseError, assertSameLayoutTokens, assertWholeCssStatements, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
 import { BUILT_IN_PRESETS, CUSTOM_FORMAT, parseCustomPreset } from '../../src/presets';
 import { run } from './helpers';
@@ -106,5 +106,10 @@ describe('engine', () => {
     const ok = parseCustomPreset({ name: 'Mine', mode: 'minify', level: 'standard', overrides: { colorNames: false, bogus: true, calc: 'yes' } });
     assert.deepEqual(ok?.overrides, { colorNames: false });
     assert.equal(ok?.id, 'user:Mine');
+  });
+
+  it('refuses a format that changed more than whitespace', () => {
+    assert.throws(() => assertSameLayoutTokens('a{x:1;y:2}', 'a{x:1}'), /Safety check failed/);
+    assert.doesNotThrow(() => assertSameLayoutTokens('a{x:1;y:2}', 'a {\n  x: 1;\n  y: 2\n}'));
   });
 });

@@ -1,5 +1,5 @@
 import assert from 'assert/strict';
-import { collapseWhitespace, opaqueEnd, spaceCombinators, splitTopLevel } from '../../src/formatter/scan';
+import { collapseWhitespace, layoutTokens, opaqueEnd, spaceCombinators, splitTopLevel } from '../../src/formatter/scan';
 
 describe('scan helpers', () => {
   it('collapses whitespace but not inside strings or comments', () => {
@@ -31,5 +31,29 @@ describe('scan helpers', () => {
     assert.equal(spaceCombinators('> .child', false), '>.child');
     assert.equal(spaceCombinators('>.child', true), '> .child');
     assert.equal(spaceCombinators('a>>>b', true), 'a >>> b');
+  });
+
+  describe('layoutTokens', () => {
+    it('ignores whitespace and the last semicolon around punctuation', () => {
+      assert.deepEqual(layoutTokens('.a  >  .b{color:red;}'), layoutTokens('.a>.b {\n  color: red\n}'));
+    });
+
+    it('keeps whitespace between two words significant', () => {
+      assert.notDeepEqual(layoutTokens('.a .b{}'), layoutTokens('.a.b{}'));
+    });
+
+    it('keeps strings and hex escapes as single tokens', () => {
+      assert.ok(layoutTokens('a{content:"x  y"}').includes('"x  y"'));
+      assert.ok(layoutTokens('.\\31 23{}').includes('\\31 '));
+    });
+
+    it('normalizes comment padding', () => {
+      assert.deepEqual(layoutTokens('/*x*/a{}'), layoutTokens('/* x */a{}'));
+      assert.deepEqual(layoutTokens('/*!x*/a{}'), layoutTokens('/*! x */a{}'));
+    });
+
+    it('notices a dropped declaration', () => {
+      assert.notDeepEqual(layoutTokens('a{x:1;y:2}'), layoutTokens('a{x:1}'));
+    });
   });
 });

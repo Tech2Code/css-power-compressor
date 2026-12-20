@@ -47,6 +47,46 @@ export function collapseWhitespace(s: string): string {
   return out.trim();
 }
 
+const LAYOUT_PUNCT = '{}();:,>+~!';
+
+/**
+ * Tokens of CSS with layout ignored: whitespace counts only between two non-punctuation tokens
+ * (`.a .b`), and a `;` before `}` or at the end is dropped. Comment padding is normalized.
+ * A format-only run must leave this list unchanged. Misses a bug that only alters whitespace next to punctuation.
+ */
+export function layoutTokens(css: string): string[] {
+  const out: string[] = [];
+  let space = false;
+  const push = (t: string): void => {
+    const prev = out[out.length - 1];
+    const neutral = (x: string): boolean => LAYOUT_PUNCT.includes(x) || x.startsWith('/*'); // whitespace beside a comment is layout
+    if (space && prev !== undefined && !neutral(prev) && !neutral(t)) out.push(' ');
+    space = false;
+    out.push(t);
+  };
+  let i = css.charCodeAt(0) === 0xfeff ? 1 : 0; // a BOM is not a token
+  while (i < css.length) {
+    if (WS.test(css[i])) { space = true; i++; continue; }
+    const end = opaqueEnd(css, i);
+    if (end >= 0) {
+      let t = css.slice(i, end);
+      if (t.startsWith('/*')) {
+        const inner = t.slice(2, t.endsWith('*/') && t.length >= 4 ? -2 : undefined);
+        t = inner.startsWith('!') ? `/*!${inner.slice(1).trim()}*/` : `/*${inner.trim()}*/`;
+      }
+      push(t);
+      i = end;
+      continue;
+    }
+    if (LAYOUT_PUNCT.includes(css[i])) { push(css[i++]); continue; }
+    let j = i;
+    while (j < css.length && !WS.test(css[j]) && !LAYOUT_PUNCT.includes(css[j]) && opaqueEnd(css, j) < 0) j++;
+    push(css.slice(i, j));
+    i = j;
+  }
+  return out.filter((t, k) => !(t === ';' && (k === out.length - 1 || out[k + 1] === '}')));
+}
+
 /** Splits on `sep` at nesting depth 0 (outside (), [], {} and opaque tokens). Parts are not trimmed. */
 export function splitTopLevel(s: string, sep: string): string[] {
   const parts: string[] = [];

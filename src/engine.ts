@@ -1,6 +1,7 @@
 import postcss, { CssSyntaxError, type Root } from 'postcss';
 import { optimize, resolveToggles } from './compressor/optimizer';
 import { print } from './formatter/printer';
+import { layoutTokens } from './formatter/scan';
 import { ParseError } from './errors';
 import type { CommentMode, TransformOptions, TransformResult } from './types';
 
@@ -77,6 +78,15 @@ export function keepComment(text: string, mode: CommentMode, patterns: readonly 
   return text.startsWith('!') || /@(license|preserve)\b/i.test(text) || patterns.some((r) => r.test(text));
 }
 
+/** A format-only run may change whitespace and optional `;` only; anything else is a printer bug. */
+export function assertSameLayoutTokens(before: string, after: string): void {
+  const a = layoutTokens(before);
+  const b = layoutTokens(after);
+  if (a.length !== b.length || a.some((t, i) => t !== b[i])) {
+    throw new Error('Safety check failed: formatting would change more than whitespace, so nothing was changed.');
+  }
+}
+
 const bytes = (s: string): number => Buffer.byteLength(s, 'utf8');
 
 /**
@@ -106,7 +116,9 @@ export async function transform(css: string, opts: TransformOptions): Promise<Tr
   }
   const browserslist = opts.browserslist ? { query: opts.browserslist } : opts.from ? { path: opts.from } : {};
   const optimized = await optimize(root, resolveToggles(opts.level, opts.overrides), browserslist);
+  const before = opts.level === 'none' ? optimized.toString() : '';
   const output = print(optimized, opts.layout, opts.comments === 'preserveAll');
+  if (opts.level === 'none') assertSameLayoutTokens(before, output);
   try {
     postcss.parse(output);
   } catch (error) {

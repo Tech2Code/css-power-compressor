@@ -124,6 +124,10 @@ Example: tabs, no optional spaces, inline declarations, no blank lines, no trail
 - Comments. A comment written on the same line as a declaration stays on that line. A comment written on the same line after a whole rule moves to its own line, because it usually introduces what follows.
 - Line endings: the document's LF or CRLF is used.
 
+## Custom properties and whitespace
+
+Formatting collapses the whitespace inside a custom property's value: `--x:   2px    3px` becomes `--x: 2px 3px`. A script that reads it with `getPropertyValue()` sees the new text. Strings and comments inside the value are kept as written.
+
 ## Selections
 
 With a non-empty selection, only the selection is formatted. If the selection starts in a line's leading whitespace, the result is re-indented to that line's indentation, so you can format the rules inside one `@media` block. Declarations alone (`color: red; top: 0`) can be formatted too; they always keep their semicolons. A selection that is not complete CSS, such as half a rule, is rejected and left unchanged.

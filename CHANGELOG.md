@@ -4,6 +4,10 @@ All notable changes to this extension are documented here. The format follows [K
 
 ## Unreleased
 
+### Added
+
+- **CSS formatting is now verified.** After a format-only run (no optimization) the extension checks that the printer changed only whitespace and optional semicolons. If anything else differs, the file is left unchanged.
+
 ### Changed
 
 - **Format presets never remove comments.** Format, Standard Readable CSS, One Rule Per Line, Structured Media Query and Custom Formatting used to drop comments when `comments.mode` was `preserveImportant` or `removeAll`. They now always keep every comment. To remove comments, use a compress preset or the preview panel's Comments control. "Preserve Everything" is now the same as "Readable" (its id is unchanged).
