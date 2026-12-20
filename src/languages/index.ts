@@ -142,7 +142,10 @@ async function prettierFixedPoint(text: string, options: Parameters<typeof prett
   return previous;
 }
 
-export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
+export async function formatCode(source: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
+  // Work in LF, as Prettier does: js-beautify takes its EOL from the first line break it sees (one in
+  // a <pre> of minified CRLF markup), so CRLF input gave CRLF output once and LF the next time.
+  const text = source.replace(/\r\n?/g, '\n');
   const { parser } = LANGUAGES[language];
   let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
   if (language === 'scss' || language === 'less') result = restoreCssTokens(text.replace(/\r\n?/g, '\n'), result, language); // Prettier prints LF

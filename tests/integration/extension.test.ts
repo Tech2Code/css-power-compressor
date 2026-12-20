@@ -109,7 +109,9 @@ describe('integration', () => {
       const normalize = (key: string): string => key.toLowerCase().split(' ').map((chord) => chord.split('+').sort().join('+')).join(' ');
       // The file also lists this extension's own keybindings; those are not collisions.
       const defaults = new Set([...text.matchAll(/"key":\s*"([^"]+)",\s*"command":\s*"([^"]+)"/g)].filter((m) => !m[2].startsWith('cssPowerCompressor.')).map((m) => normalize(m[1])));
-      assert.ok(defaults.has(normalize('shift+alt+c')), 'the check sees VS Code\'s own Shift+Alt+C (Copy Path)');
+      // Copy Path has a different default key per platform.
+      const copyPath = process.platform === 'win32' ? 'shift+alt+c' : process.platform === 'darwin' ? 'alt+cmd+c' : 'ctrl+shift+alt+c';
+      assert.ok(defaults.has(normalize(copyPath)), `the check sees VS Code's own ${copyPath} (Copy Path)`);
       for (const kb of pkg().contributes.keybindings as { key: string }[]) assert.ok(!defaults.has(normalize(kb.key)), `${kb.key} is a default keybinding`);
     });
   });

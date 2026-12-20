@@ -481,6 +481,18 @@ describe('languages', () => {
       assert.equal(await formatCode(once, 'javascript', options), once);
     });
   });
+  describe('CRLF input', () => {
+    for (const language of ['html', 'ejs'] as const) {
+      it(`${language}: formatting CRLF text is idempotent and prints LF`, async () => {
+        // Minified CRLF markup: its only line break is inside <pre>, and js-beautify took its EOL from it.
+        const crlf = '<div> <pre>x\r\n  y</pre> </div> ';
+        const once = await formatCode(crlf, language, opts);
+        assert.ok(!once.includes('\r'), JSON.stringify(once));
+        assert.equal(await formatCode(once, language, opts), once);
+      });
+    }
+  });
+
   describe('final review fixes', () => {
     it('Markdown fences and CSS-in-JS templates are kept as written, not re-formatted by Prettier', async () => {
       const md = '# T\n\n```js\nx\n```\n\n```css\n.a{color:red}\n```\n';
