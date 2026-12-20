@@ -2,7 +2,7 @@
   "name": "css-power-compressor",
   "displayName": "CSS Power Compressor",
   "description": "Format and minify CSS, SCSS, Less, JavaScript, TypeScript, JSX, JSON, YAML, Markdown, HTML and EJS. CSS gets five layouts (one-rule-per-line, structured media queries), presets and a size preview; EJS tags stay safe.",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "publisher": "csspowertools",
   "license": "MIT",
   "repository": {
