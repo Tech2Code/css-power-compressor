@@ -32,6 +32,9 @@ src/
 │   ├── index.ts         formatCode() (Prettier standalone + plugins; js-beautify for HTML/EJS),
 │                        minifyCode() (terser, html-minifier-terser, own JSON). Bundled as
 │                        dist/languages/index.js.
+│   ├── verify.ts        verifyFormat()/verifyMinify(): the per-language safety checks (SCSS/Less and
+│                        JSON spelling restore, JS/TS AST, YAML data/tags/comments, Markdown tree,
+│                        HTML/EJS ordered structure). A failure throws SafetyError.
 │   └── ejs.ts           EJS tag scanner, same-tags and same-end-tags checks, setting aside
 │                        <script>/<style> elements that contain EJS.
 ├── commands/code.ts     Non-CSS commands: lazy load of the languages bundle, Prettier options

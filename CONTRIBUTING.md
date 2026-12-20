@@ -19,6 +19,7 @@ To try the extension, open the folder in VS Code and press `F5` (Run Extension).
 | `npm run bundle` | Bundles the extension with esbuild into `dist/extension.js` (what ships). |
 | `npm run lint` | Runs ESLint on `src`, `tests` and `media/panel.js`. |
 | `npm run test:unit` | Runs the engine unit tests: scanner, printer, optimizer, engine, compatibility. |
+| `npm run test:corpus` | Runs format and minify for every language on large, tiny, empty, CRLF, Unicode, minified and malformed inputs; checks idempotency and that nothing valid is refused. |
 | `npm run test:browser` | Compares computed styles and pixels in headless Edge or Chrome (set `BROWSER_PATH` to use another browser). |
 | `npm run test:integration` | Runs the extension inside a downloaded VS Code. Set `VSCODE_VERSION` to pick a build, or `EXTENSION_PATH` to test an unpacked VSIX. |
 | `npm run perf` | Times and measures memory on generated stylesheets of increasing size. |
@@ -57,5 +58,5 @@ docs/                   user and contributor documentation
 - **Every bug fix ships with a regression test** that fails without the fix.
 - Formatting must never change meaning. Optimizations that can change rendering are allowed only at the Aggressive level and must be documented as risky.
 - The extension must work offline. Do not add network calls, telemetry, or code that loads files from the workspace.
-- Before opening a pull request, run `npm run compile`, `npm run lint`, `npm run test:unit`, `npm run bundle` and `npm run test:integration`. Run `npm run test:browser` when an optimization changes.
+- Before opening a pull request, run `npm run compile`, `npm run lint`, `npm run test:unit`, `npm run test:corpus`, `npm run bundle` and `npm run test:integration` (CI runs the same on Linux and Windows). Run `npm run test:browser` when an optimization changes.
 - Update `CHANGELOG.md` under an *Unreleased* heading.

@@ -23,11 +23,11 @@ Details: [COMPRESSION-GUIDE.md](COMPRESSION-GUIDE.md).
 
 ## Comments
 
-Three modes: preserve all, keep only important or license comments plus your regex patterns, or remove all. Comments between selectors, inside rules, inside at-rules and on the same line as a declaration are kept in place.
+Three modes: preserve all, keep only important or license comments plus your regex patterns, or remove all. They apply to compression and minify; the built-in format-only presets (Readable, One Rule Per Line, Structured, Custom Formatting) always keep every comment. Comments between selectors, inside rules, inside at-rules and on the same line as a declaration are kept in place.
 
 ## Presets
 
-Ten built-in presets, Production CSS first: Production CSS, Minimal, Standard, Maximum Safe, Aggressive, Standard Readable CSS, One Rule Per Line, Structured Media Query, Preserve Everything, and Custom. In the action menu each one shows a sample of its output. Preserve Everything is left out of the menu (it matches Readable unless comments are being removed); it is still in the panel and the `defaultPreset` setting. You can also save your own presets from the panel, then rename, duplicate, delete (with Undo) or apply them with **Manage Custom Presets…**.
+Ten built-in presets, Production CSS first: Production CSS, Minimal, Standard, Maximum Safe, Aggressive, Standard Readable CSS, One Rule Per Line, Structured Media Query, Preserve Everything, and Custom. In the action menu each one shows a sample of its output. Preserve Everything is left out of the menu (since 2.1.0 every format-only preset keeps all comments, so it is the same as Readable); it is still in the panel and the `defaultPreset` setting. You can also save your own presets from the panel, then rename, duplicate, delete (with Undo) or apply them with **Manage Custom Presets…**.
 
 ## Other languages
 
@@ -60,6 +60,9 @@ Ten built-in presets, Production CSS first: Production CSS, Minimal, Standard, M
 - Works on unsaved changes and on untitled documents.
 - If the document changes while processing, nothing is applied.
 - The output is parsed again before it is applied.
+- Every format and minify is checked against the original before it is applied, in every language: CSS formatting may change only whitespace; SCSS, Less and JSON keep their original value spelling; JavaScript and TypeScript must have the same syntax tree and comments; YAML the same data, tags and comments; Markdown the same document tree; HTML and EJS the same elements, attributes and text in the same order. If a check fails, the file is left unchanged and the message starts with "Safety check failed".
+- Formatting is idempotent: formatting a formatted file changes nothing.
+- Format-on-save errors go to the status bar and **Output › CSS Power Compressor** instead of a pop-up.
 - Before an optimization, the previous content is backed up (newest 20 kept; **Open Backup…**).
 - Selections keep their indentation, and LF/CRLF line endings are kept.
 - Large inputs run in a worker thread with progress and a Cancel that stops the work at once. Very large inputs ask before running.

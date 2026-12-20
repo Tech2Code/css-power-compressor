@@ -5,11 +5,28 @@ This page explains the suites, what they do not cover, and the last measured per
 ```bash
 npm run compile            # required by all suites below
 npm run test:unit
+npm run test:corpus        # every language × size and edge input (~2–4 min)
 npm run test:browser       # needs Edge or Chrome (or BROWSER_PATH)
 npm run bundle && npm run test:integration
 npm run perf
 npm run lint
 ```
+
+## Corpus matrix (`tests/corpus`, `npm run test:corpus`)
+
+Runs format and minify (where minify exists) for every language on the tracked `playground/large/` files and `tests/fixtures/`, in these variants: empty, tiny (with a two-line block comment), large, about 1 MB (CSS, JS, JSON, HTML), already minified, CRLF, BOM + Unicode (`héllo 😀 مرحبا`), and truncated at 60% (malformed). It asserts:
+
+- a valid input is never refused and returns a string; only truncated input may be refused;
+- formatting is idempotent (`format(format(x)) === format(x)`);
+- the Unicode text survives, and a BOM never appears after position 0;
+- a CRLF input gives the same LF-normalized result as its LF twin;
+- CSS formatting keeps every comment.
+
+Each case has its own time limit, so a hang fails fast and names the case. CI runs it on Linux and Windows (where git checks the files out with CRLF).
+
+## Verification tests (`tests/unit/verify.test.ts`)
+
+Pin every safety check: each accepts the changes Prettier or js-beautify make legitimately (quote style, list markers, layout) and refuses a real change (a dropped comment or list item, a changed value, string, URL, tag or key, a reordered element, a YAML alias bomb). Removing a check makes its tests fail.
 
 ## Unit tests (`tests/unit`, Mocha, plain Node)
 
@@ -71,7 +88,7 @@ The suite found every bug in the 2.0.1 "Bug fixes" list that concerns selections
   - It found the custom-property and comment-in-value bugs listed in the 2.0.1 Changelog. After the fixes, the only difference is Bootstrap's striped gradient: `transparent 25%` after a 25% stop becomes `transparent 0`. The computed text differs, but screenshots are identical.
 - **JavaScript:** ejs 7's own `lib/cjs/*.js` were minified and formatted, then used to render templates. The output was identical. Each one also has a unit or integration regression test.
 
-**Large-file audit (manual, 2.0.2).** A generated corpus in the git-ignored `playground/large/` holds real libraries and crafted edge cases: 300–650 KB each of HTML, EJS, JavaScript (js-yaml, js-beautify and marked, plus a probe that prints 63 results), TypeScript (msal sources, the VS Code API declarations), JSON (`package-lock.json` plus big numbers and escapes), JSON with Comments, YAML, Markdown, SCSS, Less and CSS. An `edge.html` page adds glued inline elements of every kind, a `<` in text, implied end tags, and modern CSS (nesting, `@layer`, `@container`).
+**Large-file audit (manual, 2.0.2).** A generated corpus in `playground/large/` (tracked since 2.1.0, so CI can run the corpus matrix; not shipped in the VSIX) holds real libraries and crafted edge cases: 300–650 KB each of HTML, EJS, JavaScript (js-yaml, js-beautify and marked, plus a probe that prints 63 results), TypeScript (msal sources, the VS Code API declarations), JSON (`package-lock.json` plus big numbers and escapes), JSON with Comments, YAML, Markdown, SCSS, Less and CSS. An `edge.html` page adds glued inline elements of every kind, a `<` in text, implied end tags, and modern CSS (nesting, `@layer`, `@container`).
 
 - **Whole files:** format (2 spaces, and tabs with other options), minify with each comment mode, format then minify, minify then format.
 - **Oracles:** Prettier's AST comparison (`__debug.parse` with `massage`, with `a || b || c` chains flattened); JSON and YAML values; the JavaScript probe run in a VM; every page rendered in a browser (EJS with two data sets: text, element tree, form values, `<pre>`/`<textarea>`, script output, clicks, computed styles); formatting twice changes nothing.

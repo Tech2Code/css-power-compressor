@@ -226,7 +226,7 @@ Full list: `docs/SETTINGS.md`. The extension writes only to user settings, never
 ## Install from a VSIX
 
 ```powershell
-code --install-extension .\dist\css-power-compressor-2.0.0.vsix
+code --install-extension .\dist\css-power-compressor-2.1.0.vsix
 ```
 
 Or, in VS Code: **Extensions** view → **…** (More Actions) → **Install from VSIX…** → pick the file.

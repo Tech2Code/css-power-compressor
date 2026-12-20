@@ -7,14 +7,14 @@ Requires VS Code 1.90 or newer, on Windows, macOS or Linux. The extension is pur
 **Command line:**
 
 ```powershell
-code --install-extension .\dist\css-power-compressor-2.0.0.vsix
+code --install-extension .\dist\css-power-compressor-2.1.0.vsix
 ```
 
 **Inside VS Code:** open the **Extensions** view (`Ctrl+Shift+X`), click **…** (More Actions) at the top, choose **Install from VSIX…**, and pick the file.
 
 ## Verify
 
-1. Run `code --list-extensions --show-versions` and look for `csspowertools.css-power-compressor@2.0.0`.
+1. Run `code --list-extensions --show-versions` and look for `csspowertools.css-power-compressor@2.1.0`.
 2. Open any `.css` file. The CSS Power Compressor icon appears at the top right of the editor.
 3. Run **CSS Power Compressor: Minify CSS** from the Command Palette.
 
