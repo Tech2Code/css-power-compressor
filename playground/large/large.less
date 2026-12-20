@@ -1,0 +1,3503 @@
+@import (reference) "mixins";
+@base: #333;
+.mixin(@a; @b: 2) { width: @a; height: @b; }
+
+// section 0
+@color-0: lighten(@base, 0%);
+.block-0 {
+  .mixin(0px; 3px);
+  color: @color-0;
+  &:extend(.base all);
+  &-elem when (0 > 10) { margin: ~"calc(100% - 0px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-0)) { color: fade(@color-0, 50%); }
+  @r: { color: red; };
+  width: (0px * 2);
+  @str-0: ~"0";
+}
+
+// section 1
+@color-1: lighten(@base, 1%);
+.block-1 {
+  .mixin(1px; 3px);
+  color: @color-1;
+  &:extend(.base all);
+  &-elem when (1 > 10) { margin: ~"calc(100% - 1px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-1)) { color: fade(@color-1, 50%); }
+  @r: { color: red; };
+  width: (1px * 2);
+  @str-1: ~"1";
+}
+
+// section 2
+@color-2: lighten(@base, 2%);
+.block-2 {
+  .mixin(2px; 3px);
+  color: @color-2;
+  &:extend(.base all);
+  &-elem when (2 > 10) { margin: ~"calc(100% - 2px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-2)) { color: fade(@color-2, 50%); }
+  @r: { color: red; };
+  width: (2px * 2);
+  @str-2: ~"2";
+}
+
+// section 3
+@color-3: lighten(@base, 3%);
+.block-3 {
+  .mixin(3px; 3px);
+  color: @color-3;
+  &:extend(.base all);
+  &-elem when (3 > 10) { margin: ~"calc(100% - 3px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-3)) { color: fade(@color-3, 50%); }
+  @r: { color: red; };
+  width: (3px * 2);
+  @str-3: ~"3";
+}
+
+// section 4
+@color-4: lighten(@base, 4%);
+.block-4 {
+  .mixin(4px; 3px);
+  color: @color-4;
+  &:extend(.base all);
+  &-elem when (4 > 10) { margin: ~"calc(100% - 4px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-4)) { color: fade(@color-4, 50%); }
+  @r: { color: red; };
+  width: (4px * 2);
+  @str-4: ~"4";
+}
+
+// section 5
+@color-5: lighten(@base, 5%);
+.block-5 {
+  .mixin(5px; 3px);
+  color: @color-5;
+  &:extend(.base all);
+  &-elem when (5 > 10) { margin: ~"calc(100% - 5px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-5)) { color: fade(@color-5, 50%); }
+  @r: { color: red; };
+  width: (5px * 2);
+  @str-5: ~"5";
+}
+
+// section 6
+@color-6: lighten(@base, 6%);
+.block-6 {
+  .mixin(6px; 3px);
+  color: @color-6;
+  &:extend(.base all);
+  &-elem when (6 > 10) { margin: ~"calc(100% - 6px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-6)) { color: fade(@color-6, 50%); }
+  @r: { color: red; };
+  width: (6px * 2);
+  @str-6: ~"6";
+}
+
+// section 7
+@color-7: lighten(@base, 7%);
+.block-7 {
+  .mixin(7px; 3px);
+  color: @color-7;
+  &:extend(.base all);
+  &-elem when (7 > 10) { margin: ~"calc(100% - 7px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-7)) { color: fade(@color-7, 50%); }
+  @r: { color: red; };
+  width: (7px * 2);
+  @str-7: ~"7";
+}
+
+// section 8
+@color-8: lighten(@base, 8%);
+.block-8 {
+  .mixin(8px; 3px);
+  color: @color-8;
+  &:extend(.base all);
+  &-elem when (8 > 10) { margin: ~"calc(100% - 8px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-8)) { color: fade(@color-8, 50%); }
+  @r: { color: red; };
+  width: (8px * 2);
+  @str-8: ~"8";
+}
+
+// section 9
+@color-9: lighten(@base, 9%);
+.block-9 {
+  .mixin(9px; 3px);
+  color: @color-9;
+  &:extend(.base all);
+  &-elem when (9 > 10) { margin: ~"calc(100% - 9px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-9)) { color: fade(@color-9, 50%); }
+  @r: { color: red; };
+  width: (9px * 2);
+  @str-9: ~"9";
+}
+
+// section 10
+@color-10: lighten(@base, 10%);
+.block-10 {
+  .mixin(10px; 3px);
+  color: @color-10;
+  &:extend(.base all);
+  &-elem when (10 > 10) { margin: ~"calc(100% - 10px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-10)) { color: fade(@color-10, 50%); }
+  @r: { color: red; };
+  width: (10px * 2);
+  @str-10: ~"10";
+}
+
+// section 11
+@color-11: lighten(@base, 11%);
+.block-11 {
+  .mixin(11px; 3px);
+  color: @color-11;
+  &:extend(.base all);
+  &-elem when (11 > 10) { margin: ~"calc(100% - 11px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-11)) { color: fade(@color-11, 50%); }
+  @r: { color: red; };
+  width: (11px * 2);
+  @str-11: ~"11";
+}
+
+// section 12
+@color-12: lighten(@base, 12%);
+.block-12 {
+  .mixin(12px; 3px);
+  color: @color-12;
+  &:extend(.base all);
+  &-elem when (12 > 10) { margin: ~"calc(100% - 12px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-12)) { color: fade(@color-12, 50%); }
+  @r: { color: red; };
+  width: (12px * 2);
+  @str-12: ~"12";
+}
+
+// section 13
+@color-13: lighten(@base, 13%);
+.block-13 {
+  .mixin(13px; 3px);
+  color: @color-13;
+  &:extend(.base all);
+  &-elem when (13 > 10) { margin: ~"calc(100% - 13px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-13)) { color: fade(@color-13, 50%); }
+  @r: { color: red; };
+  width: (13px * 2);
+  @str-13: ~"13";
+}
+
+// section 14
+@color-14: lighten(@base, 14%);
+.block-14 {
+  .mixin(14px; 3px);
+  color: @color-14;
+  &:extend(.base all);
+  &-elem when (14 > 10) { margin: ~"calc(100% - 14px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-14)) { color: fade(@color-14, 50%); }
+  @r: { color: red; };
+  width: (14px * 2);
+  @str-14: ~"14";
+}
+
+// section 15
+@color-15: lighten(@base, 15%);
+.block-15 {
+  .mixin(15px; 3px);
+  color: @color-15;
+  &:extend(.base all);
+  &-elem when (15 > 10) { margin: ~"calc(100% - 15px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-15)) { color: fade(@color-15, 50%); }
+  @r: { color: red; };
+  width: (15px * 2);
+  @str-15: ~"15";
+}
+
+// section 16
+@color-16: lighten(@base, 16%);
+.block-16 {
+  .mixin(16px; 3px);
+  color: @color-16;
+  &:extend(.base all);
+  &-elem when (16 > 10) { margin: ~"calc(100% - 16px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-16)) { color: fade(@color-16, 50%); }
+  @r: { color: red; };
+  width: (16px * 2);
+  @str-16: ~"16";
+}
+
+// section 17
+@color-17: lighten(@base, 17%);
+.block-17 {
+  .mixin(17px; 3px);
+  color: @color-17;
+  &:extend(.base all);
+  &-elem when (17 > 10) { margin: ~"calc(100% - 17px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-17)) { color: fade(@color-17, 50%); }
+  @r: { color: red; };
+  width: (17px * 2);
+  @str-17: ~"17";
+}
+
+// section 18
+@color-18: lighten(@base, 18%);
+.block-18 {
+  .mixin(18px; 3px);
+  color: @color-18;
+  &:extend(.base all);
+  &-elem when (18 > 10) { margin: ~"calc(100% - 18px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-18)) { color: fade(@color-18, 50%); }
+  @r: { color: red; };
+  width: (18px * 2);
+  @str-18: ~"18";
+}
+
+// section 19
+@color-19: lighten(@base, 19%);
+.block-19 {
+  .mixin(19px; 3px);
+  color: @color-19;
+  &:extend(.base all);
+  &-elem when (19 > 10) { margin: ~"calc(100% - 19px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-19)) { color: fade(@color-19, 50%); }
+  @r: { color: red; };
+  width: (19px * 2);
+  @str-19: ~"19";
+}
+
+// section 20
+@color-20: lighten(@base, 20%);
+.block-20 {
+  .mixin(20px; 3px);
+  color: @color-20;
+  &:extend(.base all);
+  &-elem when (20 > 10) { margin: ~"calc(100% - 20px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-20)) { color: fade(@color-20, 50%); }
+  @r: { color: red; };
+  width: (20px * 2);
+  @str-20: ~"20";
+}
+
+// section 21
+@color-21: lighten(@base, 21%);
+.block-21 {
+  .mixin(21px; 3px);
+  color: @color-21;
+  &:extend(.base all);
+  &-elem when (21 > 10) { margin: ~"calc(100% - 21px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-21)) { color: fade(@color-21, 50%); }
+  @r: { color: red; };
+  width: (21px * 2);
+  @str-21: ~"21";
+}
+
+// section 22
+@color-22: lighten(@base, 22%);
+.block-22 {
+  .mixin(22px; 3px);
+  color: @color-22;
+  &:extend(.base all);
+  &-elem when (22 > 10) { margin: ~"calc(100% - 22px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-22)) { color: fade(@color-22, 50%); }
+  @r: { color: red; };
+  width: (22px * 2);
+  @str-22: ~"22";
+}
+
+// section 23
+@color-23: lighten(@base, 23%);
+.block-23 {
+  .mixin(23px; 3px);
+  color: @color-23;
+  &:extend(.base all);
+  &-elem when (23 > 10) { margin: ~"calc(100% - 23px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-23)) { color: fade(@color-23, 50%); }
+  @r: { color: red; };
+  width: (23px * 2);
+  @str-23: ~"23";
+}
+
+// section 24
+@color-24: lighten(@base, 24%);
+.block-24 {
+  .mixin(24px; 3px);
+  color: @color-24;
+  &:extend(.base all);
+  &-elem when (24 > 10) { margin: ~"calc(100% - 24px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-24)) { color: fade(@color-24, 50%); }
+  @r: { color: red; };
+  width: (24px * 2);
+  @str-24: ~"24";
+}
+
+// section 25
+@color-25: lighten(@base, 25%);
+.block-25 {
+  .mixin(25px; 3px);
+  color: @color-25;
+  &:extend(.base all);
+  &-elem when (25 > 10) { margin: ~"calc(100% - 25px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-25)) { color: fade(@color-25, 50%); }
+  @r: { color: red; };
+  width: (25px * 2);
+  @str-25: ~"25";
+}
+
+// section 26
+@color-26: lighten(@base, 26%);
+.block-26 {
+  .mixin(26px; 3px);
+  color: @color-26;
+  &:extend(.base all);
+  &-elem when (26 > 10) { margin: ~"calc(100% - 26px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-26)) { color: fade(@color-26, 50%); }
+  @r: { color: red; };
+  width: (26px * 2);
+  @str-26: ~"26";
+}
+
+// section 27
+@color-27: lighten(@base, 27%);
+.block-27 {
+  .mixin(27px; 3px);
+  color: @color-27;
+  &:extend(.base all);
+  &-elem when (27 > 10) { margin: ~"calc(100% - 27px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-27)) { color: fade(@color-27, 50%); }
+  @r: { color: red; };
+  width: (27px * 2);
+  @str-27: ~"27";
+}
+
+// section 28
+@color-28: lighten(@base, 28%);
+.block-28 {
+  .mixin(28px; 3px);
+  color: @color-28;
+  &:extend(.base all);
+  &-elem when (28 > 10) { margin: ~"calc(100% - 28px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-28)) { color: fade(@color-28, 50%); }
+  @r: { color: red; };
+  width: (28px * 2);
+  @str-28: ~"28";
+}
+
+// section 29
+@color-29: lighten(@base, 29%);
+.block-29 {
+  .mixin(29px; 3px);
+  color: @color-29;
+  &:extend(.base all);
+  &-elem when (29 > 10) { margin: ~"calc(100% - 29px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-29)) { color: fade(@color-29, 50%); }
+  @r: { color: red; };
+  width: (29px * 2);
+  @str-29: ~"29";
+}
+
+// section 30
+@color-30: lighten(@base, 30%);
+.block-30 {
+  .mixin(30px; 3px);
+  color: @color-30;
+  &:extend(.base all);
+  &-elem when (30 > 10) { margin: ~"calc(100% - 30px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-30)) { color: fade(@color-30, 50%); }
+  @r: { color: red; };
+  width: (30px * 2);
+  @str-30: ~"30";
+}
+
+// section 31
+@color-31: lighten(@base, 31%);
+.block-31 {
+  .mixin(31px; 3px);
+  color: @color-31;
+  &:extend(.base all);
+  &-elem when (31 > 10) { margin: ~"calc(100% - 31px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-31)) { color: fade(@color-31, 50%); }
+  @r: { color: red; };
+  width: (31px * 2);
+  @str-31: ~"31";
+}
+
+// section 32
+@color-32: lighten(@base, 32%);
+.block-32 {
+  .mixin(32px; 3px);
+  color: @color-32;
+  &:extend(.base all);
+  &-elem when (32 > 10) { margin: ~"calc(100% - 32px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-32)) { color: fade(@color-32, 50%); }
+  @r: { color: red; };
+  width: (32px * 2);
+  @str-32: ~"32";
+}
+
+// section 33
+@color-33: lighten(@base, 33%);
+.block-33 {
+  .mixin(33px; 3px);
+  color: @color-33;
+  &:extend(.base all);
+  &-elem when (33 > 10) { margin: ~"calc(100% - 33px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-33)) { color: fade(@color-33, 50%); }
+  @r: { color: red; };
+  width: (33px * 2);
+  @str-33: ~"33";
+}
+
+// section 34
+@color-34: lighten(@base, 34%);
+.block-34 {
+  .mixin(34px; 3px);
+  color: @color-34;
+  &:extend(.base all);
+  &-elem when (34 > 10) { margin: ~"calc(100% - 34px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-34)) { color: fade(@color-34, 50%); }
+  @r: { color: red; };
+  width: (34px * 2);
+  @str-34: ~"34";
+}
+
+// section 35
+@color-35: lighten(@base, 35%);
+.block-35 {
+  .mixin(35px; 3px);
+  color: @color-35;
+  &:extend(.base all);
+  &-elem when (35 > 10) { margin: ~"calc(100% - 35px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-35)) { color: fade(@color-35, 50%); }
+  @r: { color: red; };
+  width: (35px * 2);
+  @str-35: ~"35";
+}
+
+// section 36
+@color-36: lighten(@base, 36%);
+.block-36 {
+  .mixin(36px; 3px);
+  color: @color-36;
+  &:extend(.base all);
+  &-elem when (36 > 10) { margin: ~"calc(100% - 36px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-36)) { color: fade(@color-36, 50%); }
+  @r: { color: red; };
+  width: (36px * 2);
+  @str-36: ~"36";
+}
+
+// section 37
+@color-37: lighten(@base, 37%);
+.block-37 {
+  .mixin(37px; 3px);
+  color: @color-37;
+  &:extend(.base all);
+  &-elem when (37 > 10) { margin: ~"calc(100% - 37px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-37)) { color: fade(@color-37, 50%); }
+  @r: { color: red; };
+  width: (37px * 2);
+  @str-37: ~"37";
+}
+
+// section 38
+@color-38: lighten(@base, 38%);
+.block-38 {
+  .mixin(38px; 3px);
+  color: @color-38;
+  &:extend(.base all);
+  &-elem when (38 > 10) { margin: ~"calc(100% - 38px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-38)) { color: fade(@color-38, 50%); }
+  @r: { color: red; };
+  width: (38px * 2);
+  @str-38: ~"38";
+}
+
+// section 39
+@color-39: lighten(@base, 39%);
+.block-39 {
+  .mixin(39px; 3px);
+  color: @color-39;
+  &:extend(.base all);
+  &-elem when (39 > 10) { margin: ~"calc(100% - 39px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-39)) { color: fade(@color-39, 50%); }
+  @r: { color: red; };
+  width: (39px * 2);
+  @str-39: ~"39";
+}
+
+// section 40
+@color-40: lighten(@base, 40%);
+.block-40 {
+  .mixin(40px; 3px);
+  color: @color-40;
+  &:extend(.base all);
+  &-elem when (40 > 10) { margin: ~"calc(100% - 40px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-40)) { color: fade(@color-40, 50%); }
+  @r: { color: red; };
+  width: (40px * 2);
+  @str-40: ~"40";
+}
+
+// section 41
+@color-41: lighten(@base, 41%);
+.block-41 {
+  .mixin(41px; 3px);
+  color: @color-41;
+  &:extend(.base all);
+  &-elem when (41 > 10) { margin: ~"calc(100% - 41px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-41)) { color: fade(@color-41, 50%); }
+  @r: { color: red; };
+  width: (41px * 2);
+  @str-41: ~"41";
+}
+
+// section 42
+@color-42: lighten(@base, 42%);
+.block-42 {
+  .mixin(42px; 3px);
+  color: @color-42;
+  &:extend(.base all);
+  &-elem when (42 > 10) { margin: ~"calc(100% - 42px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-42)) { color: fade(@color-42, 50%); }
+  @r: { color: red; };
+  width: (42px * 2);
+  @str-42: ~"42";
+}
+
+// section 43
+@color-43: lighten(@base, 43%);
+.block-43 {
+  .mixin(43px; 3px);
+  color: @color-43;
+  &:extend(.base all);
+  &-elem when (43 > 10) { margin: ~"calc(100% - 43px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-43)) { color: fade(@color-43, 50%); }
+  @r: { color: red; };
+  width: (43px * 2);
+  @str-43: ~"43";
+}
+
+// section 44
+@color-44: lighten(@base, 44%);
+.block-44 {
+  .mixin(44px; 3px);
+  color: @color-44;
+  &:extend(.base all);
+  &-elem when (44 > 10) { margin: ~"calc(100% - 44px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-44)) { color: fade(@color-44, 50%); }
+  @r: { color: red; };
+  width: (44px * 2);
+  @str-44: ~"44";
+}
+
+// section 45
+@color-45: lighten(@base, 45%);
+.block-45 {
+  .mixin(45px; 3px);
+  color: @color-45;
+  &:extend(.base all);
+  &-elem when (45 > 10) { margin: ~"calc(100% - 45px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-45)) { color: fade(@color-45, 50%); }
+  @r: { color: red; };
+  width: (45px * 2);
+  @str-45: ~"45";
+}
+
+// section 46
+@color-46: lighten(@base, 46%);
+.block-46 {
+  .mixin(46px; 3px);
+  color: @color-46;
+  &:extend(.base all);
+  &-elem when (46 > 10) { margin: ~"calc(100% - 46px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-46)) { color: fade(@color-46, 50%); }
+  @r: { color: red; };
+  width: (46px * 2);
+  @str-46: ~"46";
+}
+
+// section 47
+@color-47: lighten(@base, 47%);
+.block-47 {
+  .mixin(47px; 3px);
+  color: @color-47;
+  &:extend(.base all);
+  &-elem when (47 > 10) { margin: ~"calc(100% - 47px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-47)) { color: fade(@color-47, 50%); }
+  @r: { color: red; };
+  width: (47px * 2);
+  @str-47: ~"47";
+}
+
+// section 48
+@color-48: lighten(@base, 48%);
+.block-48 {
+  .mixin(48px; 3px);
+  color: @color-48;
+  &:extend(.base all);
+  &-elem when (48 > 10) { margin: ~"calc(100% - 48px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-48)) { color: fade(@color-48, 50%); }
+  @r: { color: red; };
+  width: (48px * 2);
+  @str-48: ~"48";
+}
+
+// section 49
+@color-49: lighten(@base, 49%);
+.block-49 {
+  .mixin(49px; 3px);
+  color: @color-49;
+  &:extend(.base all);
+  &-elem when (49 > 10) { margin: ~"calc(100% - 49px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-49)) { color: fade(@color-49, 50%); }
+  @r: { color: red; };
+  width: (49px * 2);
+  @str-49: ~"49";
+}
+
+// section 50
+@color-50: lighten(@base, 0%);
+.block-50 {
+  .mixin(50px; 3px);
+  color: @color-50;
+  &:extend(.base all);
+  &-elem when (50 > 10) { margin: ~"calc(100% - 50px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-50)) { color: fade(@color-50, 50%); }
+  @r: { color: red; };
+  width: (50px * 2);
+  @str-50: ~"50";
+}
+
+// section 51
+@color-51: lighten(@base, 1%);
+.block-51 {
+  .mixin(51px; 3px);
+  color: @color-51;
+  &:extend(.base all);
+  &-elem when (51 > 10) { margin: ~"calc(100% - 51px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-51)) { color: fade(@color-51, 50%); }
+  @r: { color: red; };
+  width: (51px * 2);
+  @str-51: ~"51";
+}
+
+// section 52
+@color-52: lighten(@base, 2%);
+.block-52 {
+  .mixin(52px; 3px);
+  color: @color-52;
+  &:extend(.base all);
+  &-elem when (52 > 10) { margin: ~"calc(100% - 52px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-52)) { color: fade(@color-52, 50%); }
+  @r: { color: red; };
+  width: (52px * 2);
+  @str-52: ~"52";
+}
+
+// section 53
+@color-53: lighten(@base, 3%);
+.block-53 {
+  .mixin(53px; 3px);
+  color: @color-53;
+  &:extend(.base all);
+  &-elem when (53 > 10) { margin: ~"calc(100% - 53px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-53)) { color: fade(@color-53, 50%); }
+  @r: { color: red; };
+  width: (53px * 2);
+  @str-53: ~"53";
+}
+
+// section 54
+@color-54: lighten(@base, 4%);
+.block-54 {
+  .mixin(54px; 3px);
+  color: @color-54;
+  &:extend(.base all);
+  &-elem when (54 > 10) { margin: ~"calc(100% - 54px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-54)) { color: fade(@color-54, 50%); }
+  @r: { color: red; };
+  width: (54px * 2);
+  @str-54: ~"54";
+}
+
+// section 55
+@color-55: lighten(@base, 5%);
+.block-55 {
+  .mixin(55px; 3px);
+  color: @color-55;
+  &:extend(.base all);
+  &-elem when (55 > 10) { margin: ~"calc(100% - 55px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-55)) { color: fade(@color-55, 50%); }
+  @r: { color: red; };
+  width: (55px * 2);
+  @str-55: ~"55";
+}
+
+// section 56
+@color-56: lighten(@base, 6%);
+.block-56 {
+  .mixin(56px; 3px);
+  color: @color-56;
+  &:extend(.base all);
+  &-elem when (56 > 10) { margin: ~"calc(100% - 56px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-56)) { color: fade(@color-56, 50%); }
+  @r: { color: red; };
+  width: (56px * 2);
+  @str-56: ~"56";
+}
+
+// section 57
+@color-57: lighten(@base, 7%);
+.block-57 {
+  .mixin(57px; 3px);
+  color: @color-57;
+  &:extend(.base all);
+  &-elem when (57 > 10) { margin: ~"calc(100% - 57px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-57)) { color: fade(@color-57, 50%); }
+  @r: { color: red; };
+  width: (57px * 2);
+  @str-57: ~"57";
+}
+
+// section 58
+@color-58: lighten(@base, 8%);
+.block-58 {
+  .mixin(58px; 3px);
+  color: @color-58;
+  &:extend(.base all);
+  &-elem when (58 > 10) { margin: ~"calc(100% - 58px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-58)) { color: fade(@color-58, 50%); }
+  @r: { color: red; };
+  width: (58px * 2);
+  @str-58: ~"58";
+}
+
+// section 59
+@color-59: lighten(@base, 9%);
+.block-59 {
+  .mixin(59px; 3px);
+  color: @color-59;
+  &:extend(.base all);
+  &-elem when (59 > 10) { margin: ~"calc(100% - 59px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-59)) { color: fade(@color-59, 50%); }
+  @r: { color: red; };
+  width: (59px * 2);
+  @str-59: ~"59";
+}
+
+// section 60
+@color-60: lighten(@base, 10%);
+.block-60 {
+  .mixin(60px; 3px);
+  color: @color-60;
+  &:extend(.base all);
+  &-elem when (60 > 10) { margin: ~"calc(100% - 60px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-60)) { color: fade(@color-60, 50%); }
+  @r: { color: red; };
+  width: (60px * 2);
+  @str-60: ~"60";
+}
+
+// section 61
+@color-61: lighten(@base, 11%);
+.block-61 {
+  .mixin(61px; 3px);
+  color: @color-61;
+  &:extend(.base all);
+  &-elem when (61 > 10) { margin: ~"calc(100% - 61px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-61)) { color: fade(@color-61, 50%); }
+  @r: { color: red; };
+  width: (61px * 2);
+  @str-61: ~"61";
+}
+
+// section 62
+@color-62: lighten(@base, 12%);
+.block-62 {
+  .mixin(62px; 3px);
+  color: @color-62;
+  &:extend(.base all);
+  &-elem when (62 > 10) { margin: ~"calc(100% - 62px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-62)) { color: fade(@color-62, 50%); }
+  @r: { color: red; };
+  width: (62px * 2);
+  @str-62: ~"62";
+}
+
+// section 63
+@color-63: lighten(@base, 13%);
+.block-63 {
+  .mixin(63px; 3px);
+  color: @color-63;
+  &:extend(.base all);
+  &-elem when (63 > 10) { margin: ~"calc(100% - 63px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-63)) { color: fade(@color-63, 50%); }
+  @r: { color: red; };
+  width: (63px * 2);
+  @str-63: ~"63";
+}
+
+// section 64
+@color-64: lighten(@base, 14%);
+.block-64 {
+  .mixin(64px; 3px);
+  color: @color-64;
+  &:extend(.base all);
+  &-elem when (64 > 10) { margin: ~"calc(100% - 64px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-64)) { color: fade(@color-64, 50%); }
+  @r: { color: red; };
+  width: (64px * 2);
+  @str-64: ~"64";
+}
+
+// section 65
+@color-65: lighten(@base, 15%);
+.block-65 {
+  .mixin(65px; 3px);
+  color: @color-65;
+  &:extend(.base all);
+  &-elem when (65 > 10) { margin: ~"calc(100% - 65px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-65)) { color: fade(@color-65, 50%); }
+  @r: { color: red; };
+  width: (65px * 2);
+  @str-65: ~"65";
+}
+
+// section 66
+@color-66: lighten(@base, 16%);
+.block-66 {
+  .mixin(66px; 3px);
+  color: @color-66;
+  &:extend(.base all);
+  &-elem when (66 > 10) { margin: ~"calc(100% - 66px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-66)) { color: fade(@color-66, 50%); }
+  @r: { color: red; };
+  width: (66px * 2);
+  @str-66: ~"66";
+}
+
+// section 67
+@color-67: lighten(@base, 17%);
+.block-67 {
+  .mixin(67px; 3px);
+  color: @color-67;
+  &:extend(.base all);
+  &-elem when (67 > 10) { margin: ~"calc(100% - 67px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-67)) { color: fade(@color-67, 50%); }
+  @r: { color: red; };
+  width: (67px * 2);
+  @str-67: ~"67";
+}
+
+// section 68
+@color-68: lighten(@base, 18%);
+.block-68 {
+  .mixin(68px; 3px);
+  color: @color-68;
+  &:extend(.base all);
+  &-elem when (68 > 10) { margin: ~"calc(100% - 68px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-68)) { color: fade(@color-68, 50%); }
+  @r: { color: red; };
+  width: (68px * 2);
+  @str-68: ~"68";
+}
+
+// section 69
+@color-69: lighten(@base, 19%);
+.block-69 {
+  .mixin(69px; 3px);
+  color: @color-69;
+  &:extend(.base all);
+  &-elem when (69 > 10) { margin: ~"calc(100% - 69px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-69)) { color: fade(@color-69, 50%); }
+  @r: { color: red; };
+  width: (69px * 2);
+  @str-69: ~"69";
+}
+
+// section 70
+@color-70: lighten(@base, 20%);
+.block-70 {
+  .mixin(70px; 3px);
+  color: @color-70;
+  &:extend(.base all);
+  &-elem when (70 > 10) { margin: ~"calc(100% - 70px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-70)) { color: fade(@color-70, 50%); }
+  @r: { color: red; };
+  width: (70px * 2);
+  @str-70: ~"70";
+}
+
+// section 71
+@color-71: lighten(@base, 21%);
+.block-71 {
+  .mixin(71px; 3px);
+  color: @color-71;
+  &:extend(.base all);
+  &-elem when (71 > 10) { margin: ~"calc(100% - 71px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-71)) { color: fade(@color-71, 50%); }
+  @r: { color: red; };
+  width: (71px * 2);
+  @str-71: ~"71";
+}
+
+// section 72
+@color-72: lighten(@base, 22%);
+.block-72 {
+  .mixin(72px; 3px);
+  color: @color-72;
+  &:extend(.base all);
+  &-elem when (72 > 10) { margin: ~"calc(100% - 72px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-72)) { color: fade(@color-72, 50%); }
+  @r: { color: red; };
+  width: (72px * 2);
+  @str-72: ~"72";
+}
+
+// section 73
+@color-73: lighten(@base, 23%);
+.block-73 {
+  .mixin(73px; 3px);
+  color: @color-73;
+  &:extend(.base all);
+  &-elem when (73 > 10) { margin: ~"calc(100% - 73px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-73)) { color: fade(@color-73, 50%); }
+  @r: { color: red; };
+  width: (73px * 2);
+  @str-73: ~"73";
+}
+
+// section 74
+@color-74: lighten(@base, 24%);
+.block-74 {
+  .mixin(74px; 3px);
+  color: @color-74;
+  &:extend(.base all);
+  &-elem when (74 > 10) { margin: ~"calc(100% - 74px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-74)) { color: fade(@color-74, 50%); }
+  @r: { color: red; };
+  width: (74px * 2);
+  @str-74: ~"74";
+}
+
+// section 75
+@color-75: lighten(@base, 25%);
+.block-75 {
+  .mixin(75px; 3px);
+  color: @color-75;
+  &:extend(.base all);
+  &-elem when (75 > 10) { margin: ~"calc(100% - 75px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-75)) { color: fade(@color-75, 50%); }
+  @r: { color: red; };
+  width: (75px * 2);
+  @str-75: ~"75";
+}
+
+// section 76
+@color-76: lighten(@base, 26%);
+.block-76 {
+  .mixin(76px; 3px);
+  color: @color-76;
+  &:extend(.base all);
+  &-elem when (76 > 10) { margin: ~"calc(100% - 76px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-76)) { color: fade(@color-76, 50%); }
+  @r: { color: red; };
+  width: (76px * 2);
+  @str-76: ~"76";
+}
+
+// section 77
+@color-77: lighten(@base, 27%);
+.block-77 {
+  .mixin(77px; 3px);
+  color: @color-77;
+  &:extend(.base all);
+  &-elem when (77 > 10) { margin: ~"calc(100% - 77px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-77)) { color: fade(@color-77, 50%); }
+  @r: { color: red; };
+  width: (77px * 2);
+  @str-77: ~"77";
+}
+
+// section 78
+@color-78: lighten(@base, 28%);
+.block-78 {
+  .mixin(78px; 3px);
+  color: @color-78;
+  &:extend(.base all);
+  &-elem when (78 > 10) { margin: ~"calc(100% - 78px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-78)) { color: fade(@color-78, 50%); }
+  @r: { color: red; };
+  width: (78px * 2);
+  @str-78: ~"78";
+}
+
+// section 79
+@color-79: lighten(@base, 29%);
+.block-79 {
+  .mixin(79px; 3px);
+  color: @color-79;
+  &:extend(.base all);
+  &-elem when (79 > 10) { margin: ~"calc(100% - 79px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-79)) { color: fade(@color-79, 50%); }
+  @r: { color: red; };
+  width: (79px * 2);
+  @str-79: ~"79";
+}
+
+// section 80
+@color-80: lighten(@base, 30%);
+.block-80 {
+  .mixin(80px; 3px);
+  color: @color-80;
+  &:extend(.base all);
+  &-elem when (80 > 10) { margin: ~"calc(100% - 80px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-80)) { color: fade(@color-80, 50%); }
+  @r: { color: red; };
+  width: (80px * 2);
+  @str-80: ~"80";
+}
+
+// section 81
+@color-81: lighten(@base, 31%);
+.block-81 {
+  .mixin(81px; 3px);
+  color: @color-81;
+  &:extend(.base all);
+  &-elem when (81 > 10) { margin: ~"calc(100% - 81px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-81)) { color: fade(@color-81, 50%); }
+  @r: { color: red; };
+  width: (81px * 2);
+  @str-81: ~"81";
+}
+
+// section 82
+@color-82: lighten(@base, 32%);
+.block-82 {
+  .mixin(82px; 3px);
+  color: @color-82;
+  &:extend(.base all);
+  &-elem when (82 > 10) { margin: ~"calc(100% - 82px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-82)) { color: fade(@color-82, 50%); }
+  @r: { color: red; };
+  width: (82px * 2);
+  @str-82: ~"82";
+}
+
+// section 83
+@color-83: lighten(@base, 33%);
+.block-83 {
+  .mixin(83px; 3px);
+  color: @color-83;
+  &:extend(.base all);
+  &-elem when (83 > 10) { margin: ~"calc(100% - 83px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-83)) { color: fade(@color-83, 50%); }
+  @r: { color: red; };
+  width: (83px * 2);
+  @str-83: ~"83";
+}
+
+// section 84
+@color-84: lighten(@base, 34%);
+.block-84 {
+  .mixin(84px; 3px);
+  color: @color-84;
+  &:extend(.base all);
+  &-elem when (84 > 10) { margin: ~"calc(100% - 84px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-84)) { color: fade(@color-84, 50%); }
+  @r: { color: red; };
+  width: (84px * 2);
+  @str-84: ~"84";
+}
+
+// section 85
+@color-85: lighten(@base, 35%);
+.block-85 {
+  .mixin(85px; 3px);
+  color: @color-85;
+  &:extend(.base all);
+  &-elem when (85 > 10) { margin: ~"calc(100% - 85px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-85)) { color: fade(@color-85, 50%); }
+  @r: { color: red; };
+  width: (85px * 2);
+  @str-85: ~"85";
+}
+
+// section 86
+@color-86: lighten(@base, 36%);
+.block-86 {
+  .mixin(86px; 3px);
+  color: @color-86;
+  &:extend(.base all);
+  &-elem when (86 > 10) { margin: ~"calc(100% - 86px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-86)) { color: fade(@color-86, 50%); }
+  @r: { color: red; };
+  width: (86px * 2);
+  @str-86: ~"86";
+}
+
+// section 87
+@color-87: lighten(@base, 37%);
+.block-87 {
+  .mixin(87px; 3px);
+  color: @color-87;
+  &:extend(.base all);
+  &-elem when (87 > 10) { margin: ~"calc(100% - 87px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-87)) { color: fade(@color-87, 50%); }
+  @r: { color: red; };
+  width: (87px * 2);
+  @str-87: ~"87";
+}
+
+// section 88
+@color-88: lighten(@base, 38%);
+.block-88 {
+  .mixin(88px; 3px);
+  color: @color-88;
+  &:extend(.base all);
+  &-elem when (88 > 10) { margin: ~"calc(100% - 88px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-88)) { color: fade(@color-88, 50%); }
+  @r: { color: red; };
+  width: (88px * 2);
+  @str-88: ~"88";
+}
+
+// section 89
+@color-89: lighten(@base, 39%);
+.block-89 {
+  .mixin(89px; 3px);
+  color: @color-89;
+  &:extend(.base all);
+  &-elem when (89 > 10) { margin: ~"calc(100% - 89px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-89)) { color: fade(@color-89, 50%); }
+  @r: { color: red; };
+  width: (89px * 2);
+  @str-89: ~"89";
+}
+
+// section 90
+@color-90: lighten(@base, 40%);
+.block-90 {
+  .mixin(90px; 3px);
+  color: @color-90;
+  &:extend(.base all);
+  &-elem when (90 > 10) { margin: ~"calc(100% - 90px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-90)) { color: fade(@color-90, 50%); }
+  @r: { color: red; };
+  width: (90px * 2);
+  @str-90: ~"90";
+}
+
+// section 91
+@color-91: lighten(@base, 41%);
+.block-91 {
+  .mixin(91px; 3px);
+  color: @color-91;
+  &:extend(.base all);
+  &-elem when (91 > 10) { margin: ~"calc(100% - 91px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-91)) { color: fade(@color-91, 50%); }
+  @r: { color: red; };
+  width: (91px * 2);
+  @str-91: ~"91";
+}
+
+// section 92
+@color-92: lighten(@base, 42%);
+.block-92 {
+  .mixin(92px; 3px);
+  color: @color-92;
+  &:extend(.base all);
+  &-elem when (92 > 10) { margin: ~"calc(100% - 92px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-92)) { color: fade(@color-92, 50%); }
+  @r: { color: red; };
+  width: (92px * 2);
+  @str-92: ~"92";
+}
+
+// section 93
+@color-93: lighten(@base, 43%);
+.block-93 {
+  .mixin(93px; 3px);
+  color: @color-93;
+  &:extend(.base all);
+  &-elem when (93 > 10) { margin: ~"calc(100% - 93px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-93)) { color: fade(@color-93, 50%); }
+  @r: { color: red; };
+  width: (93px * 2);
+  @str-93: ~"93";
+}
+
+// section 94
+@color-94: lighten(@base, 44%);
+.block-94 {
+  .mixin(94px; 3px);
+  color: @color-94;
+  &:extend(.base all);
+  &-elem when (94 > 10) { margin: ~"calc(100% - 94px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-94)) { color: fade(@color-94, 50%); }
+  @r: { color: red; };
+  width: (94px * 2);
+  @str-94: ~"94";
+}
+
+// section 95
+@color-95: lighten(@base, 45%);
+.block-95 {
+  .mixin(95px; 3px);
+  color: @color-95;
+  &:extend(.base all);
+  &-elem when (95 > 10) { margin: ~"calc(100% - 95px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-95)) { color: fade(@color-95, 50%); }
+  @r: { color: red; };
+  width: (95px * 2);
+  @str-95: ~"95";
+}
+
+// section 96
+@color-96: lighten(@base, 46%);
+.block-96 {
+  .mixin(96px; 3px);
+  color: @color-96;
+  &:extend(.base all);
+  &-elem when (96 > 10) { margin: ~"calc(100% - 96px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-96)) { color: fade(@color-96, 50%); }
+  @r: { color: red; };
+  width: (96px * 2);
+  @str-96: ~"96";
+}
+
+// section 97
+@color-97: lighten(@base, 47%);
+.block-97 {
+  .mixin(97px; 3px);
+  color: @color-97;
+  &:extend(.base all);
+  &-elem when (97 > 10) { margin: ~"calc(100% - 97px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-97)) { color: fade(@color-97, 50%); }
+  @r: { color: red; };
+  width: (97px * 2);
+  @str-97: ~"97";
+}
+
+// section 98
+@color-98: lighten(@base, 48%);
+.block-98 {
+  .mixin(98px; 3px);
+  color: @color-98;
+  &:extend(.base all);
+  &-elem when (98 > 10) { margin: ~"calc(100% - 98px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-98)) { color: fade(@color-98, 50%); }
+  @r: { color: red; };
+  width: (98px * 2);
+  @str-98: ~"98";
+}
+
+// section 99
+@color-99: lighten(@base, 49%);
+.block-99 {
+  .mixin(99px; 3px);
+  color: @color-99;
+  &:extend(.base all);
+  &-elem when (99 > 10) { margin: ~"calc(100% - 99px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-99)) { color: fade(@color-99, 50%); }
+  @r: { color: red; };
+  width: (99px * 2);
+  @str-99: ~"99";
+}
+
+// section 100
+@color-100: lighten(@base, 0%);
+.block-100 {
+  .mixin(100px; 3px);
+  color: @color-100;
+  &:extend(.base all);
+  &-elem when (100 > 10) { margin: ~"calc(100% - 100px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-100)) { color: fade(@color-100, 50%); }
+  @r: { color: red; };
+  width: (100px * 2);
+  @str-100: ~"100";
+}
+
+// section 101
+@color-101: lighten(@base, 1%);
+.block-101 {
+  .mixin(101px; 3px);
+  color: @color-101;
+  &:extend(.base all);
+  &-elem when (101 > 10) { margin: ~"calc(100% - 101px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-101)) { color: fade(@color-101, 50%); }
+  @r: { color: red; };
+  width: (101px * 2);
+  @str-101: ~"101";
+}
+
+// section 102
+@color-102: lighten(@base, 2%);
+.block-102 {
+  .mixin(102px; 3px);
+  color: @color-102;
+  &:extend(.base all);
+  &-elem when (102 > 10) { margin: ~"calc(100% - 102px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-102)) { color: fade(@color-102, 50%); }
+  @r: { color: red; };
+  width: (102px * 2);
+  @str-102: ~"102";
+}
+
+// section 103
+@color-103: lighten(@base, 3%);
+.block-103 {
+  .mixin(103px; 3px);
+  color: @color-103;
+  &:extend(.base all);
+  &-elem when (103 > 10) { margin: ~"calc(100% - 103px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-103)) { color: fade(@color-103, 50%); }
+  @r: { color: red; };
+  width: (103px * 2);
+  @str-103: ~"103";
+}
+
+// section 104
+@color-104: lighten(@base, 4%);
+.block-104 {
+  .mixin(104px; 3px);
+  color: @color-104;
+  &:extend(.base all);
+  &-elem when (104 > 10) { margin: ~"calc(100% - 104px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-104)) { color: fade(@color-104, 50%); }
+  @r: { color: red; };
+  width: (104px * 2);
+  @str-104: ~"104";
+}
+
+// section 105
+@color-105: lighten(@base, 5%);
+.block-105 {
+  .mixin(105px; 3px);
+  color: @color-105;
+  &:extend(.base all);
+  &-elem when (105 > 10) { margin: ~"calc(100% - 105px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-105)) { color: fade(@color-105, 50%); }
+  @r: { color: red; };
+  width: (105px * 2);
+  @str-105: ~"105";
+}
+
+// section 106
+@color-106: lighten(@base, 6%);
+.block-106 {
+  .mixin(106px; 3px);
+  color: @color-106;
+  &:extend(.base all);
+  &-elem when (106 > 10) { margin: ~"calc(100% - 106px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-106)) { color: fade(@color-106, 50%); }
+  @r: { color: red; };
+  width: (106px * 2);
+  @str-106: ~"106";
+}
+
+// section 107
+@color-107: lighten(@base, 7%);
+.block-107 {
+  .mixin(107px; 3px);
+  color: @color-107;
+  &:extend(.base all);
+  &-elem when (107 > 10) { margin: ~"calc(100% - 107px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-107)) { color: fade(@color-107, 50%); }
+  @r: { color: red; };
+  width: (107px * 2);
+  @str-107: ~"107";
+}
+
+// section 108
+@color-108: lighten(@base, 8%);
+.block-108 {
+  .mixin(108px; 3px);
+  color: @color-108;
+  &:extend(.base all);
+  &-elem when (108 > 10) { margin: ~"calc(100% - 108px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-108)) { color: fade(@color-108, 50%); }
+  @r: { color: red; };
+  width: (108px * 2);
+  @str-108: ~"108";
+}
+
+// section 109
+@color-109: lighten(@base, 9%);
+.block-109 {
+  .mixin(109px; 3px);
+  color: @color-109;
+  &:extend(.base all);
+  &-elem when (109 > 10) { margin: ~"calc(100% - 109px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-109)) { color: fade(@color-109, 50%); }
+  @r: { color: red; };
+  width: (109px * 2);
+  @str-109: ~"109";
+}
+
+// section 110
+@color-110: lighten(@base, 10%);
+.block-110 {
+  .mixin(110px; 3px);
+  color: @color-110;
+  &:extend(.base all);
+  &-elem when (110 > 10) { margin: ~"calc(100% - 110px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-110)) { color: fade(@color-110, 50%); }
+  @r: { color: red; };
+  width: (110px * 2);
+  @str-110: ~"110";
+}
+
+// section 111
+@color-111: lighten(@base, 11%);
+.block-111 {
+  .mixin(111px; 3px);
+  color: @color-111;
+  &:extend(.base all);
+  &-elem when (111 > 10) { margin: ~"calc(100% - 111px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-111)) { color: fade(@color-111, 50%); }
+  @r: { color: red; };
+  width: (111px * 2);
+  @str-111: ~"111";
+}
+
+// section 112
+@color-112: lighten(@base, 12%);
+.block-112 {
+  .mixin(112px; 3px);
+  color: @color-112;
+  &:extend(.base all);
+  &-elem when (112 > 10) { margin: ~"calc(100% - 112px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-112)) { color: fade(@color-112, 50%); }
+  @r: { color: red; };
+  width: (112px * 2);
+  @str-112: ~"112";
+}
+
+// section 113
+@color-113: lighten(@base, 13%);
+.block-113 {
+  .mixin(113px; 3px);
+  color: @color-113;
+  &:extend(.base all);
+  &-elem when (113 > 10) { margin: ~"calc(100% - 113px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-113)) { color: fade(@color-113, 50%); }
+  @r: { color: red; };
+  width: (113px * 2);
+  @str-113: ~"113";
+}
+
+// section 114
+@color-114: lighten(@base, 14%);
+.block-114 {
+  .mixin(114px; 3px);
+  color: @color-114;
+  &:extend(.base all);
+  &-elem when (114 > 10) { margin: ~"calc(100% - 114px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-114)) { color: fade(@color-114, 50%); }
+  @r: { color: red; };
+  width: (114px * 2);
+  @str-114: ~"114";
+}
+
+// section 115
+@color-115: lighten(@base, 15%);
+.block-115 {
+  .mixin(115px; 3px);
+  color: @color-115;
+  &:extend(.base all);
+  &-elem when (115 > 10) { margin: ~"calc(100% - 115px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-115)) { color: fade(@color-115, 50%); }
+  @r: { color: red; };
+  width: (115px * 2);
+  @str-115: ~"115";
+}
+
+// section 116
+@color-116: lighten(@base, 16%);
+.block-116 {
+  .mixin(116px; 3px);
+  color: @color-116;
+  &:extend(.base all);
+  &-elem when (116 > 10) { margin: ~"calc(100% - 116px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-116)) { color: fade(@color-116, 50%); }
+  @r: { color: red; };
+  width: (116px * 2);
+  @str-116: ~"116";
+}
+
+// section 117
+@color-117: lighten(@base, 17%);
+.block-117 {
+  .mixin(117px; 3px);
+  color: @color-117;
+  &:extend(.base all);
+  &-elem when (117 > 10) { margin: ~"calc(100% - 117px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-117)) { color: fade(@color-117, 50%); }
+  @r: { color: red; };
+  width: (117px * 2);
+  @str-117: ~"117";
+}
+
+// section 118
+@color-118: lighten(@base, 18%);
+.block-118 {
+  .mixin(118px; 3px);
+  color: @color-118;
+  &:extend(.base all);
+  &-elem when (118 > 10) { margin: ~"calc(100% - 118px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-118)) { color: fade(@color-118, 50%); }
+  @r: { color: red; };
+  width: (118px * 2);
+  @str-118: ~"118";
+}
+
+// section 119
+@color-119: lighten(@base, 19%);
+.block-119 {
+  .mixin(119px; 3px);
+  color: @color-119;
+  &:extend(.base all);
+  &-elem when (119 > 10) { margin: ~"calc(100% - 119px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-119)) { color: fade(@color-119, 50%); }
+  @r: { color: red; };
+  width: (119px * 2);
+  @str-119: ~"119";
+}
+
+// section 120
+@color-120: lighten(@base, 20%);
+.block-120 {
+  .mixin(120px; 3px);
+  color: @color-120;
+  &:extend(.base all);
+  &-elem when (120 > 10) { margin: ~"calc(100% - 120px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-120)) { color: fade(@color-120, 50%); }
+  @r: { color: red; };
+  width: (120px * 2);
+  @str-120: ~"120";
+}
+
+// section 121
+@color-121: lighten(@base, 21%);
+.block-121 {
+  .mixin(121px; 3px);
+  color: @color-121;
+  &:extend(.base all);
+  &-elem when (121 > 10) { margin: ~"calc(100% - 121px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-121)) { color: fade(@color-121, 50%); }
+  @r: { color: red; };
+  width: (121px * 2);
+  @str-121: ~"121";
+}
+
+// section 122
+@color-122: lighten(@base, 22%);
+.block-122 {
+  .mixin(122px; 3px);
+  color: @color-122;
+  &:extend(.base all);
+  &-elem when (122 > 10) { margin: ~"calc(100% - 122px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-122)) { color: fade(@color-122, 50%); }
+  @r: { color: red; };
+  width: (122px * 2);
+  @str-122: ~"122";
+}
+
+// section 123
+@color-123: lighten(@base, 23%);
+.block-123 {
+  .mixin(123px; 3px);
+  color: @color-123;
+  &:extend(.base all);
+  &-elem when (123 > 10) { margin: ~"calc(100% - 123px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-123)) { color: fade(@color-123, 50%); }
+  @r: { color: red; };
+  width: (123px * 2);
+  @str-123: ~"123";
+}
+
+// section 124
+@color-124: lighten(@base, 24%);
+.block-124 {
+  .mixin(124px; 3px);
+  color: @color-124;
+  &:extend(.base all);
+  &-elem when (124 > 10) { margin: ~"calc(100% - 124px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-124)) { color: fade(@color-124, 50%); }
+  @r: { color: red; };
+  width: (124px * 2);
+  @str-124: ~"124";
+}
+
+// section 125
+@color-125: lighten(@base, 25%);
+.block-125 {
+  .mixin(125px; 3px);
+  color: @color-125;
+  &:extend(.base all);
+  &-elem when (125 > 10) { margin: ~"calc(100% - 125px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-125)) { color: fade(@color-125, 50%); }
+  @r: { color: red; };
+  width: (125px * 2);
+  @str-125: ~"125";
+}
+
+// section 126
+@color-126: lighten(@base, 26%);
+.block-126 {
+  .mixin(126px; 3px);
+  color: @color-126;
+  &:extend(.base all);
+  &-elem when (126 > 10) { margin: ~"calc(100% - 126px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-126)) { color: fade(@color-126, 50%); }
+  @r: { color: red; };
+  width: (126px * 2);
+  @str-126: ~"126";
+}
+
+// section 127
+@color-127: lighten(@base, 27%);
+.block-127 {
+  .mixin(127px; 3px);
+  color: @color-127;
+  &:extend(.base all);
+  &-elem when (127 > 10) { margin: ~"calc(100% - 127px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-127)) { color: fade(@color-127, 50%); }
+  @r: { color: red; };
+  width: (127px * 2);
+  @str-127: ~"127";
+}
+
+// section 128
+@color-128: lighten(@base, 28%);
+.block-128 {
+  .mixin(128px; 3px);
+  color: @color-128;
+  &:extend(.base all);
+  &-elem when (128 > 10) { margin: ~"calc(100% - 128px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-128)) { color: fade(@color-128, 50%); }
+  @r: { color: red; };
+  width: (128px * 2);
+  @str-128: ~"128";
+}
+
+// section 129
+@color-129: lighten(@base, 29%);
+.block-129 {
+  .mixin(129px; 3px);
+  color: @color-129;
+  &:extend(.base all);
+  &-elem when (129 > 10) { margin: ~"calc(100% - 129px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-129)) { color: fade(@color-129, 50%); }
+  @r: { color: red; };
+  width: (129px * 2);
+  @str-129: ~"129";
+}
+
+// section 130
+@color-130: lighten(@base, 30%);
+.block-130 {
+  .mixin(130px; 3px);
+  color: @color-130;
+  &:extend(.base all);
+  &-elem when (130 > 10) { margin: ~"calc(100% - 130px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-130)) { color: fade(@color-130, 50%); }
+  @r: { color: red; };
+  width: (130px * 2);
+  @str-130: ~"130";
+}
+
+// section 131
+@color-131: lighten(@base, 31%);
+.block-131 {
+  .mixin(131px; 3px);
+  color: @color-131;
+  &:extend(.base all);
+  &-elem when (131 > 10) { margin: ~"calc(100% - 131px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-131)) { color: fade(@color-131, 50%); }
+  @r: { color: red; };
+  width: (131px * 2);
+  @str-131: ~"131";
+}
+
+// section 132
+@color-132: lighten(@base, 32%);
+.block-132 {
+  .mixin(132px; 3px);
+  color: @color-132;
+  &:extend(.base all);
+  &-elem when (132 > 10) { margin: ~"calc(100% - 132px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-132)) { color: fade(@color-132, 50%); }
+  @r: { color: red; };
+  width: (132px * 2);
+  @str-132: ~"132";
+}
+
+// section 133
+@color-133: lighten(@base, 33%);
+.block-133 {
+  .mixin(133px; 3px);
+  color: @color-133;
+  &:extend(.base all);
+  &-elem when (133 > 10) { margin: ~"calc(100% - 133px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-133)) { color: fade(@color-133, 50%); }
+  @r: { color: red; };
+  width: (133px * 2);
+  @str-133: ~"133";
+}
+
+// section 134
+@color-134: lighten(@base, 34%);
+.block-134 {
+  .mixin(134px; 3px);
+  color: @color-134;
+  &:extend(.base all);
+  &-elem when (134 > 10) { margin: ~"calc(100% - 134px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-134)) { color: fade(@color-134, 50%); }
+  @r: { color: red; };
+  width: (134px * 2);
+  @str-134: ~"134";
+}
+
+// section 135
+@color-135: lighten(@base, 35%);
+.block-135 {
+  .mixin(135px; 3px);
+  color: @color-135;
+  &:extend(.base all);
+  &-elem when (135 > 10) { margin: ~"calc(100% - 135px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-135)) { color: fade(@color-135, 50%); }
+  @r: { color: red; };
+  width: (135px * 2);
+  @str-135: ~"135";
+}
+
+// section 136
+@color-136: lighten(@base, 36%);
+.block-136 {
+  .mixin(136px; 3px);
+  color: @color-136;
+  &:extend(.base all);
+  &-elem when (136 > 10) { margin: ~"calc(100% - 136px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-136)) { color: fade(@color-136, 50%); }
+  @r: { color: red; };
+  width: (136px * 2);
+  @str-136: ~"136";
+}
+
+// section 137
+@color-137: lighten(@base, 37%);
+.block-137 {
+  .mixin(137px; 3px);
+  color: @color-137;
+  &:extend(.base all);
+  &-elem when (137 > 10) { margin: ~"calc(100% - 137px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-137)) { color: fade(@color-137, 50%); }
+  @r: { color: red; };
+  width: (137px * 2);
+  @str-137: ~"137";
+}
+
+// section 138
+@color-138: lighten(@base, 38%);
+.block-138 {
+  .mixin(138px; 3px);
+  color: @color-138;
+  &:extend(.base all);
+  &-elem when (138 > 10) { margin: ~"calc(100% - 138px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-138)) { color: fade(@color-138, 50%); }
+  @r: { color: red; };
+  width: (138px * 2);
+  @str-138: ~"138";
+}
+
+// section 139
+@color-139: lighten(@base, 39%);
+.block-139 {
+  .mixin(139px; 3px);
+  color: @color-139;
+  &:extend(.base all);
+  &-elem when (139 > 10) { margin: ~"calc(100% - 139px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-139)) { color: fade(@color-139, 50%); }
+  @r: { color: red; };
+  width: (139px * 2);
+  @str-139: ~"139";
+}
+
+// section 140
+@color-140: lighten(@base, 40%);
+.block-140 {
+  .mixin(140px; 3px);
+  color: @color-140;
+  &:extend(.base all);
+  &-elem when (140 > 10) { margin: ~"calc(100% - 140px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-140)) { color: fade(@color-140, 50%); }
+  @r: { color: red; };
+  width: (140px * 2);
+  @str-140: ~"140";
+}
+
+// section 141
+@color-141: lighten(@base, 41%);
+.block-141 {
+  .mixin(141px; 3px);
+  color: @color-141;
+  &:extend(.base all);
+  &-elem when (141 > 10) { margin: ~"calc(100% - 141px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-141)) { color: fade(@color-141, 50%); }
+  @r: { color: red; };
+  width: (141px * 2);
+  @str-141: ~"141";
+}
+
+// section 142
+@color-142: lighten(@base, 42%);
+.block-142 {
+  .mixin(142px; 3px);
+  color: @color-142;
+  &:extend(.base all);
+  &-elem when (142 > 10) { margin: ~"calc(100% - 142px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-142)) { color: fade(@color-142, 50%); }
+  @r: { color: red; };
+  width: (142px * 2);
+  @str-142: ~"142";
+}
+
+// section 143
+@color-143: lighten(@base, 43%);
+.block-143 {
+  .mixin(143px; 3px);
+  color: @color-143;
+  &:extend(.base all);
+  &-elem when (143 > 10) { margin: ~"calc(100% - 143px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-143)) { color: fade(@color-143, 50%); }
+  @r: { color: red; };
+  width: (143px * 2);
+  @str-143: ~"143";
+}
+
+// section 144
+@color-144: lighten(@base, 44%);
+.block-144 {
+  .mixin(144px; 3px);
+  color: @color-144;
+  &:extend(.base all);
+  &-elem when (144 > 10) { margin: ~"calc(100% - 144px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-144)) { color: fade(@color-144, 50%); }
+  @r: { color: red; };
+  width: (144px * 2);
+  @str-144: ~"144";
+}
+
+// section 145
+@color-145: lighten(@base, 45%);
+.block-145 {
+  .mixin(145px; 3px);
+  color: @color-145;
+  &:extend(.base all);
+  &-elem when (145 > 10) { margin: ~"calc(100% - 145px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-145)) { color: fade(@color-145, 50%); }
+  @r: { color: red; };
+  width: (145px * 2);
+  @str-145: ~"145";
+}
+
+// section 146
+@color-146: lighten(@base, 46%);
+.block-146 {
+  .mixin(146px; 3px);
+  color: @color-146;
+  &:extend(.base all);
+  &-elem when (146 > 10) { margin: ~"calc(100% - 146px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-146)) { color: fade(@color-146, 50%); }
+  @r: { color: red; };
+  width: (146px * 2);
+  @str-146: ~"146";
+}
+
+// section 147
+@color-147: lighten(@base, 47%);
+.block-147 {
+  .mixin(147px; 3px);
+  color: @color-147;
+  &:extend(.base all);
+  &-elem when (147 > 10) { margin: ~"calc(100% - 147px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-147)) { color: fade(@color-147, 50%); }
+  @r: { color: red; };
+  width: (147px * 2);
+  @str-147: ~"147";
+}
+
+// section 148
+@color-148: lighten(@base, 48%);
+.block-148 {
+  .mixin(148px; 3px);
+  color: @color-148;
+  &:extend(.base all);
+  &-elem when (148 > 10) { margin: ~"calc(100% - 148px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-148)) { color: fade(@color-148, 50%); }
+  @r: { color: red; };
+  width: (148px * 2);
+  @str-148: ~"148";
+}
+
+// section 149
+@color-149: lighten(@base, 49%);
+.block-149 {
+  .mixin(149px; 3px);
+  color: @color-149;
+  &:extend(.base all);
+  &-elem when (149 > 10) { margin: ~"calc(100% - 149px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-149)) { color: fade(@color-149, 50%); }
+  @r: { color: red; };
+  width: (149px * 2);
+  @str-149: ~"149";
+}
+
+// section 150
+@color-150: lighten(@base, 0%);
+.block-150 {
+  .mixin(150px; 3px);
+  color: @color-150;
+  &:extend(.base all);
+  &-elem when (150 > 10) { margin: ~"calc(100% - 150px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-150)) { color: fade(@color-150, 50%); }
+  @r: { color: red; };
+  width: (150px * 2);
+  @str-150: ~"150";
+}
+
+// section 151
+@color-151: lighten(@base, 1%);
+.block-151 {
+  .mixin(151px; 3px);
+  color: @color-151;
+  &:extend(.base all);
+  &-elem when (151 > 10) { margin: ~"calc(100% - 151px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-151)) { color: fade(@color-151, 50%); }
+  @r: { color: red; };
+  width: (151px * 2);
+  @str-151: ~"151";
+}
+
+// section 152
+@color-152: lighten(@base, 2%);
+.block-152 {
+  .mixin(152px; 3px);
+  color: @color-152;
+  &:extend(.base all);
+  &-elem when (152 > 10) { margin: ~"calc(100% - 152px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-152)) { color: fade(@color-152, 50%); }
+  @r: { color: red; };
+  width: (152px * 2);
+  @str-152: ~"152";
+}
+
+// section 153
+@color-153: lighten(@base, 3%);
+.block-153 {
+  .mixin(153px; 3px);
+  color: @color-153;
+  &:extend(.base all);
+  &-elem when (153 > 10) { margin: ~"calc(100% - 153px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-153)) { color: fade(@color-153, 50%); }
+  @r: { color: red; };
+  width: (153px * 2);
+  @str-153: ~"153";
+}
+
+// section 154
+@color-154: lighten(@base, 4%);
+.block-154 {
+  .mixin(154px; 3px);
+  color: @color-154;
+  &:extend(.base all);
+  &-elem when (154 > 10) { margin: ~"calc(100% - 154px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-154)) { color: fade(@color-154, 50%); }
+  @r: { color: red; };
+  width: (154px * 2);
+  @str-154: ~"154";
+}
+
+// section 155
+@color-155: lighten(@base, 5%);
+.block-155 {
+  .mixin(155px; 3px);
+  color: @color-155;
+  &:extend(.base all);
+  &-elem when (155 > 10) { margin: ~"calc(100% - 155px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-155)) { color: fade(@color-155, 50%); }
+  @r: { color: red; };
+  width: (155px * 2);
+  @str-155: ~"155";
+}
+
+// section 156
+@color-156: lighten(@base, 6%);
+.block-156 {
+  .mixin(156px; 3px);
+  color: @color-156;
+  &:extend(.base all);
+  &-elem when (156 > 10) { margin: ~"calc(100% - 156px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-156)) { color: fade(@color-156, 50%); }
+  @r: { color: red; };
+  width: (156px * 2);
+  @str-156: ~"156";
+}
+
+// section 157
+@color-157: lighten(@base, 7%);
+.block-157 {
+  .mixin(157px; 3px);
+  color: @color-157;
+  &:extend(.base all);
+  &-elem when (157 > 10) { margin: ~"calc(100% - 157px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-157)) { color: fade(@color-157, 50%); }
+  @r: { color: red; };
+  width: (157px * 2);
+  @str-157: ~"157";
+}
+
+// section 158
+@color-158: lighten(@base, 8%);
+.block-158 {
+  .mixin(158px; 3px);
+  color: @color-158;
+  &:extend(.base all);
+  &-elem when (158 > 10) { margin: ~"calc(100% - 158px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-158)) { color: fade(@color-158, 50%); }
+  @r: { color: red; };
+  width: (158px * 2);
+  @str-158: ~"158";
+}
+
+// section 159
+@color-159: lighten(@base, 9%);
+.block-159 {
+  .mixin(159px; 3px);
+  color: @color-159;
+  &:extend(.base all);
+  &-elem when (159 > 10) { margin: ~"calc(100% - 159px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-159)) { color: fade(@color-159, 50%); }
+  @r: { color: red; };
+  width: (159px * 2);
+  @str-159: ~"159";
+}
+
+// section 160
+@color-160: lighten(@base, 10%);
+.block-160 {
+  .mixin(160px; 3px);
+  color: @color-160;
+  &:extend(.base all);
+  &-elem when (160 > 10) { margin: ~"calc(100% - 160px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-160)) { color: fade(@color-160, 50%); }
+  @r: { color: red; };
+  width: (160px * 2);
+  @str-160: ~"160";
+}
+
+// section 161
+@color-161: lighten(@base, 11%);
+.block-161 {
+  .mixin(161px; 3px);
+  color: @color-161;
+  &:extend(.base all);
+  &-elem when (161 > 10) { margin: ~"calc(100% - 161px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-161)) { color: fade(@color-161, 50%); }
+  @r: { color: red; };
+  width: (161px * 2);
+  @str-161: ~"161";
+}
+
+// section 162
+@color-162: lighten(@base, 12%);
+.block-162 {
+  .mixin(162px; 3px);
+  color: @color-162;
+  &:extend(.base all);
+  &-elem when (162 > 10) { margin: ~"calc(100% - 162px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-162)) { color: fade(@color-162, 50%); }
+  @r: { color: red; };
+  width: (162px * 2);
+  @str-162: ~"162";
+}
+
+// section 163
+@color-163: lighten(@base, 13%);
+.block-163 {
+  .mixin(163px; 3px);
+  color: @color-163;
+  &:extend(.base all);
+  &-elem when (163 > 10) { margin: ~"calc(100% - 163px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-163)) { color: fade(@color-163, 50%); }
+  @r: { color: red; };
+  width: (163px * 2);
+  @str-163: ~"163";
+}
+
+// section 164
+@color-164: lighten(@base, 14%);
+.block-164 {
+  .mixin(164px; 3px);
+  color: @color-164;
+  &:extend(.base all);
+  &-elem when (164 > 10) { margin: ~"calc(100% - 164px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-164)) { color: fade(@color-164, 50%); }
+  @r: { color: red; };
+  width: (164px * 2);
+  @str-164: ~"164";
+}
+
+// section 165
+@color-165: lighten(@base, 15%);
+.block-165 {
+  .mixin(165px; 3px);
+  color: @color-165;
+  &:extend(.base all);
+  &-elem when (165 > 10) { margin: ~"calc(100% - 165px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-165)) { color: fade(@color-165, 50%); }
+  @r: { color: red; };
+  width: (165px * 2);
+  @str-165: ~"165";
+}
+
+// section 166
+@color-166: lighten(@base, 16%);
+.block-166 {
+  .mixin(166px; 3px);
+  color: @color-166;
+  &:extend(.base all);
+  &-elem when (166 > 10) { margin: ~"calc(100% - 166px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-166)) { color: fade(@color-166, 50%); }
+  @r: { color: red; };
+  width: (166px * 2);
+  @str-166: ~"166";
+}
+
+// section 167
+@color-167: lighten(@base, 17%);
+.block-167 {
+  .mixin(167px; 3px);
+  color: @color-167;
+  &:extend(.base all);
+  &-elem when (167 > 10) { margin: ~"calc(100% - 167px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-167)) { color: fade(@color-167, 50%); }
+  @r: { color: red; };
+  width: (167px * 2);
+  @str-167: ~"167";
+}
+
+// section 168
+@color-168: lighten(@base, 18%);
+.block-168 {
+  .mixin(168px; 3px);
+  color: @color-168;
+  &:extend(.base all);
+  &-elem when (168 > 10) { margin: ~"calc(100% - 168px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-168)) { color: fade(@color-168, 50%); }
+  @r: { color: red; };
+  width: (168px * 2);
+  @str-168: ~"168";
+}
+
+// section 169
+@color-169: lighten(@base, 19%);
+.block-169 {
+  .mixin(169px; 3px);
+  color: @color-169;
+  &:extend(.base all);
+  &-elem when (169 > 10) { margin: ~"calc(100% - 169px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-169)) { color: fade(@color-169, 50%); }
+  @r: { color: red; };
+  width: (169px * 2);
+  @str-169: ~"169";
+}
+
+// section 170
+@color-170: lighten(@base, 20%);
+.block-170 {
+  .mixin(170px; 3px);
+  color: @color-170;
+  &:extend(.base all);
+  &-elem when (170 > 10) { margin: ~"calc(100% - 170px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-170)) { color: fade(@color-170, 50%); }
+  @r: { color: red; };
+  width: (170px * 2);
+  @str-170: ~"170";
+}
+
+// section 171
+@color-171: lighten(@base, 21%);
+.block-171 {
+  .mixin(171px; 3px);
+  color: @color-171;
+  &:extend(.base all);
+  &-elem when (171 > 10) { margin: ~"calc(100% - 171px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-171)) { color: fade(@color-171, 50%); }
+  @r: { color: red; };
+  width: (171px * 2);
+  @str-171: ~"171";
+}
+
+// section 172
+@color-172: lighten(@base, 22%);
+.block-172 {
+  .mixin(172px; 3px);
+  color: @color-172;
+  &:extend(.base all);
+  &-elem when (172 > 10) { margin: ~"calc(100% - 172px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-172)) { color: fade(@color-172, 50%); }
+  @r: { color: red; };
+  width: (172px * 2);
+  @str-172: ~"172";
+}
+
+// section 173
+@color-173: lighten(@base, 23%);
+.block-173 {
+  .mixin(173px; 3px);
+  color: @color-173;
+  &:extend(.base all);
+  &-elem when (173 > 10) { margin: ~"calc(100% - 173px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-173)) { color: fade(@color-173, 50%); }
+  @r: { color: red; };
+  width: (173px * 2);
+  @str-173: ~"173";
+}
+
+// section 174
+@color-174: lighten(@base, 24%);
+.block-174 {
+  .mixin(174px; 3px);
+  color: @color-174;
+  &:extend(.base all);
+  &-elem when (174 > 10) { margin: ~"calc(100% - 174px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-174)) { color: fade(@color-174, 50%); }
+  @r: { color: red; };
+  width: (174px * 2);
+  @str-174: ~"174";
+}
+
+// section 175
+@color-175: lighten(@base, 25%);
+.block-175 {
+  .mixin(175px; 3px);
+  color: @color-175;
+  &:extend(.base all);
+  &-elem when (175 > 10) { margin: ~"calc(100% - 175px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-175)) { color: fade(@color-175, 50%); }
+  @r: { color: red; };
+  width: (175px * 2);
+  @str-175: ~"175";
+}
+
+// section 176
+@color-176: lighten(@base, 26%);
+.block-176 {
+  .mixin(176px; 3px);
+  color: @color-176;
+  &:extend(.base all);
+  &-elem when (176 > 10) { margin: ~"calc(100% - 176px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-176)) { color: fade(@color-176, 50%); }
+  @r: { color: red; };
+  width: (176px * 2);
+  @str-176: ~"176";
+}
+
+// section 177
+@color-177: lighten(@base, 27%);
+.block-177 {
+  .mixin(177px; 3px);
+  color: @color-177;
+  &:extend(.base all);
+  &-elem when (177 > 10) { margin: ~"calc(100% - 177px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-177)) { color: fade(@color-177, 50%); }
+  @r: { color: red; };
+  width: (177px * 2);
+  @str-177: ~"177";
+}
+
+// section 178
+@color-178: lighten(@base, 28%);
+.block-178 {
+  .mixin(178px; 3px);
+  color: @color-178;
+  &:extend(.base all);
+  &-elem when (178 > 10) { margin: ~"calc(100% - 178px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-178)) { color: fade(@color-178, 50%); }
+  @r: { color: red; };
+  width: (178px * 2);
+  @str-178: ~"178";
+}
+
+// section 179
+@color-179: lighten(@base, 29%);
+.block-179 {
+  .mixin(179px; 3px);
+  color: @color-179;
+  &:extend(.base all);
+  &-elem when (179 > 10) { margin: ~"calc(100% - 179px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-179)) { color: fade(@color-179, 50%); }
+  @r: { color: red; };
+  width: (179px * 2);
+  @str-179: ~"179";
+}
+
+// section 180
+@color-180: lighten(@base, 30%);
+.block-180 {
+  .mixin(180px; 3px);
+  color: @color-180;
+  &:extend(.base all);
+  &-elem when (180 > 10) { margin: ~"calc(100% - 180px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-180)) { color: fade(@color-180, 50%); }
+  @r: { color: red; };
+  width: (180px * 2);
+  @str-180: ~"180";
+}
+
+// section 181
+@color-181: lighten(@base, 31%);
+.block-181 {
+  .mixin(181px; 3px);
+  color: @color-181;
+  &:extend(.base all);
+  &-elem when (181 > 10) { margin: ~"calc(100% - 181px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-181)) { color: fade(@color-181, 50%); }
+  @r: { color: red; };
+  width: (181px * 2);
+  @str-181: ~"181";
+}
+
+// section 182
+@color-182: lighten(@base, 32%);
+.block-182 {
+  .mixin(182px; 3px);
+  color: @color-182;
+  &:extend(.base all);
+  &-elem when (182 > 10) { margin: ~"calc(100% - 182px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-182)) { color: fade(@color-182, 50%); }
+  @r: { color: red; };
+  width: (182px * 2);
+  @str-182: ~"182";
+}
+
+// section 183
+@color-183: lighten(@base, 33%);
+.block-183 {
+  .mixin(183px; 3px);
+  color: @color-183;
+  &:extend(.base all);
+  &-elem when (183 > 10) { margin: ~"calc(100% - 183px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-183)) { color: fade(@color-183, 50%); }
+  @r: { color: red; };
+  width: (183px * 2);
+  @str-183: ~"183";
+}
+
+// section 184
+@color-184: lighten(@base, 34%);
+.block-184 {
+  .mixin(184px; 3px);
+  color: @color-184;
+  &:extend(.base all);
+  &-elem when (184 > 10) { margin: ~"calc(100% - 184px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-184)) { color: fade(@color-184, 50%); }
+  @r: { color: red; };
+  width: (184px * 2);
+  @str-184: ~"184";
+}
+
+// section 185
+@color-185: lighten(@base, 35%);
+.block-185 {
+  .mixin(185px; 3px);
+  color: @color-185;
+  &:extend(.base all);
+  &-elem when (185 > 10) { margin: ~"calc(100% - 185px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-185)) { color: fade(@color-185, 50%); }
+  @r: { color: red; };
+  width: (185px * 2);
+  @str-185: ~"185";
+}
+
+// section 186
+@color-186: lighten(@base, 36%);
+.block-186 {
+  .mixin(186px; 3px);
+  color: @color-186;
+  &:extend(.base all);
+  &-elem when (186 > 10) { margin: ~"calc(100% - 186px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-186)) { color: fade(@color-186, 50%); }
+  @r: { color: red; };
+  width: (186px * 2);
+  @str-186: ~"186";
+}
+
+// section 187
+@color-187: lighten(@base, 37%);
+.block-187 {
+  .mixin(187px; 3px);
+  color: @color-187;
+  &:extend(.base all);
+  &-elem when (187 > 10) { margin: ~"calc(100% - 187px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-187)) { color: fade(@color-187, 50%); }
+  @r: { color: red; };
+  width: (187px * 2);
+  @str-187: ~"187";
+}
+
+// section 188
+@color-188: lighten(@base, 38%);
+.block-188 {
+  .mixin(188px; 3px);
+  color: @color-188;
+  &:extend(.base all);
+  &-elem when (188 > 10) { margin: ~"calc(100% - 188px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-188)) { color: fade(@color-188, 50%); }
+  @r: { color: red; };
+  width: (188px * 2);
+  @str-188: ~"188";
+}
+
+// section 189
+@color-189: lighten(@base, 39%);
+.block-189 {
+  .mixin(189px; 3px);
+  color: @color-189;
+  &:extend(.base all);
+  &-elem when (189 > 10) { margin: ~"calc(100% - 189px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-189)) { color: fade(@color-189, 50%); }
+  @r: { color: red; };
+  width: (189px * 2);
+  @str-189: ~"189";
+}
+
+// section 190
+@color-190: lighten(@base, 40%);
+.block-190 {
+  .mixin(190px; 3px);
+  color: @color-190;
+  &:extend(.base all);
+  &-elem when (190 > 10) { margin: ~"calc(100% - 190px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-190)) { color: fade(@color-190, 50%); }
+  @r: { color: red; };
+  width: (190px * 2);
+  @str-190: ~"190";
+}
+
+// section 191
+@color-191: lighten(@base, 41%);
+.block-191 {
+  .mixin(191px; 3px);
+  color: @color-191;
+  &:extend(.base all);
+  &-elem when (191 > 10) { margin: ~"calc(100% - 191px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-191)) { color: fade(@color-191, 50%); }
+  @r: { color: red; };
+  width: (191px * 2);
+  @str-191: ~"191";
+}
+
+// section 192
+@color-192: lighten(@base, 42%);
+.block-192 {
+  .mixin(192px; 3px);
+  color: @color-192;
+  &:extend(.base all);
+  &-elem when (192 > 10) { margin: ~"calc(100% - 192px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-192)) { color: fade(@color-192, 50%); }
+  @r: { color: red; };
+  width: (192px * 2);
+  @str-192: ~"192";
+}
+
+// section 193
+@color-193: lighten(@base, 43%);
+.block-193 {
+  .mixin(193px; 3px);
+  color: @color-193;
+  &:extend(.base all);
+  &-elem when (193 > 10) { margin: ~"calc(100% - 193px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-193)) { color: fade(@color-193, 50%); }
+  @r: { color: red; };
+  width: (193px * 2);
+  @str-193: ~"193";
+}
+
+// section 194
+@color-194: lighten(@base, 44%);
+.block-194 {
+  .mixin(194px; 3px);
+  color: @color-194;
+  &:extend(.base all);
+  &-elem when (194 > 10) { margin: ~"calc(100% - 194px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-194)) { color: fade(@color-194, 50%); }
+  @r: { color: red; };
+  width: (194px * 2);
+  @str-194: ~"194";
+}
+
+// section 195
+@color-195: lighten(@base, 45%);
+.block-195 {
+  .mixin(195px; 3px);
+  color: @color-195;
+  &:extend(.base all);
+  &-elem when (195 > 10) { margin: ~"calc(100% - 195px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-195)) { color: fade(@color-195, 50%); }
+  @r: { color: red; };
+  width: (195px * 2);
+  @str-195: ~"195";
+}
+
+// section 196
+@color-196: lighten(@base, 46%);
+.block-196 {
+  .mixin(196px; 3px);
+  color: @color-196;
+  &:extend(.base all);
+  &-elem when (196 > 10) { margin: ~"calc(100% - 196px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-196)) { color: fade(@color-196, 50%); }
+  @r: { color: red; };
+  width: (196px * 2);
+  @str-196: ~"196";
+}
+
+// section 197
+@color-197: lighten(@base, 47%);
+.block-197 {
+  .mixin(197px; 3px);
+  color: @color-197;
+  &:extend(.base all);
+  &-elem when (197 > 10) { margin: ~"calc(100% - 197px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-197)) { color: fade(@color-197, 50%); }
+  @r: { color: red; };
+  width: (197px * 2);
+  @str-197: ~"197";
+}
+
+// section 198
+@color-198: lighten(@base, 48%);
+.block-198 {
+  .mixin(198px; 3px);
+  color: @color-198;
+  &:extend(.base all);
+  &-elem when (198 > 10) { margin: ~"calc(100% - 198px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-198)) { color: fade(@color-198, 50%); }
+  @r: { color: red; };
+  width: (198px * 2);
+  @str-198: ~"198";
+}
+
+// section 199
+@color-199: lighten(@base, 49%);
+.block-199 {
+  .mixin(199px; 3px);
+  color: @color-199;
+  &:extend(.base all);
+  &-elem when (199 > 10) { margin: ~"calc(100% - 199px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-199)) { color: fade(@color-199, 50%); }
+  @r: { color: red; };
+  width: (199px * 2);
+  @str-199: ~"199";
+}
+
+// section 200
+@color-200: lighten(@base, 0%);
+.block-200 {
+  .mixin(200px; 3px);
+  color: @color-200;
+  &:extend(.base all);
+  &-elem when (200 > 10) { margin: ~"calc(100% - 200px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-200)) { color: fade(@color-200, 50%); }
+  @r: { color: red; };
+  width: (200px * 2);
+  @str-200: ~"200";
+}
+
+// section 201
+@color-201: lighten(@base, 1%);
+.block-201 {
+  .mixin(201px; 3px);
+  color: @color-201;
+  &:extend(.base all);
+  &-elem when (201 > 10) { margin: ~"calc(100% - 201px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-201)) { color: fade(@color-201, 50%); }
+  @r: { color: red; };
+  width: (201px * 2);
+  @str-201: ~"201";
+}
+
+// section 202
+@color-202: lighten(@base, 2%);
+.block-202 {
+  .mixin(202px; 3px);
+  color: @color-202;
+  &:extend(.base all);
+  &-elem when (202 > 10) { margin: ~"calc(100% - 202px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-202)) { color: fade(@color-202, 50%); }
+  @r: { color: red; };
+  width: (202px * 2);
+  @str-202: ~"202";
+}
+
+// section 203
+@color-203: lighten(@base, 3%);
+.block-203 {
+  .mixin(203px; 3px);
+  color: @color-203;
+  &:extend(.base all);
+  &-elem when (203 > 10) { margin: ~"calc(100% - 203px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-203)) { color: fade(@color-203, 50%); }
+  @r: { color: red; };
+  width: (203px * 2);
+  @str-203: ~"203";
+}
+
+// section 204
+@color-204: lighten(@base, 4%);
+.block-204 {
+  .mixin(204px; 3px);
+  color: @color-204;
+  &:extend(.base all);
+  &-elem when (204 > 10) { margin: ~"calc(100% - 204px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-204)) { color: fade(@color-204, 50%); }
+  @r: { color: red; };
+  width: (204px * 2);
+  @str-204: ~"204";
+}
+
+// section 205
+@color-205: lighten(@base, 5%);
+.block-205 {
+  .mixin(205px; 3px);
+  color: @color-205;
+  &:extend(.base all);
+  &-elem when (205 > 10) { margin: ~"calc(100% - 205px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-205)) { color: fade(@color-205, 50%); }
+  @r: { color: red; };
+  width: (205px * 2);
+  @str-205: ~"205";
+}
+
+// section 206
+@color-206: lighten(@base, 6%);
+.block-206 {
+  .mixin(206px; 3px);
+  color: @color-206;
+  &:extend(.base all);
+  &-elem when (206 > 10) { margin: ~"calc(100% - 206px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-206)) { color: fade(@color-206, 50%); }
+  @r: { color: red; };
+  width: (206px * 2);
+  @str-206: ~"206";
+}
+
+// section 207
+@color-207: lighten(@base, 7%);
+.block-207 {
+  .mixin(207px; 3px);
+  color: @color-207;
+  &:extend(.base all);
+  &-elem when (207 > 10) { margin: ~"calc(100% - 207px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-207)) { color: fade(@color-207, 50%); }
+  @r: { color: red; };
+  width: (207px * 2);
+  @str-207: ~"207";
+}
+
+// section 208
+@color-208: lighten(@base, 8%);
+.block-208 {
+  .mixin(208px; 3px);
+  color: @color-208;
+  &:extend(.base all);
+  &-elem when (208 > 10) { margin: ~"calc(100% - 208px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-208)) { color: fade(@color-208, 50%); }
+  @r: { color: red; };
+  width: (208px * 2);
+  @str-208: ~"208";
+}
+
+// section 209
+@color-209: lighten(@base, 9%);
+.block-209 {
+  .mixin(209px; 3px);
+  color: @color-209;
+  &:extend(.base all);
+  &-elem when (209 > 10) { margin: ~"calc(100% - 209px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-209)) { color: fade(@color-209, 50%); }
+  @r: { color: red; };
+  width: (209px * 2);
+  @str-209: ~"209";
+}
+
+// section 210
+@color-210: lighten(@base, 10%);
+.block-210 {
+  .mixin(210px; 3px);
+  color: @color-210;
+  &:extend(.base all);
+  &-elem when (210 > 10) { margin: ~"calc(100% - 210px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-210)) { color: fade(@color-210, 50%); }
+  @r: { color: red; };
+  width: (210px * 2);
+  @str-210: ~"210";
+}
+
+// section 211
+@color-211: lighten(@base, 11%);
+.block-211 {
+  .mixin(211px; 3px);
+  color: @color-211;
+  &:extend(.base all);
+  &-elem when (211 > 10) { margin: ~"calc(100% - 211px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-211)) { color: fade(@color-211, 50%); }
+  @r: { color: red; };
+  width: (211px * 2);
+  @str-211: ~"211";
+}
+
+// section 212
+@color-212: lighten(@base, 12%);
+.block-212 {
+  .mixin(212px; 3px);
+  color: @color-212;
+  &:extend(.base all);
+  &-elem when (212 > 10) { margin: ~"calc(100% - 212px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-212)) { color: fade(@color-212, 50%); }
+  @r: { color: red; };
+  width: (212px * 2);
+  @str-212: ~"212";
+}
+
+// section 213
+@color-213: lighten(@base, 13%);
+.block-213 {
+  .mixin(213px; 3px);
+  color: @color-213;
+  &:extend(.base all);
+  &-elem when (213 > 10) { margin: ~"calc(100% - 213px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-213)) { color: fade(@color-213, 50%); }
+  @r: { color: red; };
+  width: (213px * 2);
+  @str-213: ~"213";
+}
+
+// section 214
+@color-214: lighten(@base, 14%);
+.block-214 {
+  .mixin(214px; 3px);
+  color: @color-214;
+  &:extend(.base all);
+  &-elem when (214 > 10) { margin: ~"calc(100% - 214px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-214)) { color: fade(@color-214, 50%); }
+  @r: { color: red; };
+  width: (214px * 2);
+  @str-214: ~"214";
+}
+
+// section 215
+@color-215: lighten(@base, 15%);
+.block-215 {
+  .mixin(215px; 3px);
+  color: @color-215;
+  &:extend(.base all);
+  &-elem when (215 > 10) { margin: ~"calc(100% - 215px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-215)) { color: fade(@color-215, 50%); }
+  @r: { color: red; };
+  width: (215px * 2);
+  @str-215: ~"215";
+}
+
+// section 216
+@color-216: lighten(@base, 16%);
+.block-216 {
+  .mixin(216px; 3px);
+  color: @color-216;
+  &:extend(.base all);
+  &-elem when (216 > 10) { margin: ~"calc(100% - 216px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-216)) { color: fade(@color-216, 50%); }
+  @r: { color: red; };
+  width: (216px * 2);
+  @str-216: ~"216";
+}
+
+// section 217
+@color-217: lighten(@base, 17%);
+.block-217 {
+  .mixin(217px; 3px);
+  color: @color-217;
+  &:extend(.base all);
+  &-elem when (217 > 10) { margin: ~"calc(100% - 217px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-217)) { color: fade(@color-217, 50%); }
+  @r: { color: red; };
+  width: (217px * 2);
+  @str-217: ~"217";
+}
+
+// section 218
+@color-218: lighten(@base, 18%);
+.block-218 {
+  .mixin(218px; 3px);
+  color: @color-218;
+  &:extend(.base all);
+  &-elem when (218 > 10) { margin: ~"calc(100% - 218px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-218)) { color: fade(@color-218, 50%); }
+  @r: { color: red; };
+  width: (218px * 2);
+  @str-218: ~"218";
+}
+
+// section 219
+@color-219: lighten(@base, 19%);
+.block-219 {
+  .mixin(219px; 3px);
+  color: @color-219;
+  &:extend(.base all);
+  &-elem when (219 > 10) { margin: ~"calc(100% - 219px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-219)) { color: fade(@color-219, 50%); }
+  @r: { color: red; };
+  width: (219px * 2);
+  @str-219: ~"219";
+}
+
+// section 220
+@color-220: lighten(@base, 20%);
+.block-220 {
+  .mixin(220px; 3px);
+  color: @color-220;
+  &:extend(.base all);
+  &-elem when (220 > 10) { margin: ~"calc(100% - 220px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-220)) { color: fade(@color-220, 50%); }
+  @r: { color: red; };
+  width: (220px * 2);
+  @str-220: ~"220";
+}
+
+// section 221
+@color-221: lighten(@base, 21%);
+.block-221 {
+  .mixin(221px; 3px);
+  color: @color-221;
+  &:extend(.base all);
+  &-elem when (221 > 10) { margin: ~"calc(100% - 221px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-221)) { color: fade(@color-221, 50%); }
+  @r: { color: red; };
+  width: (221px * 2);
+  @str-221: ~"221";
+}
+
+// section 222
+@color-222: lighten(@base, 22%);
+.block-222 {
+  .mixin(222px; 3px);
+  color: @color-222;
+  &:extend(.base all);
+  &-elem when (222 > 10) { margin: ~"calc(100% - 222px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-222)) { color: fade(@color-222, 50%); }
+  @r: { color: red; };
+  width: (222px * 2);
+  @str-222: ~"222";
+}
+
+// section 223
+@color-223: lighten(@base, 23%);
+.block-223 {
+  .mixin(223px; 3px);
+  color: @color-223;
+  &:extend(.base all);
+  &-elem when (223 > 10) { margin: ~"calc(100% - 223px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-223)) { color: fade(@color-223, 50%); }
+  @r: { color: red; };
+  width: (223px * 2);
+  @str-223: ~"223";
+}
+
+// section 224
+@color-224: lighten(@base, 24%);
+.block-224 {
+  .mixin(224px; 3px);
+  color: @color-224;
+  &:extend(.base all);
+  &-elem when (224 > 10) { margin: ~"calc(100% - 224px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-224)) { color: fade(@color-224, 50%); }
+  @r: { color: red; };
+  width: (224px * 2);
+  @str-224: ~"224";
+}
+
+// section 225
+@color-225: lighten(@base, 25%);
+.block-225 {
+  .mixin(225px; 3px);
+  color: @color-225;
+  &:extend(.base all);
+  &-elem when (225 > 10) { margin: ~"calc(100% - 225px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-225)) { color: fade(@color-225, 50%); }
+  @r: { color: red; };
+  width: (225px * 2);
+  @str-225: ~"225";
+}
+
+// section 226
+@color-226: lighten(@base, 26%);
+.block-226 {
+  .mixin(226px; 3px);
+  color: @color-226;
+  &:extend(.base all);
+  &-elem when (226 > 10) { margin: ~"calc(100% - 226px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-226)) { color: fade(@color-226, 50%); }
+  @r: { color: red; };
+  width: (226px * 2);
+  @str-226: ~"226";
+}
+
+// section 227
+@color-227: lighten(@base, 27%);
+.block-227 {
+  .mixin(227px; 3px);
+  color: @color-227;
+  &:extend(.base all);
+  &-elem when (227 > 10) { margin: ~"calc(100% - 227px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-227)) { color: fade(@color-227, 50%); }
+  @r: { color: red; };
+  width: (227px * 2);
+  @str-227: ~"227";
+}
+
+// section 228
+@color-228: lighten(@base, 28%);
+.block-228 {
+  .mixin(228px; 3px);
+  color: @color-228;
+  &:extend(.base all);
+  &-elem when (228 > 10) { margin: ~"calc(100% - 228px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-228)) { color: fade(@color-228, 50%); }
+  @r: { color: red; };
+  width: (228px * 2);
+  @str-228: ~"228";
+}
+
+// section 229
+@color-229: lighten(@base, 29%);
+.block-229 {
+  .mixin(229px; 3px);
+  color: @color-229;
+  &:extend(.base all);
+  &-elem when (229 > 10) { margin: ~"calc(100% - 229px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-229)) { color: fade(@color-229, 50%); }
+  @r: { color: red; };
+  width: (229px * 2);
+  @str-229: ~"229";
+}
+
+// section 230
+@color-230: lighten(@base, 30%);
+.block-230 {
+  .mixin(230px; 3px);
+  color: @color-230;
+  &:extend(.base all);
+  &-elem when (230 > 10) { margin: ~"calc(100% - 230px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-230)) { color: fade(@color-230, 50%); }
+  @r: { color: red; };
+  width: (230px * 2);
+  @str-230: ~"230";
+}
+
+// section 231
+@color-231: lighten(@base, 31%);
+.block-231 {
+  .mixin(231px; 3px);
+  color: @color-231;
+  &:extend(.base all);
+  &-elem when (231 > 10) { margin: ~"calc(100% - 231px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-231)) { color: fade(@color-231, 50%); }
+  @r: { color: red; };
+  width: (231px * 2);
+  @str-231: ~"231";
+}
+
+// section 232
+@color-232: lighten(@base, 32%);
+.block-232 {
+  .mixin(232px; 3px);
+  color: @color-232;
+  &:extend(.base all);
+  &-elem when (232 > 10) { margin: ~"calc(100% - 232px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-232)) { color: fade(@color-232, 50%); }
+  @r: { color: red; };
+  width: (232px * 2);
+  @str-232: ~"232";
+}
+
+// section 233
+@color-233: lighten(@base, 33%);
+.block-233 {
+  .mixin(233px; 3px);
+  color: @color-233;
+  &:extend(.base all);
+  &-elem when (233 > 10) { margin: ~"calc(100% - 233px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-233)) { color: fade(@color-233, 50%); }
+  @r: { color: red; };
+  width: (233px * 2);
+  @str-233: ~"233";
+}
+
+// section 234
+@color-234: lighten(@base, 34%);
+.block-234 {
+  .mixin(234px; 3px);
+  color: @color-234;
+  &:extend(.base all);
+  &-elem when (234 > 10) { margin: ~"calc(100% - 234px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-234)) { color: fade(@color-234, 50%); }
+  @r: { color: red; };
+  width: (234px * 2);
+  @str-234: ~"234";
+}
+
+// section 235
+@color-235: lighten(@base, 35%);
+.block-235 {
+  .mixin(235px; 3px);
+  color: @color-235;
+  &:extend(.base all);
+  &-elem when (235 > 10) { margin: ~"calc(100% - 235px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-235)) { color: fade(@color-235, 50%); }
+  @r: { color: red; };
+  width: (235px * 2);
+  @str-235: ~"235";
+}
+
+// section 236
+@color-236: lighten(@base, 36%);
+.block-236 {
+  .mixin(236px; 3px);
+  color: @color-236;
+  &:extend(.base all);
+  &-elem when (236 > 10) { margin: ~"calc(100% - 236px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-236)) { color: fade(@color-236, 50%); }
+  @r: { color: red; };
+  width: (236px * 2);
+  @str-236: ~"236";
+}
+
+// section 237
+@color-237: lighten(@base, 37%);
+.block-237 {
+  .mixin(237px; 3px);
+  color: @color-237;
+  &:extend(.base all);
+  &-elem when (237 > 10) { margin: ~"calc(100% - 237px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-237)) { color: fade(@color-237, 50%); }
+  @r: { color: red; };
+  width: (237px * 2);
+  @str-237: ~"237";
+}
+
+// section 238
+@color-238: lighten(@base, 38%);
+.block-238 {
+  .mixin(238px; 3px);
+  color: @color-238;
+  &:extend(.base all);
+  &-elem when (238 > 10) { margin: ~"calc(100% - 238px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-238)) { color: fade(@color-238, 50%); }
+  @r: { color: red; };
+  width: (238px * 2);
+  @str-238: ~"238";
+}
+
+// section 239
+@color-239: lighten(@base, 39%);
+.block-239 {
+  .mixin(239px; 3px);
+  color: @color-239;
+  &:extend(.base all);
+  &-elem when (239 > 10) { margin: ~"calc(100% - 239px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-239)) { color: fade(@color-239, 50%); }
+  @r: { color: red; };
+  width: (239px * 2);
+  @str-239: ~"239";
+}
+
+// section 240
+@color-240: lighten(@base, 40%);
+.block-240 {
+  .mixin(240px; 3px);
+  color: @color-240;
+  &:extend(.base all);
+  &-elem when (240 > 10) { margin: ~"calc(100% - 240px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-240)) { color: fade(@color-240, 50%); }
+  @r: { color: red; };
+  width: (240px * 2);
+  @str-240: ~"240";
+}
+
+// section 241
+@color-241: lighten(@base, 41%);
+.block-241 {
+  .mixin(241px; 3px);
+  color: @color-241;
+  &:extend(.base all);
+  &-elem when (241 > 10) { margin: ~"calc(100% - 241px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-241)) { color: fade(@color-241, 50%); }
+  @r: { color: red; };
+  width: (241px * 2);
+  @str-241: ~"241";
+}
+
+// section 242
+@color-242: lighten(@base, 42%);
+.block-242 {
+  .mixin(242px; 3px);
+  color: @color-242;
+  &:extend(.base all);
+  &-elem when (242 > 10) { margin: ~"calc(100% - 242px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-242)) { color: fade(@color-242, 50%); }
+  @r: { color: red; };
+  width: (242px * 2);
+  @str-242: ~"242";
+}
+
+// section 243
+@color-243: lighten(@base, 43%);
+.block-243 {
+  .mixin(243px; 3px);
+  color: @color-243;
+  &:extend(.base all);
+  &-elem when (243 > 10) { margin: ~"calc(100% - 243px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-243)) { color: fade(@color-243, 50%); }
+  @r: { color: red; };
+  width: (243px * 2);
+  @str-243: ~"243";
+}
+
+// section 244
+@color-244: lighten(@base, 44%);
+.block-244 {
+  .mixin(244px; 3px);
+  color: @color-244;
+  &:extend(.base all);
+  &-elem when (244 > 10) { margin: ~"calc(100% - 244px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-244)) { color: fade(@color-244, 50%); }
+  @r: { color: red; };
+  width: (244px * 2);
+  @str-244: ~"244";
+}
+
+// section 245
+@color-245: lighten(@base, 45%);
+.block-245 {
+  .mixin(245px; 3px);
+  color: @color-245;
+  &:extend(.base all);
+  &-elem when (245 > 10) { margin: ~"calc(100% - 245px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-245)) { color: fade(@color-245, 50%); }
+  @r: { color: red; };
+  width: (245px * 2);
+  @str-245: ~"245";
+}
+
+// section 246
+@color-246: lighten(@base, 46%);
+.block-246 {
+  .mixin(246px; 3px);
+  color: @color-246;
+  &:extend(.base all);
+  &-elem when (246 > 10) { margin: ~"calc(100% - 246px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-246)) { color: fade(@color-246, 50%); }
+  @r: { color: red; };
+  width: (246px * 2);
+  @str-246: ~"246";
+}
+
+// section 247
+@color-247: lighten(@base, 47%);
+.block-247 {
+  .mixin(247px; 3px);
+  color: @color-247;
+  &:extend(.base all);
+  &-elem when (247 > 10) { margin: ~"calc(100% - 247px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-247)) { color: fade(@color-247, 50%); }
+  @r: { color: red; };
+  width: (247px * 2);
+  @str-247: ~"247";
+}
+
+// section 248
+@color-248: lighten(@base, 48%);
+.block-248 {
+  .mixin(248px; 3px);
+  color: @color-248;
+  &:extend(.base all);
+  &-elem when (248 > 10) { margin: ~"calc(100% - 248px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-248)) { color: fade(@color-248, 50%); }
+  @r: { color: red; };
+  width: (248px * 2);
+  @str-248: ~"248";
+}
+
+// section 249
+@color-249: lighten(@base, 49%);
+.block-249 {
+  .mixin(249px; 3px);
+  color: @color-249;
+  &:extend(.base all);
+  &-elem when (249 > 10) { margin: ~"calc(100% - 249px)"; }
+  @media (min-width: 768px) { float: left; }
+  .guard() when (iscolor(@color-249)) { color: fade(@color-249, 50%); }
+  @r: { color: red; };
+  width: (249px * 2);
+  @str-249: ~"249";
+}

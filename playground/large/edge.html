@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Edge cases</title>
+<style>
+.ib{display:inline-block;width:30px;height:12px;background:#09f}
+my-a,my-b,x-c{display:inline-block;background:#fc0}
+.card{color:red;&:hover{color:blue}& .inner{font-weight:bold}}
+@layer base{.layered{color:green}}
+@container (min-width: 100px){.cq{color:purple}}
+.has:has(> b){outline:1px solid}
+.nest{.child{margin:1px}}
+@property --x{syntax:'<length>';inherits:false;initial-value:0px}
+.sp{margin:calc( 1px + 2px ) ;color:rgb(0 0 0 / 50%)}
+</style></head><body>
+<p><my-a>1</my-a><my-b>2</my-b><x-c>3</x-c></p>
+<p><svg width="10" height="10"><rect width="10" height="10"/></svg><svg width="10" height="10"><rect width="10" height="10"/></svg></p>
+<p><select><option>a</option></select><select><option>b</option></select></p>
+<p><video width="20" height="10"></video><audio></audio><canvas width="20" height="10"></canvas><iframe width="20" height="10"></iframe></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="10" height="10" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="10" height="10" alt=""></p>
+<p><input size="3"><input size="3"><button>b</button><button>c</button><label>l</label><label>m</label></p>
+<p>a<!-- c -->b<!-- d --> c</p>
+<p><span class="ib"></span><span class="ib"></span><b>x</b><i>y</i><u>z</u><small>s</small><mark>m</mark><kbd>k</kbd><time>t</time><output>o</output><progress value="1" max="2"></progress><meter value="1"></meter></p>
+<p>Ends with inline<b>bold</b></p>
+<p>Unclosed para
+<p>Next para<ul><li>one<li>two</ul>
+<table><tr><td>a<td>b</table>
+<div>text <span>inline</span>text</div>
+<div><div>block</div><div>block2</div></div>
+<p>Text&nbsp;<b>&nbsp;bold&nbsp;</b>&nbsp;</p>
+<p>&lt;not a tag&gt; and a < b and c > d</p>
+<p title="x &quot;q&quot; y" data-json='{"a":"b c"}'>attrs</p>
+<a href="#"><div>block in link</div></a>
+<p><object width="10" height="10"></object><embed width="10" height="10"></p>
+<math><mi>x</mi><mo>+</mo><mn>1</mn></math><math><mi>y</mi></math>
+<p><ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby></p>
+<p><q>quote</q><q>quote2</q><cite>c</cite><dfn>d</dfn><s>s</s><del>d</del><ins>i</ins><bdi>b</bdi><data value="1">d</data></p>
+<p class="card">card <span class="inner">inner</span></p><p class="layered">L</p><div class="cq">CQ</div><p class="has"><b>has</b></p><div class="nest"><p class="child">c</p></div>
+<p class="sp" style="color : red ; margin : 0 auto">inline style</p>
+<div id="out"></div>
+<script>document.getElementById('out').textContent = getComputedStyle(document.querySelector('.card')).color + ' ' + getComputedStyle(document.querySelector('.inner')).fontWeight + ' ' + getComputedStyle(document.querySelector('.layered')).color + ' ' + getComputedStyle(document.querySelector('.cq')).color + ' ' + getComputedStyle(document.querySelector('.child')).marginTop + ' ' + getComputedStyle(document.querySelector('.sp')).marginTop</script>
+</body></html>

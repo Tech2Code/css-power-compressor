@@ -6,4 +6,5 @@ dist/*.txt
 .vscode-test/
 test-reports/
 FINAL-QA-REPORT.md
-playground/
+playground/*
+!playground/large/

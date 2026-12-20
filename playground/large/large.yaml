@@ -1,0 +1,4950 @@
+---
+# document 0
+name: service-0
+version: "1.0"
+anchors:
+  base: &base0
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base0
+    timeout: 60s
+script: |
+  echo "line one 0"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 0]
+  - {flow: map, n: 0}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 1
+name: service-1
+version: "1.1"
+anchors:
+  base: &base1
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base1
+    timeout: 60s
+script: |
+  echo "line one 1"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 1]
+  - {flow: map, n: 1}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 2
+name: service-2
+version: "1.2"
+anchors:
+  base: &base2
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base2
+    timeout: 60s
+script: |
+  echo "line one 2"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 2]
+  - {flow: map, n: 2}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 3
+name: service-3
+version: "1.3"
+anchors:
+  base: &base3
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base3
+    timeout: 60s
+script: |
+  echo "line one 3"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 3]
+  - {flow: map, n: 3}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 4
+name: service-4
+version: "1.4"
+anchors:
+  base: &base4
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base4
+    timeout: 60s
+script: |
+  echo "line one 4"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 4]
+  - {flow: map, n: 4}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 5
+name: service-5
+version: "1.5"
+anchors:
+  base: &base5
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base5
+    timeout: 60s
+script: |
+  echo "line one 5"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 5]
+  - {flow: map, n: 5}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 6
+name: service-6
+version: "1.6"
+anchors:
+  base: &base6
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base6
+    timeout: 60s
+script: |
+  echo "line one 6"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 6]
+  - {flow: map, n: 6}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 7
+name: service-7
+version: "1.7"
+anchors:
+  base: &base7
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base7
+    timeout: 60s
+script: |
+  echo "line one 7"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 7]
+  - {flow: map, n: 7}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 8
+name: service-8
+version: "1.8"
+anchors:
+  base: &base8
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base8
+    timeout: 60s
+script: |
+  echo "line one 8"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 8]
+  - {flow: map, n: 8}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 9
+name: service-9
+version: "1.9"
+anchors:
+  base: &base9
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base9
+    timeout: 60s
+script: |
+  echo "line one 9"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 9]
+  - {flow: map, n: 9}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 10
+name: service-10
+version: "1.10"
+anchors:
+  base: &base10
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base10
+    timeout: 60s
+script: |
+  echo "line one 10"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 10]
+  - {flow: map, n: 10}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-11
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 11
+name: service-11
+version: "1.11"
+anchors:
+  base: &base11
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base11
+    timeout: 60s
+script: |
+  echo "line one 11"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 11]
+  - {flow: map, n: 11}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-12
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 12
+name: service-12
+version: "1.12"
+anchors:
+  base: &base12
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base12
+    timeout: 60s
+script: |
+  echo "line one 12"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 12]
+  - {flow: map, n: 12}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-13
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 13
+name: service-13
+version: "1.13"
+anchors:
+  base: &base13
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base13
+    timeout: 60s
+script: |
+  echo "line one 13"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 13]
+  - {flow: map, n: 13}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-14
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 14
+name: service-14
+version: "1.14"
+anchors:
+  base: &base14
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base14
+    timeout: 60s
+script: |
+  echo "line one 14"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 14]
+  - {flow: map, n: 14}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-15
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 15
+name: service-15
+version: "1.15"
+anchors:
+  base: &base15
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base15
+    timeout: 60s
+script: |
+  echo "line one 15"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 15]
+  - {flow: map, n: 15}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-16
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 16
+name: service-16
+version: "1.16"
+anchors:
+  base: &base16
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base16
+    timeout: 60s
+script: |
+  echo "line one 16"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 16]
+  - {flow: map, n: 16}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-17
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 17
+name: service-17
+version: "1.17"
+anchors:
+  base: &base17
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base17
+    timeout: 60s
+script: |
+  echo "line one 17"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 17]
+  - {flow: map, n: 17}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-18
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 18
+name: service-18
+version: "1.18"
+anchors:
+  base: &base18
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base18
+    timeout: 60s
+script: |
+  echo "line one 18"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 18]
+  - {flow: map, n: 18}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-19
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 19
+name: service-19
+version: "1.19"
+anchors:
+  base: &base19
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base19
+    timeout: 60s
+script: |
+  echo "line one 19"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 19]
+  - {flow: map, n: 19}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-20
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 20
+name: service-20
+version: "1.20"
+anchors:
+  base: &base20
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base20
+    timeout: 60s
+script: |
+  echo "line one 20"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 20]
+  - {flow: map, n: 20}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-21
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 21
+name: service-21
+version: "1.21"
+anchors:
+  base: &base21
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base21
+    timeout: 60s
+script: |
+  echo "line one 21"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 21]
+  - {flow: map, n: 21}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-22
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 22
+name: service-22
+version: "1.22"
+anchors:
+  base: &base22
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base22
+    timeout: 60s
+script: |
+  echo "line one 22"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 22]
+  - {flow: map, n: 22}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-23
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 23
+name: service-23
+version: "1.23"
+anchors:
+  base: &base23
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base23
+    timeout: 60s
+script: |
+  echo "line one 23"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 23]
+  - {flow: map, n: 23}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-24
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 24
+name: service-24
+version: "1.24"
+anchors:
+  base: &base24
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base24
+    timeout: 60s
+script: |
+  echo "line one 24"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 24]
+  - {flow: map, n: 24}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-25
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 25
+name: service-25
+version: "1.25"
+anchors:
+  base: &base25
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base25
+    timeout: 60s
+script: |
+  echo "line one 25"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 25]
+  - {flow: map, n: 25}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-26
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 26
+name: service-26
+version: "1.26"
+anchors:
+  base: &base26
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base26
+    timeout: 60s
+script: |
+  echo "line one 26"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 26]
+  - {flow: map, n: 26}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-27
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 27
+name: service-27
+version: "1.27"
+anchors:
+  base: &base27
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base27
+    timeout: 60s
+script: |
+  echo "line one 27"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 27]
+  - {flow: map, n: 27}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-28
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 28
+name: service-28
+version: "1.28"
+anchors:
+  base: &base28
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base28
+    timeout: 60s
+script: |
+  echo "line one 28"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 28]
+  - {flow: map, n: 28}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 29
+name: service-29
+version: "1.29"
+anchors:
+  base: &base29
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base29
+    timeout: 60s
+script: |
+  echo "line one 29"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 29]
+  - {flow: map, n: 29}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 30
+name: service-30
+version: "1.30"
+anchors:
+  base: &base30
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base30
+    timeout: 60s
+script: |
+  echo "line one 30"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 30]
+  - {flow: map, n: 30}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 31
+name: service-31
+version: "1.31"
+anchors:
+  base: &base31
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base31
+    timeout: 60s
+script: |
+  echo "line one 31"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 31]
+  - {flow: map, n: 31}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 32
+name: service-32
+version: "1.32"
+anchors:
+  base: &base32
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base32
+    timeout: 60s
+script: |
+  echo "line one 32"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 32]
+  - {flow: map, n: 32}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 33
+name: service-33
+version: "1.33"
+anchors:
+  base: &base33
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base33
+    timeout: 60s
+script: |
+  echo "line one 33"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 33]
+  - {flow: map, n: 33}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 34
+name: service-34
+version: "1.34"
+anchors:
+  base: &base34
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base34
+    timeout: 60s
+script: |
+  echo "line one 34"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 34]
+  - {flow: map, n: 34}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 35
+name: service-35
+version: "1.35"
+anchors:
+  base: &base35
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base35
+    timeout: 60s
+script: |
+  echo "line one 35"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 35]
+  - {flow: map, n: 35}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 36
+name: service-36
+version: "1.36"
+anchors:
+  base: &base36
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base36
+    timeout: 60s
+script: |
+  echo "line one 36"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 36]
+  - {flow: map, n: 36}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 37
+name: service-37
+version: "1.37"
+anchors:
+  base: &base37
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base37
+    timeout: 60s
+script: |
+  echo "line one 37"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 37]
+  - {flow: map, n: 37}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 38
+name: service-38
+version: "1.38"
+anchors:
+  base: &base38
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base38
+    timeout: 60s
+script: |
+  echo "line one 38"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 38]
+  - {flow: map, n: 38}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-11
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 39
+name: service-39
+version: "1.39"
+anchors:
+  base: &base39
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base39
+    timeout: 60s
+script: |
+  echo "line one 39"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 39]
+  - {flow: map, n: 39}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-12
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 40
+name: service-40
+version: "1.40"
+anchors:
+  base: &base40
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base40
+    timeout: 60s
+script: |
+  echo "line one 40"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 40]
+  - {flow: map, n: 40}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-13
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 41
+name: service-41
+version: "1.41"
+anchors:
+  base: &base41
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base41
+    timeout: 60s
+script: |
+  echo "line one 41"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 41]
+  - {flow: map, n: 41}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-14
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 42
+name: service-42
+version: "1.42"
+anchors:
+  base: &base42
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base42
+    timeout: 60s
+script: |
+  echo "line one 42"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 42]
+  - {flow: map, n: 42}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-15
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 43
+name: service-43
+version: "1.43"
+anchors:
+  base: &base43
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base43
+    timeout: 60s
+script: |
+  echo "line one 43"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 43]
+  - {flow: map, n: 43}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-16
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 44
+name: service-44
+version: "1.44"
+anchors:
+  base: &base44
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base44
+    timeout: 60s
+script: |
+  echo "line one 44"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 44]
+  - {flow: map, n: 44}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-17
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 45
+name: service-45
+version: "1.45"
+anchors:
+  base: &base45
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base45
+    timeout: 60s
+script: |
+  echo "line one 45"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 45]
+  - {flow: map, n: 45}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-18
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 46
+name: service-46
+version: "1.46"
+anchors:
+  base: &base46
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base46
+    timeout: 60s
+script: |
+  echo "line one 46"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 46]
+  - {flow: map, n: 46}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-19
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 47
+name: service-47
+version: "1.47"
+anchors:
+  base: &base47
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base47
+    timeout: 60s
+script: |
+  echo "line one 47"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 47]
+  - {flow: map, n: 47}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-20
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 48
+name: service-48
+version: "1.48"
+anchors:
+  base: &base48
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base48
+    timeout: 60s
+script: |
+  echo "line one 48"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 48]
+  - {flow: map, n: 48}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-21
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 49
+name: service-49
+version: "1.49"
+anchors:
+  base: &base49
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base49
+    timeout: 60s
+script: |
+  echo "line one 49"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 49]
+  - {flow: map, n: 49}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-22
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 50
+name: service-50
+version: "1.50"
+anchors:
+  base: &base50
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base50
+    timeout: 60s
+script: |
+  echo "line one 50"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 50]
+  - {flow: map, n: 50}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-23
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 51
+name: service-51
+version: "1.51"
+anchors:
+  base: &base51
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base51
+    timeout: 60s
+script: |
+  echo "line one 51"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 51]
+  - {flow: map, n: 51}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-24
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 52
+name: service-52
+version: "1.52"
+anchors:
+  base: &base52
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base52
+    timeout: 60s
+script: |
+  echo "line one 52"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 52]
+  - {flow: map, n: 52}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-25
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 53
+name: service-53
+version: "1.53"
+anchors:
+  base: &base53
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base53
+    timeout: 60s
+script: |
+  echo "line one 53"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 53]
+  - {flow: map, n: 53}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-26
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 54
+name: service-54
+version: "1.54"
+anchors:
+  base: &base54
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base54
+    timeout: 60s
+script: |
+  echo "line one 54"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 54]
+  - {flow: map, n: 54}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-27
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 55
+name: service-55
+version: "1.55"
+anchors:
+  base: &base55
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base55
+    timeout: 60s
+script: |
+  echo "line one 55"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 55]
+  - {flow: map, n: 55}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-28
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 56
+name: service-56
+version: "1.56"
+anchors:
+  base: &base56
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base56
+    timeout: 60s
+script: |
+  echo "line one 56"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 56]
+  - {flow: map, n: 56}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 57
+name: service-57
+version: "1.57"
+anchors:
+  base: &base57
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base57
+    timeout: 60s
+script: |
+  echo "line one 57"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 57]
+  - {flow: map, n: 57}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 58
+name: service-58
+version: "1.58"
+anchors:
+  base: &base58
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base58
+    timeout: 60s
+script: |
+  echo "line one 58"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 58]
+  - {flow: map, n: 58}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 59
+name: service-59
+version: "1.59"
+anchors:
+  base: &base59
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base59
+    timeout: 60s
+script: |
+  echo "line one 59"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 59]
+  - {flow: map, n: 59}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 60
+name: service-60
+version: "1.60"
+anchors:
+  base: &base60
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base60
+    timeout: 60s
+script: |
+  echo "line one 60"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 60]
+  - {flow: map, n: 60}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 61
+name: service-61
+version: "1.61"
+anchors:
+  base: &base61
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base61
+    timeout: 60s
+script: |
+  echo "line one 61"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 61]
+  - {flow: map, n: 61}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 62
+name: service-62
+version: "1.62"
+anchors:
+  base: &base62
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base62
+    timeout: 60s
+script: |
+  echo "line one 62"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 62]
+  - {flow: map, n: 62}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 63
+name: service-63
+version: "1.63"
+anchors:
+  base: &base63
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base63
+    timeout: 60s
+script: |
+  echo "line one 63"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 63]
+  - {flow: map, n: 63}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 64
+name: service-64
+version: "1.64"
+anchors:
+  base: &base64
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base64
+    timeout: 60s
+script: |
+  echo "line one 64"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 64]
+  - {flow: map, n: 64}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 65
+name: service-65
+version: "1.65"
+anchors:
+  base: &base65
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base65
+    timeout: 60s
+script: |
+  echo "line one 65"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 65]
+  - {flow: map, n: 65}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 66
+name: service-66
+version: "1.66"
+anchors:
+  base: &base66
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base66
+    timeout: 60s
+script: |
+  echo "line one 66"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 66]
+  - {flow: map, n: 66}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-11
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 67
+name: service-67
+version: "1.67"
+anchors:
+  base: &base67
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base67
+    timeout: 60s
+script: |
+  echo "line one 67"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 67]
+  - {flow: map, n: 67}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-12
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 68
+name: service-68
+version: "1.68"
+anchors:
+  base: &base68
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base68
+    timeout: 60s
+script: |
+  echo "line one 68"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 68]
+  - {flow: map, n: 68}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-13
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 69
+name: service-69
+version: "1.69"
+anchors:
+  base: &base69
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base69
+    timeout: 60s
+script: |
+  echo "line one 69"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 69]
+  - {flow: map, n: 69}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-14
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 70
+name: service-70
+version: "1.70"
+anchors:
+  base: &base70
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base70
+    timeout: 60s
+script: |
+  echo "line one 70"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 70]
+  - {flow: map, n: 70}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-15
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 71
+name: service-71
+version: "1.71"
+anchors:
+  base: &base71
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base71
+    timeout: 60s
+script: |
+  echo "line one 71"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 71]
+  - {flow: map, n: 71}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-16
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 72
+name: service-72
+version: "1.72"
+anchors:
+  base: &base72
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base72
+    timeout: 60s
+script: |
+  echo "line one 72"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 72]
+  - {flow: map, n: 72}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-17
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 73
+name: service-73
+version: "1.73"
+anchors:
+  base: &base73
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base73
+    timeout: 60s
+script: |
+  echo "line one 73"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 73]
+  - {flow: map, n: 73}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-18
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 74
+name: service-74
+version: "1.74"
+anchors:
+  base: &base74
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base74
+    timeout: 60s
+script: |
+  echo "line one 74"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 74]
+  - {flow: map, n: 74}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-19
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 75
+name: service-75
+version: "1.75"
+anchors:
+  base: &base75
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base75
+    timeout: 60s
+script: |
+  echo "line one 75"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 75]
+  - {flow: map, n: 75}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-20
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 76
+name: service-76
+version: "1.76"
+anchors:
+  base: &base76
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base76
+    timeout: 60s
+script: |
+  echo "line one 76"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 76]
+  - {flow: map, n: 76}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-21
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 77
+name: service-77
+version: "1.77"
+anchors:
+  base: &base77
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base77
+    timeout: 60s
+script: |
+  echo "line one 77"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 77]
+  - {flow: map, n: 77}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-22
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 78
+name: service-78
+version: "1.78"
+anchors:
+  base: &base78
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base78
+    timeout: 60s
+script: |
+  echo "line one 78"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 78]
+  - {flow: map, n: 78}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-23
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 79
+name: service-79
+version: "1.79"
+anchors:
+  base: &base79
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base79
+    timeout: 60s
+script: |
+  echo "line one 79"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 79]
+  - {flow: map, n: 79}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-24
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 80
+name: service-80
+version: "1.80"
+anchors:
+  base: &base80
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base80
+    timeout: 60s
+script: |
+  echo "line one 80"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 80]
+  - {flow: map, n: 80}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-25
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 81
+name: service-81
+version: "1.81"
+anchors:
+  base: &base81
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base81
+    timeout: 60s
+script: |
+  echo "line one 81"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 81]
+  - {flow: map, n: 81}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-26
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 82
+name: service-82
+version: "1.82"
+anchors:
+  base: &base82
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base82
+    timeout: 60s
+script: |
+  echo "line one 82"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 82]
+  - {flow: map, n: 82}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-27
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 83
+name: service-83
+version: "1.83"
+anchors:
+  base: &base83
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base83
+    timeout: 60s
+script: |
+  echo "line one 83"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 83]
+  - {flow: map, n: 83}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-28
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 84
+name: service-84
+version: "1.84"
+anchors:
+  base: &base84
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base84
+    timeout: 60s
+script: |
+  echo "line one 84"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 84]
+  - {flow: map, n: 84}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 85
+name: service-85
+version: "1.85"
+anchors:
+  base: &base85
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base85
+    timeout: 60s
+script: |
+  echo "line one 85"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 85]
+  - {flow: map, n: 85}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 86
+name: service-86
+version: "1.86"
+anchors:
+  base: &base86
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base86
+    timeout: 60s
+script: |
+  echo "line one 86"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 86]
+  - {flow: map, n: 86}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 87
+name: service-87
+version: "1.87"
+anchors:
+  base: &base87
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base87
+    timeout: 60s
+script: |
+  echo "line one 87"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 87]
+  - {flow: map, n: 87}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 88
+name: service-88
+version: "1.88"
+anchors:
+  base: &base88
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base88
+    timeout: 60s
+script: |
+  echo "line one 88"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 88]
+  - {flow: map, n: 88}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 89
+name: service-89
+version: "1.89"
+anchors:
+  base: &base89
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base89
+    timeout: 60s
+script: |
+  echo "line one 89"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 89]
+  - {flow: map, n: 89}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 90
+name: service-90
+version: "1.90"
+anchors:
+  base: &base90
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base90
+    timeout: 60s
+script: |
+  echo "line one 90"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 90]
+  - {flow: map, n: 90}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 91
+name: service-91
+version: "1.91"
+anchors:
+  base: &base91
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base91
+    timeout: 60s
+script: |
+  echo "line one 91"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 91]
+  - {flow: map, n: 91}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 92
+name: service-92
+version: "1.92"
+anchors:
+  base: &base92
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base92
+    timeout: 60s
+script: |
+  echo "line one 92"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 92]
+  - {flow: map, n: 92}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 93
+name: service-93
+version: "1.93"
+anchors:
+  base: &base93
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base93
+    timeout: 60s
+script: |
+  echo "line one 93"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 93]
+  - {flow: map, n: 93}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 94
+name: service-94
+version: "1.94"
+anchors:
+  base: &base94
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base94
+    timeout: 60s
+script: |
+  echo "line one 94"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 94]
+  - {flow: map, n: 94}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-11
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 95
+name: service-95
+version: "1.95"
+anchors:
+  base: &base95
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base95
+    timeout: 60s
+script: |
+  echo "line one 95"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 95]
+  - {flow: map, n: 95}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-12
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 96
+name: service-96
+version: "1.96"
+anchors:
+  base: &base96
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base96
+    timeout: 60s
+script: |
+  echo "line one 96"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 96]
+  - {flow: map, n: 96}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-13
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 97
+name: service-97
+version: "1.97"
+anchors:
+  base: &base97
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base97
+    timeout: 60s
+script: |
+  echo "line one 97"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 97]
+  - {flow: map, n: 97}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-14
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 98
+name: service-98
+version: "1.98"
+anchors:
+  base: &base98
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base98
+    timeout: 60s
+script: |
+  echo "line one 98"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 98]
+  - {flow: map, n: 98}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-15
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 99
+name: service-99
+version: "1.99"
+anchors:
+  base: &base99
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base99
+    timeout: 60s
+script: |
+  echo "line one 99"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 99]
+  - {flow: map, n: 99}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-16
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 100
+name: service-100
+version: "1.100"
+anchors:
+  base: &base100
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base100
+    timeout: 60s
+script: |
+  echo "line one 100"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 100]
+  - {flow: map, n: 100}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-17
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 101
+name: service-101
+version: "1.101"
+anchors:
+  base: &base101
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base101
+    timeout: 60s
+script: |
+  echo "line one 101"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 101]
+  - {flow: map, n: 101}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-18
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 102
+name: service-102
+version: "1.102"
+anchors:
+  base: &base102
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base102
+    timeout: 60s
+script: |
+  echo "line one 102"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 102]
+  - {flow: map, n: 102}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-19
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 103
+name: service-103
+version: "1.103"
+anchors:
+  base: &base103
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base103
+    timeout: 60s
+script: |
+  echo "line one 103"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 103]
+  - {flow: map, n: 103}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-20
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 104
+name: service-104
+version: "1.104"
+anchors:
+  base: &base104
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base104
+    timeout: 60s
+script: |
+  echo "line one 104"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 104]
+  - {flow: map, n: 104}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-21
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 105
+name: service-105
+version: "1.105"
+anchors:
+  base: &base105
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base105
+    timeout: 60s
+script: |
+  echo "line one 105"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 105]
+  - {flow: map, n: 105}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-22
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 106
+name: service-106
+version: "1.106"
+anchors:
+  base: &base106
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base106
+    timeout: 60s
+script: |
+  echo "line one 106"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 106]
+  - {flow: map, n: 106}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-23
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 107
+name: service-107
+version: "1.107"
+anchors:
+  base: &base107
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base107
+    timeout: 60s
+script: |
+  echo "line one 107"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 107]
+  - {flow: map, n: 107}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-24
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 108
+name: service-108
+version: "1.108"
+anchors:
+  base: &base108
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base108
+    timeout: 60s
+script: |
+  echo "line one 108"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 108]
+  - {flow: map, n: 108}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-25
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 109
+name: service-109
+version: "1.109"
+anchors:
+  base: &base109
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base109
+    timeout: 60s
+script: |
+  echo "line one 109"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 109]
+  - {flow: map, n: 109}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-26
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 110
+name: service-110
+version: "1.110"
+anchors:
+  base: &base110
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base110
+    timeout: 60s
+script: |
+  echo "line one 110"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 110]
+  - {flow: map, n: 110}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-27
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 111
+name: service-111
+version: "1.111"
+anchors:
+  base: &base111
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base111
+    timeout: 60s
+script: |
+  echo "line one 111"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 111]
+  - {flow: map, n: 111}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-28
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 112
+name: service-112
+version: "1.112"
+anchors:
+  base: &base112
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base112
+    timeout: 60s
+script: |
+  echo "line one 112"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 112]
+  - {flow: map, n: 112}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 113
+name: service-113
+version: "1.113"
+anchors:
+  base: &base113
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base113
+    timeout: 60s
+script: |
+  echo "line one 113"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 113]
+  - {flow: map, n: 113}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 114
+name: service-114
+version: "1.114"
+anchors:
+  base: &base114
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base114
+    timeout: 60s
+script: |
+  echo "line one 114"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 114]
+  - {flow: map, n: 114}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 115
+name: service-115
+version: "1.115"
+anchors:
+  base: &base115
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base115
+    timeout: 60s
+script: |
+  echo "line one 115"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 115]
+  - {flow: map, n: 115}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 116
+name: service-116
+version: "1.116"
+anchors:
+  base: &base116
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base116
+    timeout: 60s
+script: |
+  echo "line one 116"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 116]
+  - {flow: map, n: 116}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 117
+name: service-117
+version: "1.117"
+anchors:
+  base: &base117
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base117
+    timeout: 60s
+script: |
+  echo "line one 117"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 117]
+  - {flow: map, n: 117}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 118
+name: service-118
+version: "1.118"
+anchors:
+  base: &base118
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base118
+    timeout: 60s
+script: |
+  echo "line one 118"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 118]
+  - {flow: map, n: 118}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 119
+name: service-119
+version: "1.119"
+anchors:
+  base: &base119
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base119
+    timeout: 60s
+script: |
+  echo "line one 119"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 119]
+  - {flow: map, n: 119}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 120
+name: service-120
+version: "1.120"
+anchors:
+  base: &base120
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base120
+    timeout: 60s
+script: |
+  echo "line one 120"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 120]
+  - {flow: map, n: 120}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 121
+name: service-121
+version: "1.121"
+anchors:
+  base: &base121
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base121
+    timeout: 60s
+script: |
+  echo "line one 121"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 121]
+  - {flow: map, n: 121}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 122
+name: service-122
+version: "1.122"
+anchors:
+  base: &base122
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base122
+    timeout: 60s
+script: |
+  echo "line one 122"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 122]
+  - {flow: map, n: 122}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-11
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 123
+name: service-123
+version: "1.123"
+anchors:
+  base: &base123
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base123
+    timeout: 60s
+script: |
+  echo "line one 123"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 123]
+  - {flow: map, n: 123}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-12
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 124
+name: service-124
+version: "1.124"
+anchors:
+  base: &base124
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base124
+    timeout: 60s
+script: |
+  echo "line one 124"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 124]
+  - {flow: map, n: 124}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-13
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 125
+name: service-125
+version: "1.125"
+anchors:
+  base: &base125
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base125
+    timeout: 60s
+script: |
+  echo "line one 125"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 125]
+  - {flow: map, n: 125}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-14
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 126
+name: service-126
+version: "1.126"
+anchors:
+  base: &base126
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base126
+    timeout: 60s
+script: |
+  echo "line one 126"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 126]
+  - {flow: map, n: 126}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-15
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 127
+name: service-127
+version: "1.127"
+anchors:
+  base: &base127
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base127
+    timeout: 60s
+script: |
+  echo "line one 127"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 127]
+  - {flow: map, n: 127}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-16
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 128
+name: service-128
+version: "1.128"
+anchors:
+  base: &base128
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base128
+    timeout: 60s
+script: |
+  echo "line one 128"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 128]
+  - {flow: map, n: 128}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-17
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 129
+name: service-129
+version: "1.129"
+anchors:
+  base: &base129
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base129
+    timeout: 60s
+script: |
+  echo "line one 129"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 129]
+  - {flow: map, n: 129}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-18
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 130
+name: service-130
+version: "1.130"
+anchors:
+  base: &base130
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base130
+    timeout: 60s
+script: |
+  echo "line one 130"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 130]
+  - {flow: map, n: 130}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-19
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 131
+name: service-131
+version: "1.131"
+anchors:
+  base: &base131
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base131
+    timeout: 60s
+script: |
+  echo "line one 131"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 131]
+  - {flow: map, n: 131}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-20
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 132
+name: service-132
+version: "1.132"
+anchors:
+  base: &base132
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base132
+    timeout: 60s
+script: |
+  echo "line one 132"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 132]
+  - {flow: map, n: 132}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-21
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 133
+name: service-133
+version: "1.133"
+anchors:
+  base: &base133
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base133
+    timeout: 60s
+script: |
+  echo "line one 133"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 133]
+  - {flow: map, n: 133}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-22
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 134
+name: service-134
+version: "1.134"
+anchors:
+  base: &base134
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base134
+    timeout: 60s
+script: |
+  echo "line one 134"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 134]
+  - {flow: map, n: 134}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-23
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 135
+name: service-135
+version: "1.135"
+anchors:
+  base: &base135
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base135
+    timeout: 60s
+script: |
+  echo "line one 135"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 135]
+  - {flow: map, n: 135}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-24
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 136
+name: service-136
+version: "1.136"
+anchors:
+  base: &base136
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base136
+    timeout: 60s
+script: |
+  echo "line one 136"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 136]
+  - {flow: map, n: 136}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-25
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 137
+name: service-137
+version: "1.137"
+anchors:
+  base: &base137
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base137
+    timeout: 60s
+script: |
+  echo "line one 137"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 137]
+  - {flow: map, n: 137}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-26
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 138
+name: service-138
+version: "1.138"
+anchors:
+  base: &base138
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base138
+    timeout: 60s
+script: |
+  echo "line one 138"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 138]
+  - {flow: map, n: 138}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-27
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 139
+name: service-139
+version: "1.139"
+anchors:
+  base: &base139
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base139
+    timeout: 60s
+script: |
+  echo "line one 139"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 139]
+  - {flow: map, n: 139}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-28
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 140
+name: service-140
+version: "1.140"
+anchors:
+  base: &base140
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base140
+    timeout: 60s
+script: |
+  echo "line one 140"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 140]
+  - {flow: map, n: 140}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-01
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 141
+name: service-141
+version: "1.141"
+anchors:
+  base: &base141
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base141
+    timeout: 60s
+script: |
+  echo "line one 141"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 141]
+  - {flow: map, n: 141}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-02
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 142
+name: service-142
+version: "1.142"
+anchors:
+  base: &base142
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base142
+    timeout: 60s
+script: |
+  echo "line one 142"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 142]
+  - {flow: map, n: 142}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-03
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 143
+name: service-143
+version: "1.143"
+anchors:
+  base: &base143
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base143
+    timeout: 60s
+script: |
+  echo "line one 143"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 143]
+  - {flow: map, n: 143}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-04
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 144
+name: service-144
+version: "1.144"
+anchors:
+  base: &base144
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base144
+    timeout: 60s
+script: |
+  echo "line one 144"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 144]
+  - {flow: map, n: 144}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-05
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 145
+name: service-145
+version: "1.145"
+anchors:
+  base: &base145
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base145
+    timeout: 60s
+script: |
+  echo "line one 145"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 145]
+  - {flow: map, n: 145}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-06
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 146
+name: service-146
+version: "1.146"
+anchors:
+  base: &base146
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base146
+    timeout: 60s
+script: |
+  echo "line one 146"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 146]
+  - {flow: map, n: 146}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-07
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 147
+name: service-147
+version: "1.147"
+anchors:
+  base: &base147
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base147
+    timeout: 60s
+script: |
+  echo "line one 147"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 147]
+  - {flow: map, n: 147}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-08
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 148
+name: service-148
+version: "1.148"
+anchors:
+  base: &base148
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base148
+    timeout: 60s
+script: |
+  echo "line one 148"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 148]
+  - {flow: map, n: 148}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-09
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'
+---
+# document 149
+name: service-149
+version: "1.149"
+anchors:
+  base: &base149
+    retries: 3
+    timeout: 30s
+  derived:
+    <<: *base149
+    timeout: 60s
+script: |
+  echo "line one 149"
+    indented line
+  last line
+folded: >-
+  folded text that
+  continues here
+keep: |+
+  keep trailing
+
+list:
+  - one
+  - "two: quoted"
+  - [flow, seq, 149]
+  - {flow: map, n: 149}
+  -   key: value
+      other: 2
+empty:
+nulls: ~
+bool: yes
+date: 2024-01-10
+long_string: 'single quoted with '' escape and a very long text that goes well beyond eighty characters wide'

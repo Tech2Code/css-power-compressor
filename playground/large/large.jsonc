@@ -1,0 +1,1804 @@
+// JSON with comments
+{
+  /* block 0 */
+  "key0": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 1 */
+  "key1": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 2 */
+  "key2": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 3 */
+  "key3": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 4 */
+  "key4": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 5 */
+  "key5": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 6 */
+  "key6": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 7 */
+  "key7": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 8 */
+  "key8": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 9 */
+  "key9": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 10 */
+  "key10": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 11 */
+  "key11": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 12 */
+  "key12": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 13 */
+  "key13": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 14 */
+  "key14": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 15 */
+  "key15": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 16 */
+  "key16": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 17 */
+  "key17": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 18 */
+  "key18": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 19 */
+  "key19": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 20 */
+  "key20": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 21 */
+  "key21": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 22 */
+  "key22": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 23 */
+  "key23": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 24 */
+  "key24": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 25 */
+  "key25": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 26 */
+  "key26": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 27 */
+  "key27": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 28 */
+  "key28": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 29 */
+  "key29": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 30 */
+  "key30": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 31 */
+  "key31": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 32 */
+  "key32": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 33 */
+  "key33": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 34 */
+  "key34": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 35 */
+  "key35": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 36 */
+  "key36": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 37 */
+  "key37": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 38 */
+  "key38": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 39 */
+  "key39": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 40 */
+  "key40": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 41 */
+  "key41": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 42 */
+  "key42": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 43 */
+  "key43": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 44 */
+  "key44": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 45 */
+  "key45": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 46 */
+  "key46": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 47 */
+  "key47": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 48 */
+  "key48": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 49 */
+  "key49": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 50 */
+  "key50": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 51 */
+  "key51": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 52 */
+  "key52": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 53 */
+  "key53": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 54 */
+  "key54": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 55 */
+  "key55": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 56 */
+  "key56": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 57 */
+  "key57": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 58 */
+  "key58": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 59 */
+  "key59": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 60 */
+  "key60": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 61 */
+  "key61": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 62 */
+  "key62": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 63 */
+  "key63": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 64 */
+  "key64": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 65 */
+  "key65": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 66 */
+  "key66": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 67 */
+  "key67": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 68 */
+  "key68": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 69 */
+  "key69": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 70 */
+  "key70": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 71 */
+  "key71": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 72 */
+  "key72": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 73 */
+  "key73": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 74 */
+  "key74": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 75 */
+  "key75": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 76 */
+  "key76": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 77 */
+  "key77": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 78 */
+  "key78": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 79 */
+  "key79": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 80 */
+  "key80": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 81 */
+  "key81": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 82 */
+  "key82": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 83 */
+  "key83": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 84 */
+  "key84": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 85 */
+  "key85": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 86 */
+  "key86": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 87 */
+  "key87": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 88 */
+  "key88": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 89 */
+  "key89": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 90 */
+  "key90": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 91 */
+  "key91": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 92 */
+  "key92": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 93 */
+  "key93": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 94 */
+  "key94": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 95 */
+  "key95": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 96 */
+  "key96": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 97 */
+  "key97": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 98 */
+  "key98": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 99 */
+  "key99": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 100 */
+  "key100": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 101 */
+  "key101": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 102 */
+  "key102": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 103 */
+  "key103": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 104 */
+  "key104": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 105 */
+  "key105": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 106 */
+  "key106": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 107 */
+  "key107": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 108 */
+  "key108": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 109 */
+  "key109": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 110 */
+  "key110": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 111 */
+  "key111": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 112 */
+  "key112": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 113 */
+  "key113": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 114 */
+  "key114": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 115 */
+  "key115": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 116 */
+  "key116": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 117 */
+  "key117": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 118 */
+  "key118": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 119 */
+  "key119": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 120 */
+  "key120": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 121 */
+  "key121": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 122 */
+  "key122": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 123 */
+  "key123": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 124 */
+  "key124": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 125 */
+  "key125": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 126 */
+  "key126": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 127 */
+  "key127": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 128 */
+  "key128": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 129 */
+  "key129": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 130 */
+  "key130": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 131 */
+  "key131": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 132 */
+  "key132": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 133 */
+  "key133": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 134 */
+  "key134": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 135 */
+  "key135": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 136 */
+  "key136": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 137 */
+  "key137": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 138 */
+  "key138": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 139 */
+  "key139": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 140 */
+  "key140": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 141 */
+  "key141": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 142 */
+  "key142": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 143 */
+  "key143": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 144 */
+  "key144": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 145 */
+  "key145": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 146 */
+  "key146": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 147 */
+  "key147": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 148 */
+  "key148": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 149 */
+  "key149": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 150 */
+  "key150": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 151 */
+  "key151": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 152 */
+  "key152": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 153 */
+  "key153": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 154 */
+  "key154": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 155 */
+  "key155": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 156 */
+  "key156": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 157 */
+  "key157": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 158 */
+  "key158": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 159 */
+  "key159": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 160 */
+  "key160": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 161 */
+  "key161": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 162 */
+  "key162": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 163 */
+  "key163": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 164 */
+  "key164": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 165 */
+  "key165": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 166 */
+  "key166": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 167 */
+  "key167": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 168 */
+  "key168": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 169 */
+  "key169": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 170 */
+  "key170": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 171 */
+  "key171": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 172 */
+  "key172": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 173 */
+  "key173": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 174 */
+  "key174": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 175 */
+  "key175": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 176 */
+  "key176": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 177 */
+  "key177": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 178 */
+  "key178": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 179 */
+  "key179": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 180 */
+  "key180": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 181 */
+  "key181": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 182 */
+  "key182": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 183 */
+  "key183": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 184 */
+  "key184": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 185 */
+  "key185": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 186 */
+  "key186": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 187 */
+  "key187": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 188 */
+  "key188": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 189 */
+  "key189": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 190 */
+  "key190": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 191 */
+  "key191": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 192 */
+  "key192": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 193 */
+  "key193": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 194 */
+  "key194": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 195 */
+  "key195": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 196 */
+  "key196": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 197 */
+  "key197": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 198 */
+  "key198": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 199 */
+  "key199": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 200 */
+  "key200": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 201 */
+  "key201": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 202 */
+  "key202": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 203 */
+  "key203": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 204 */
+  "key204": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 205 */
+  "key205": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 206 */
+  "key206": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 207 */
+  "key207": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 208 */
+  "key208": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 209 */
+  "key209": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 210 */
+  "key210": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 211 */
+  "key211": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 212 */
+  "key212": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 213 */
+  "key213": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 214 */
+  "key214": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 215 */
+  "key215": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 216 */
+  "key216": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 217 */
+  "key217": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 218 */
+  "key218": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 219 */
+  "key219": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 220 */
+  "key220": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 221 */
+  "key221": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 222 */
+  "key222": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 223 */
+  "key223": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 224 */
+  "key224": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 225 */
+  "key225": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 226 */
+  "key226": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 227 */
+  "key227": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 228 */
+  "key228": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 229 */
+  "key229": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 230 */
+  "key230": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 231 */
+  "key231": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 232 */
+  "key232": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 233 */
+  "key233": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 234 */
+  "key234": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 235 */
+  "key235": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 236 */
+  "key236": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 237 */
+  "key237": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 238 */
+  "key238": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 239 */
+  "key239": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 240 */
+  "key240": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 241 */
+  "key241": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 242 */
+  "key242": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 243 */
+  "key243": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 244 */
+  "key244": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 245 */
+  "key245": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 246 */
+  "key246": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 247 */
+  "key247": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 248 */
+  "key248": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 249 */
+  "key249": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 250 */
+  "key250": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 251 */
+  "key251": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 252 */
+  "key252": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 253 */
+  "key253": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 254 */
+  "key254": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 255 */
+  "key255": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 256 */
+  "key256": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 257 */
+  "key257": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 258 */
+  "key258": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 259 */
+  "key259": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 260 */
+  "key260": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 261 */
+  "key261": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 262 */
+  "key262": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 263 */
+  "key263": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 264 */
+  "key264": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 265 */
+  "key265": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 266 */
+  "key266": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 267 */
+  "key267": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 268 */
+  "key268": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 269 */
+  "key269": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 270 */
+  "key270": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 271 */
+  "key271": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 272 */
+  "key272": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 273 */
+  "key273": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 274 */
+  "key274": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 275 */
+  "key275": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 276 */
+  "key276": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 277 */
+  "key277": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 278 */
+  "key278": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 279 */
+  "key279": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 280 */
+  "key280": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 281 */
+  "key281": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 282 */
+  "key282": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 283 */
+  "key283": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 284 */
+  "key284": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 285 */
+  "key285": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 286 */
+  "key286": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 287 */
+  "key287": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 288 */
+  "key288": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 289 */
+  "key289": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 290 */
+  "key290": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 291 */
+  "key291": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 292 */
+  "key292": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 293 */
+  "key293": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 294 */
+  "key294": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 295 */
+  "key295": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 296 */
+  "key296": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 297 */
+  "key297": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 298 */
+  "key298": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 299 */
+  "key299": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 300 */
+  "key300": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 301 */
+  "key301": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 302 */
+  "key302": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 303 */
+  "key303": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 304 */
+  "key304": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 305 */
+  "key305": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 306 */
+  "key306": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 307 */
+  "key307": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 308 */
+  "key308": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 309 */
+  "key309": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 310 */
+  "key310": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 311 */
+  "key311": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 312 */
+  "key312": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 313 */
+  "key313": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 314 */
+  "key314": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 315 */
+  "key315": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 316 */
+  "key316": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 317 */
+  "key317": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 318 */
+  "key318": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 319 */
+  "key319": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 320 */
+  "key320": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 321 */
+  "key321": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 322 */
+  "key322": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 323 */
+  "key323": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 324 */
+  "key324": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 325 */
+  "key325": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 326 */
+  "key326": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 327 */
+  "key327": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 328 */
+  "key328": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 329 */
+  "key329": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 330 */
+  "key330": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 331 */
+  "key331": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 332 */
+  "key332": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 333 */
+  "key333": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 334 */
+  "key334": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 335 */
+  "key335": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 336 */
+  "key336": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 337 */
+  "key337": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 338 */
+  "key338": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 339 */
+  "key339": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 340 */
+  "key340": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 341 */
+  "key341": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 342 */
+  "key342": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 343 */
+  "key343": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 344 */
+  "key344": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 345 */
+  "key345": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 346 */
+  "key346": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 347 */
+  "key347": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 348 */
+  "key348": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 349 */
+  "key349": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 350 */
+  "key350": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 351 */
+  "key351": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 352 */
+  "key352": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 353 */
+  "key353": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 354 */
+  "key354": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 355 */
+  "key355": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 356 */
+  "key356": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 357 */
+  "key357": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 358 */
+  "key358": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 359 */
+  "key359": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 360 */
+  "key360": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 361 */
+  "key361": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 362 */
+  "key362": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 363 */
+  "key363": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 364 */
+  "key364": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 365 */
+  "key365": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 366 */
+  "key366": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 367 */
+  "key367": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 368 */
+  "key368": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 369 */
+  "key369": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 370 */
+  "key370": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 371 */
+  "key371": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 372 */
+  "key372": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 373 */
+  "key373": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 374 */
+  "key374": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 375 */
+  "key375": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 376 */
+  "key376": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 377 */
+  "key377": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 378 */
+  "key378": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 379 */
+  "key379": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 380 */
+  "key380": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 381 */
+  "key381": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 382 */
+  "key382": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 383 */
+  "key383": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 384 */
+  "key384": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 385 */
+  "key385": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 386 */
+  "key386": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 387 */
+  "key387": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 388 */
+  "key388": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 389 */
+  "key389": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 390 */
+  "key390": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 391 */
+  "key391": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 392 */
+  "key392": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 393 */
+  "key393": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 394 */
+  "key394": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 395 */
+  "key395": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 396 */
+  "key396": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 397 */
+  "key397": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 398 */
+  "key398": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 399 */
+  "key399": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 400 */
+  "key400": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 401 */
+  "key401": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 402 */
+  "key402": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 403 */
+  "key403": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 404 */
+  "key404": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 405 */
+  "key405": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 406 */
+  "key406": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 407 */
+  "key407": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 408 */
+  "key408": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 409 */
+  "key409": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 410 */
+  "key410": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 411 */
+  "key411": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 412 */
+  "key412": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 413 */
+  "key413": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 414 */
+  "key414": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 415 */
+  "key415": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 416 */
+  "key416": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 417 */
+  "key417": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 418 */
+  "key418": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 419 */
+  "key419": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 420 */
+  "key420": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 421 */
+  "key421": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 422 */
+  "key422": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 423 */
+  "key423": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 424 */
+  "key424": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 425 */
+  "key425": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 426 */
+  "key426": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 427 */
+  "key427": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 428 */
+  "key428": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 429 */
+  "key429": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 430 */
+  "key430": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 431 */
+  "key431": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 432 */
+  "key432": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 433 */
+  "key433": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 434 */
+  "key434": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 435 */
+  "key435": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 436 */
+  "key436": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 437 */
+  "key437": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 438 */
+  "key438": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 439 */
+  "key439": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 440 */
+  "key440": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 441 */
+  "key441": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 442 */
+  "key442": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 443 */
+  "key443": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 444 */
+  "key444": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 445 */
+  "key445": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 446 */
+  "key446": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 447 */
+  "key447": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 448 */
+  "key448": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 449 */
+  "key449": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 450 */
+  "key450": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 451 */
+  "key451": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 452 */
+  "key452": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 453 */
+  "key453": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 454 */
+  "key454": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 455 */
+  "key455": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 456 */
+  "key456": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 457 */
+  "key457": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 458 */
+  "key458": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 459 */
+  "key459": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 460 */
+  "key460": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 461 */
+  "key461": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 462 */
+  "key462": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 463 */
+  "key463": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 464 */
+  "key464": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 465 */
+  "key465": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 466 */
+  "key466": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 467 */
+  "key467": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 468 */
+  "key468": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 469 */
+  "key469": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 470 */
+  "key470": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 471 */
+  "key471": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 472 */
+  "key472": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 473 */
+  "key473": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 474 */
+  "key474": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 475 */
+  "key475": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 476 */
+  "key476": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 477 */
+  "key477": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 478 */
+  "key478": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 479 */
+  "key479": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 480 */
+  "key480": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 481 */
+  "key481": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 482 */
+  "key482": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 483 */
+  "key483": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 484 */
+  "key484": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 485 */
+  "key485": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 486 */
+  "key486": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 487 */
+  "key487": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 488 */
+  "key488": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 489 */
+  "key489": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 490 */
+  "key490": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 491 */
+  "key491": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 492 */
+  "key492": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 493 */
+  "key493": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 494 */
+  "key494": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 495 */
+  "key495": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 496 */
+  "key496": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 497 */
+  "key497": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 498 */
+  "key498": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 499 */
+  "key499": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 500 */
+  "key500": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 501 */
+  "key501": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 502 */
+  "key502": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 503 */
+  "key503": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 504 */
+  "key504": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 505 */
+  "key505": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 506 */
+  "key506": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 507 */
+  "key507": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 508 */
+  "key508": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 509 */
+  "key509": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 510 */
+  "key510": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 511 */
+  "key511": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 512 */
+  "key512": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 513 */
+  "key513": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 514 */
+  "key514": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 515 */
+  "key515": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 516 */
+  "key516": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 517 */
+  "key517": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 518 */
+  "key518": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 519 */
+  "key519": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 520 */
+  "key520": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 521 */
+  "key521": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 522 */
+  "key522": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 523 */
+  "key523": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 524 */
+  "key524": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 525 */
+  "key525": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 526 */
+  "key526": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 527 */
+  "key527": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 528 */
+  "key528": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 529 */
+  "key529": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 530 */
+  "key530": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 531 */
+  "key531": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 532 */
+  "key532": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 533 */
+  "key533": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 534 */
+  "key534": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 535 */
+  "key535": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 536 */
+  "key536": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 537 */
+  "key537": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 538 */
+  "key538": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 539 */
+  "key539": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 540 */
+  "key540": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 541 */
+  "key541": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 542 */
+  "key542": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 543 */
+  "key543": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 544 */
+  "key544": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 545 */
+  "key545": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 546 */
+  "key546": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 547 */
+  "key547": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 548 */
+  "key548": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 549 */
+  "key549": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 550 */
+  "key550": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 551 */
+  "key551": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 552 */
+  "key552": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 553 */
+  "key553": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 554 */
+  "key554": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 555 */
+  "key555": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 556 */
+  "key556": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 557 */
+  "key557": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 558 */
+  "key558": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 559 */
+  "key559": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 560 */
+  "key560": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 561 */
+  "key561": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 562 */
+  "key562": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 563 */
+  "key563": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 564 */
+  "key564": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 565 */
+  "key565": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 566 */
+  "key566": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 567 */
+  "key567": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 568 */
+  "key568": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 569 */
+  "key569": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 570 */
+  "key570": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 571 */
+  "key571": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 572 */
+  "key572": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 573 */
+  "key573": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 574 */
+  "key574": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 575 */
+  "key575": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 576 */
+  "key576": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 577 */
+  "key577": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 578 */
+  "key578": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 579 */
+  "key579": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 580 */
+  "key580": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 581 */
+  "key581": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 582 */
+  "key582": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 583 */
+  "key583": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 584 */
+  "key584": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 585 */
+  "key585": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 586 */
+  "key586": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 587 */
+  "key587": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 588 */
+  "key588": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 589 */
+  "key589": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 590 */
+  "key590": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 591 */
+  "key591": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 592 */
+  "key592": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 593 */
+  "key593": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 594 */
+  "key594": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 595 */
+  "key595": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 596 */
+  "key596": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 597 */
+  "key597": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 598 */
+  "key598": { "on": true, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  /* block 599 */
+  "key599": { "on": false, "list": [1, 2, 3,], // trailing comma
+    "path": "src/**/*.ts" },
+  "last": null
+}

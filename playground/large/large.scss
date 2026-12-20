@@ -1,0 +1,3504 @@
+@use "sass:math";
+$breakpoints: (sm: 576px, md: 768px, lg: 992px);
+@mixin respond($bp) { @media (min-width: map-get($breakpoints, $bp)) { @content; } }
+%card-base { border-radius: 4px; }
+
+// section 0
+$color-0: hsl(0, 60%, 50%) !default;
+.block-0 {
+  @extend %card-base;
+  color: $color-0;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-0, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{0}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-0:before { content: $glyph; } }
+  @if 0 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 1
+$color-1: hsl(7, 60%, 50%) !default;
+.block-1 {
+  @extend %card-base;
+  color: $color-1;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-1, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{1}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-1:before { content: $glyph; } }
+  @if 1 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 2
+$color-2: hsl(14, 60%, 50%) !default;
+.block-2 {
+  @extend %card-base;
+  color: $color-2;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-2, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{2}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-2:before { content: $glyph; } }
+  @if 2 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 3
+$color-3: hsl(21, 60%, 50%) !default;
+.block-3 {
+  @extend %card-base;
+  color: $color-3;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-3, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{3}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-3:before { content: $glyph; } }
+  @if 3 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 4
+$color-4: hsl(28, 60%, 50%) !default;
+.block-4 {
+  @extend %card-base;
+  color: $color-4;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-4, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{4}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-4:before { content: $glyph; } }
+  @if 4 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 5
+$color-5: hsl(35, 60%, 50%) !default;
+.block-5 {
+  @extend %card-base;
+  color: $color-5;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-5, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{5}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-5:before { content: $glyph; } }
+  @if 5 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 6
+$color-6: hsl(42, 60%, 50%) !default;
+.block-6 {
+  @extend %card-base;
+  color: $color-6;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-6, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{6}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-6:before { content: $glyph; } }
+  @if 6 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 7
+$color-7: hsl(49, 60%, 50%) !default;
+.block-7 {
+  @extend %card-base;
+  color: $color-7;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-7, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{7}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-7:before { content: $glyph; } }
+  @if 7 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 8
+$color-8: hsl(56, 60%, 50%) !default;
+.block-8 {
+  @extend %card-base;
+  color: $color-8;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-8, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{8}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-8:before { content: $glyph; } }
+  @if 8 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 9
+$color-9: hsl(63, 60%, 50%) !default;
+.block-9 {
+  @extend %card-base;
+  color: $color-9;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-9, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{9}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-9:before { content: $glyph; } }
+  @if 9 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 10
+$color-10: hsl(70, 60%, 50%) !default;
+.block-10 {
+  @extend %card-base;
+  color: $color-10;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-10, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{10}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-10:before { content: $glyph; } }
+  @if 10 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 11
+$color-11: hsl(77, 60%, 50%) !default;
+.block-11 {
+  @extend %card-base;
+  color: $color-11;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-11, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{11}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-11:before { content: $glyph; } }
+  @if 11 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 12
+$color-12: hsl(84, 60%, 50%) !default;
+.block-12 {
+  @extend %card-base;
+  color: $color-12;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-12, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{12}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-12:before { content: $glyph; } }
+  @if 12 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 13
+$color-13: hsl(91, 60%, 50%) !default;
+.block-13 {
+  @extend %card-base;
+  color: $color-13;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-13, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{13}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-13:before { content: $glyph; } }
+  @if 13 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 14
+$color-14: hsl(98, 60%, 50%) !default;
+.block-14 {
+  @extend %card-base;
+  color: $color-14;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-14, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{14}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-14:before { content: $glyph; } }
+  @if 14 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 15
+$color-15: hsl(105, 60%, 50%) !default;
+.block-15 {
+  @extend %card-base;
+  color: $color-15;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-15, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{15}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-15:before { content: $glyph; } }
+  @if 15 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 16
+$color-16: hsl(112, 60%, 50%) !default;
+.block-16 {
+  @extend %card-base;
+  color: $color-16;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-16, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{16}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-16:before { content: $glyph; } }
+  @if 16 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 17
+$color-17: hsl(119, 60%, 50%) !default;
+.block-17 {
+  @extend %card-base;
+  color: $color-17;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-17, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{17}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-17:before { content: $glyph; } }
+  @if 17 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 18
+$color-18: hsl(126, 60%, 50%) !default;
+.block-18 {
+  @extend %card-base;
+  color: $color-18;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-18, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{18}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-18:before { content: $glyph; } }
+  @if 18 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 19
+$color-19: hsl(133, 60%, 50%) !default;
+.block-19 {
+  @extend %card-base;
+  color: $color-19;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-19, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{19}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-19:before { content: $glyph; } }
+  @if 19 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 20
+$color-20: hsl(140, 60%, 50%) !default;
+.block-20 {
+  @extend %card-base;
+  color: $color-20;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-20, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{20}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-20:before { content: $glyph; } }
+  @if 20 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 21
+$color-21: hsl(147, 60%, 50%) !default;
+.block-21 {
+  @extend %card-base;
+  color: $color-21;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-21, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{21}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-21:before { content: $glyph; } }
+  @if 21 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 22
+$color-22: hsl(154, 60%, 50%) !default;
+.block-22 {
+  @extend %card-base;
+  color: $color-22;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-22, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{22}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-22:before { content: $glyph; } }
+  @if 22 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 23
+$color-23: hsl(161, 60%, 50%) !default;
+.block-23 {
+  @extend %card-base;
+  color: $color-23;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-23, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{23}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-23:before { content: $glyph; } }
+  @if 23 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 24
+$color-24: hsl(168, 60%, 50%) !default;
+.block-24 {
+  @extend %card-base;
+  color: $color-24;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-24, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{24}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-24:before { content: $glyph; } }
+  @if 24 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 25
+$color-25: hsl(175, 60%, 50%) !default;
+.block-25 {
+  @extend %card-base;
+  color: $color-25;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-25, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{25}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-25:before { content: $glyph; } }
+  @if 25 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 26
+$color-26: hsl(182, 60%, 50%) !default;
+.block-26 {
+  @extend %card-base;
+  color: $color-26;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-26, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{26}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-26:before { content: $glyph; } }
+  @if 26 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 27
+$color-27: hsl(189, 60%, 50%) !default;
+.block-27 {
+  @extend %card-base;
+  color: $color-27;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-27, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{27}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-27:before { content: $glyph; } }
+  @if 27 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 28
+$color-28: hsl(196, 60%, 50%) !default;
+.block-28 {
+  @extend %card-base;
+  color: $color-28;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-28, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{28}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-28:before { content: $glyph; } }
+  @if 28 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 29
+$color-29: hsl(203, 60%, 50%) !default;
+.block-29 {
+  @extend %card-base;
+  color: $color-29;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-29, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{29}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-29:before { content: $glyph; } }
+  @if 29 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 30
+$color-30: hsl(210, 60%, 50%) !default;
+.block-30 {
+  @extend %card-base;
+  color: $color-30;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-30, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{30}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-30:before { content: $glyph; } }
+  @if 30 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 31
+$color-31: hsl(217, 60%, 50%) !default;
+.block-31 {
+  @extend %card-base;
+  color: $color-31;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-31, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{31}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-31:before { content: $glyph; } }
+  @if 31 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 32
+$color-32: hsl(224, 60%, 50%) !default;
+.block-32 {
+  @extend %card-base;
+  color: $color-32;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-32, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{32}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-32:before { content: $glyph; } }
+  @if 32 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 33
+$color-33: hsl(231, 60%, 50%) !default;
+.block-33 {
+  @extend %card-base;
+  color: $color-33;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-33, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{33}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-33:before { content: $glyph; } }
+  @if 33 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 34
+$color-34: hsl(238, 60%, 50%) !default;
+.block-34 {
+  @extend %card-base;
+  color: $color-34;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-34, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{34}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-34:before { content: $glyph; } }
+  @if 34 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 35
+$color-35: hsl(245, 60%, 50%) !default;
+.block-35 {
+  @extend %card-base;
+  color: $color-35;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-35, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{35}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-35:before { content: $glyph; } }
+  @if 35 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 36
+$color-36: hsl(252, 60%, 50%) !default;
+.block-36 {
+  @extend %card-base;
+  color: $color-36;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-36, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{36}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-36:before { content: $glyph; } }
+  @if 36 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 37
+$color-37: hsl(259, 60%, 50%) !default;
+.block-37 {
+  @extend %card-base;
+  color: $color-37;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-37, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{37}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-37:before { content: $glyph; } }
+  @if 37 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 38
+$color-38: hsl(266, 60%, 50%) !default;
+.block-38 {
+  @extend %card-base;
+  color: $color-38;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-38, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{38}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-38:before { content: $glyph; } }
+  @if 38 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 39
+$color-39: hsl(273, 60%, 50%) !default;
+.block-39 {
+  @extend %card-base;
+  color: $color-39;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-39, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{39}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-39:before { content: $glyph; } }
+  @if 39 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 40
+$color-40: hsl(280, 60%, 50%) !default;
+.block-40 {
+  @extend %card-base;
+  color: $color-40;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-40, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{40}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-40:before { content: $glyph; } }
+  @if 40 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 41
+$color-41: hsl(287, 60%, 50%) !default;
+.block-41 {
+  @extend %card-base;
+  color: $color-41;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-41, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{41}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-41:before { content: $glyph; } }
+  @if 41 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 42
+$color-42: hsl(294, 60%, 50%) !default;
+.block-42 {
+  @extend %card-base;
+  color: $color-42;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-42, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{42}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-42:before { content: $glyph; } }
+  @if 42 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 43
+$color-43: hsl(301, 60%, 50%) !default;
+.block-43 {
+  @extend %card-base;
+  color: $color-43;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-43, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{43}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-43:before { content: $glyph; } }
+  @if 43 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 44
+$color-44: hsl(308, 60%, 50%) !default;
+.block-44 {
+  @extend %card-base;
+  color: $color-44;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-44, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{44}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-44:before { content: $glyph; } }
+  @if 44 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 45
+$color-45: hsl(315, 60%, 50%) !default;
+.block-45 {
+  @extend %card-base;
+  color: $color-45;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-45, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{45}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-45:before { content: $glyph; } }
+  @if 45 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 46
+$color-46: hsl(322, 60%, 50%) !default;
+.block-46 {
+  @extend %card-base;
+  color: $color-46;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-46, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{46}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-46:before { content: $glyph; } }
+  @if 46 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 47
+$color-47: hsl(329, 60%, 50%) !default;
+.block-47 {
+  @extend %card-base;
+  color: $color-47;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-47, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{47}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-47:before { content: $glyph; } }
+  @if 47 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 48
+$color-48: hsl(336, 60%, 50%) !default;
+.block-48 {
+  @extend %card-base;
+  color: $color-48;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-48, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{48}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-48:before { content: $glyph; } }
+  @if 48 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 49
+$color-49: hsl(343, 60%, 50%) !default;
+.block-49 {
+  @extend %card-base;
+  color: $color-49;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-49, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{49}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-49:before { content: $glyph; } }
+  @if 49 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 50
+$color-50: hsl(350, 60%, 50%) !default;
+.block-50 {
+  @extend %card-base;
+  color: $color-50;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-50, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{50}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-50:before { content: $glyph; } }
+  @if 50 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 51
+$color-51: hsl(357, 60%, 50%) !default;
+.block-51 {
+  @extend %card-base;
+  color: $color-51;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-51, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{51}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-51:before { content: $glyph; } }
+  @if 51 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 52
+$color-52: hsl(4, 60%, 50%) !default;
+.block-52 {
+  @extend %card-base;
+  color: $color-52;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-52, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{52}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-52:before { content: $glyph; } }
+  @if 52 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 53
+$color-53: hsl(11, 60%, 50%) !default;
+.block-53 {
+  @extend %card-base;
+  color: $color-53;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-53, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{53}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-53:before { content: $glyph; } }
+  @if 53 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 54
+$color-54: hsl(18, 60%, 50%) !default;
+.block-54 {
+  @extend %card-base;
+  color: $color-54;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-54, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{54}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-54:before { content: $glyph; } }
+  @if 54 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 55
+$color-55: hsl(25, 60%, 50%) !default;
+.block-55 {
+  @extend %card-base;
+  color: $color-55;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-55, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{55}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-55:before { content: $glyph; } }
+  @if 55 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 56
+$color-56: hsl(32, 60%, 50%) !default;
+.block-56 {
+  @extend %card-base;
+  color: $color-56;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-56, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{56}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-56:before { content: $glyph; } }
+  @if 56 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 57
+$color-57: hsl(39, 60%, 50%) !default;
+.block-57 {
+  @extend %card-base;
+  color: $color-57;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-57, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{57}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-57:before { content: $glyph; } }
+  @if 57 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 58
+$color-58: hsl(46, 60%, 50%) !default;
+.block-58 {
+  @extend %card-base;
+  color: $color-58;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-58, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{58}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-58:before { content: $glyph; } }
+  @if 58 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 59
+$color-59: hsl(53, 60%, 50%) !default;
+.block-59 {
+  @extend %card-base;
+  color: $color-59;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-59, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{59}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-59:before { content: $glyph; } }
+  @if 59 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 60
+$color-60: hsl(60, 60%, 50%) !default;
+.block-60 {
+  @extend %card-base;
+  color: $color-60;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-60, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{60}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-60:before { content: $glyph; } }
+  @if 60 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 61
+$color-61: hsl(67, 60%, 50%) !default;
+.block-61 {
+  @extend %card-base;
+  color: $color-61;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-61, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{61}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-61:before { content: $glyph; } }
+  @if 61 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 62
+$color-62: hsl(74, 60%, 50%) !default;
+.block-62 {
+  @extend %card-base;
+  color: $color-62;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-62, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{62}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-62:before { content: $glyph; } }
+  @if 62 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 63
+$color-63: hsl(81, 60%, 50%) !default;
+.block-63 {
+  @extend %card-base;
+  color: $color-63;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-63, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{63}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-63:before { content: $glyph; } }
+  @if 63 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 64
+$color-64: hsl(88, 60%, 50%) !default;
+.block-64 {
+  @extend %card-base;
+  color: $color-64;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-64, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{64}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-64:before { content: $glyph; } }
+  @if 64 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 65
+$color-65: hsl(95, 60%, 50%) !default;
+.block-65 {
+  @extend %card-base;
+  color: $color-65;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-65, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{65}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-65:before { content: $glyph; } }
+  @if 65 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 66
+$color-66: hsl(102, 60%, 50%) !default;
+.block-66 {
+  @extend %card-base;
+  color: $color-66;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-66, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{66}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-66:before { content: $glyph; } }
+  @if 66 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 67
+$color-67: hsl(109, 60%, 50%) !default;
+.block-67 {
+  @extend %card-base;
+  color: $color-67;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-67, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{67}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-67:before { content: $glyph; } }
+  @if 67 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 68
+$color-68: hsl(116, 60%, 50%) !default;
+.block-68 {
+  @extend %card-base;
+  color: $color-68;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-68, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{68}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-68:before { content: $glyph; } }
+  @if 68 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 69
+$color-69: hsl(123, 60%, 50%) !default;
+.block-69 {
+  @extend %card-base;
+  color: $color-69;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-69, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{69}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-69:before { content: $glyph; } }
+  @if 69 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 70
+$color-70: hsl(130, 60%, 50%) !default;
+.block-70 {
+  @extend %card-base;
+  color: $color-70;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-70, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{70}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-70:before { content: $glyph; } }
+  @if 70 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 71
+$color-71: hsl(137, 60%, 50%) !default;
+.block-71 {
+  @extend %card-base;
+  color: $color-71;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-71, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{71}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-71:before { content: $glyph; } }
+  @if 71 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 72
+$color-72: hsl(144, 60%, 50%) !default;
+.block-72 {
+  @extend %card-base;
+  color: $color-72;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-72, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{72}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-72:before { content: $glyph; } }
+  @if 72 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 73
+$color-73: hsl(151, 60%, 50%) !default;
+.block-73 {
+  @extend %card-base;
+  color: $color-73;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-73, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{73}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-73:before { content: $glyph; } }
+  @if 73 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 74
+$color-74: hsl(158, 60%, 50%) !default;
+.block-74 {
+  @extend %card-base;
+  color: $color-74;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-74, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{74}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-74:before { content: $glyph; } }
+  @if 74 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 75
+$color-75: hsl(165, 60%, 50%) !default;
+.block-75 {
+  @extend %card-base;
+  color: $color-75;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-75, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{75}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-75:before { content: $glyph; } }
+  @if 75 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 76
+$color-76: hsl(172, 60%, 50%) !default;
+.block-76 {
+  @extend %card-base;
+  color: $color-76;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-76, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{76}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-76:before { content: $glyph; } }
+  @if 76 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 77
+$color-77: hsl(179, 60%, 50%) !default;
+.block-77 {
+  @extend %card-base;
+  color: $color-77;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-77, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{77}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-77:before { content: $glyph; } }
+  @if 77 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 78
+$color-78: hsl(186, 60%, 50%) !default;
+.block-78 {
+  @extend %card-base;
+  color: $color-78;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-78, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{78}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-78:before { content: $glyph; } }
+  @if 78 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 79
+$color-79: hsl(193, 60%, 50%) !default;
+.block-79 {
+  @extend %card-base;
+  color: $color-79;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-79, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{79}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-79:before { content: $glyph; } }
+  @if 79 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 80
+$color-80: hsl(200, 60%, 50%) !default;
+.block-80 {
+  @extend %card-base;
+  color: $color-80;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-80, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{80}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-80:before { content: $glyph; } }
+  @if 80 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 81
+$color-81: hsl(207, 60%, 50%) !default;
+.block-81 {
+  @extend %card-base;
+  color: $color-81;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-81, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{81}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-81:before { content: $glyph; } }
+  @if 81 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 82
+$color-82: hsl(214, 60%, 50%) !default;
+.block-82 {
+  @extend %card-base;
+  color: $color-82;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-82, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{82}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-82:before { content: $glyph; } }
+  @if 82 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 83
+$color-83: hsl(221, 60%, 50%) !default;
+.block-83 {
+  @extend %card-base;
+  color: $color-83;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-83, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{83}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-83:before { content: $glyph; } }
+  @if 83 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 84
+$color-84: hsl(228, 60%, 50%) !default;
+.block-84 {
+  @extend %card-base;
+  color: $color-84;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-84, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{84}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-84:before { content: $glyph; } }
+  @if 84 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 85
+$color-85: hsl(235, 60%, 50%) !default;
+.block-85 {
+  @extend %card-base;
+  color: $color-85;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-85, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{85}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-85:before { content: $glyph; } }
+  @if 85 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 86
+$color-86: hsl(242, 60%, 50%) !default;
+.block-86 {
+  @extend %card-base;
+  color: $color-86;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-86, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{86}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-86:before { content: $glyph; } }
+  @if 86 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 87
+$color-87: hsl(249, 60%, 50%) !default;
+.block-87 {
+  @extend %card-base;
+  color: $color-87;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-87, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{87}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-87:before { content: $glyph; } }
+  @if 87 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 88
+$color-88: hsl(256, 60%, 50%) !default;
+.block-88 {
+  @extend %card-base;
+  color: $color-88;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-88, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{88}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-88:before { content: $glyph; } }
+  @if 88 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 89
+$color-89: hsl(263, 60%, 50%) !default;
+.block-89 {
+  @extend %card-base;
+  color: $color-89;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-89, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{89}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-89:before { content: $glyph; } }
+  @if 89 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 90
+$color-90: hsl(270, 60%, 50%) !default;
+.block-90 {
+  @extend %card-base;
+  color: $color-90;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-90, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{90}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-90:before { content: $glyph; } }
+  @if 90 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 91
+$color-91: hsl(277, 60%, 50%) !default;
+.block-91 {
+  @extend %card-base;
+  color: $color-91;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-91, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{91}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-91:before { content: $glyph; } }
+  @if 91 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 92
+$color-92: hsl(284, 60%, 50%) !default;
+.block-92 {
+  @extend %card-base;
+  color: $color-92;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-92, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{92}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-92:before { content: $glyph; } }
+  @if 92 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 93
+$color-93: hsl(291, 60%, 50%) !default;
+.block-93 {
+  @extend %card-base;
+  color: $color-93;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-93, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{93}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-93:before { content: $glyph; } }
+  @if 93 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 94
+$color-94: hsl(298, 60%, 50%) !default;
+.block-94 {
+  @extend %card-base;
+  color: $color-94;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-94, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{94}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-94:before { content: $glyph; } }
+  @if 94 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 95
+$color-95: hsl(305, 60%, 50%) !default;
+.block-95 {
+  @extend %card-base;
+  color: $color-95;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-95, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{95}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-95:before { content: $glyph; } }
+  @if 95 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 96
+$color-96: hsl(312, 60%, 50%) !default;
+.block-96 {
+  @extend %card-base;
+  color: $color-96;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-96, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{96}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-96:before { content: $glyph; } }
+  @if 96 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 97
+$color-97: hsl(319, 60%, 50%) !default;
+.block-97 {
+  @extend %card-base;
+  color: $color-97;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-97, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{97}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-97:before { content: $glyph; } }
+  @if 97 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 98
+$color-98: hsl(326, 60%, 50%) !default;
+.block-98 {
+  @extend %card-base;
+  color: $color-98;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-98, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{98}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-98:before { content: $glyph; } }
+  @if 98 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 99
+$color-99: hsl(333, 60%, 50%) !default;
+.block-99 {
+  @extend %card-base;
+  color: $color-99;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-99, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{99}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-99:before { content: $glyph; } }
+  @if 99 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 100
+$color-100: hsl(340, 60%, 50%) !default;
+.block-100 {
+  @extend %card-base;
+  color: $color-100;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-100, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{100}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-100:before { content: $glyph; } }
+  @if 100 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 101
+$color-101: hsl(347, 60%, 50%) !default;
+.block-101 {
+  @extend %card-base;
+  color: $color-101;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-101, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{101}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-101:before { content: $glyph; } }
+  @if 101 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 102
+$color-102: hsl(354, 60%, 50%) !default;
+.block-102 {
+  @extend %card-base;
+  color: $color-102;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-102, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{102}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-102:before { content: $glyph; } }
+  @if 102 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 103
+$color-103: hsl(1, 60%, 50%) !default;
+.block-103 {
+  @extend %card-base;
+  color: $color-103;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-103, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{103}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-103:before { content: $glyph; } }
+  @if 103 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 104
+$color-104: hsl(8, 60%, 50%) !default;
+.block-104 {
+  @extend %card-base;
+  color: $color-104;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-104, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{104}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-104:before { content: $glyph; } }
+  @if 104 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 105
+$color-105: hsl(15, 60%, 50%) !default;
+.block-105 {
+  @extend %card-base;
+  color: $color-105;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-105, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{105}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-105:before { content: $glyph; } }
+  @if 105 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 106
+$color-106: hsl(22, 60%, 50%) !default;
+.block-106 {
+  @extend %card-base;
+  color: $color-106;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-106, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{106}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-106:before { content: $glyph; } }
+  @if 106 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 107
+$color-107: hsl(29, 60%, 50%) !default;
+.block-107 {
+  @extend %card-base;
+  color: $color-107;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-107, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{107}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-107:before { content: $glyph; } }
+  @if 107 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 108
+$color-108: hsl(36, 60%, 50%) !default;
+.block-108 {
+  @extend %card-base;
+  color: $color-108;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-108, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{108}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-108:before { content: $glyph; } }
+  @if 108 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 109
+$color-109: hsl(43, 60%, 50%) !default;
+.block-109 {
+  @extend %card-base;
+  color: $color-109;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-109, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{109}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-109:before { content: $glyph; } }
+  @if 109 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 110
+$color-110: hsl(50, 60%, 50%) !default;
+.block-110 {
+  @extend %card-base;
+  color: $color-110;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-110, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{110}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-110:before { content: $glyph; } }
+  @if 110 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 111
+$color-111: hsl(57, 60%, 50%) !default;
+.block-111 {
+  @extend %card-base;
+  color: $color-111;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-111, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{111}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-111:before { content: $glyph; } }
+  @if 111 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 112
+$color-112: hsl(64, 60%, 50%) !default;
+.block-112 {
+  @extend %card-base;
+  color: $color-112;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-112, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{112}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-112:before { content: $glyph; } }
+  @if 112 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 113
+$color-113: hsl(71, 60%, 50%) !default;
+.block-113 {
+  @extend %card-base;
+  color: $color-113;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-113, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{113}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-113:before { content: $glyph; } }
+  @if 113 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 114
+$color-114: hsl(78, 60%, 50%) !default;
+.block-114 {
+  @extend %card-base;
+  color: $color-114;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-114, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{114}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-114:before { content: $glyph; } }
+  @if 114 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 115
+$color-115: hsl(85, 60%, 50%) !default;
+.block-115 {
+  @extend %card-base;
+  color: $color-115;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-115, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{115}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-115:before { content: $glyph; } }
+  @if 115 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 116
+$color-116: hsl(92, 60%, 50%) !default;
+.block-116 {
+  @extend %card-base;
+  color: $color-116;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-116, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{116}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-116:before { content: $glyph; } }
+  @if 116 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 117
+$color-117: hsl(99, 60%, 50%) !default;
+.block-117 {
+  @extend %card-base;
+  color: $color-117;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-117, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{117}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-117:before { content: $glyph; } }
+  @if 117 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 118
+$color-118: hsl(106, 60%, 50%) !default;
+.block-118 {
+  @extend %card-base;
+  color: $color-118;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-118, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{118}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-118:before { content: $glyph; } }
+  @if 118 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 119
+$color-119: hsl(113, 60%, 50%) !default;
+.block-119 {
+  @extend %card-base;
+  color: $color-119;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-119, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{119}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-119:before { content: $glyph; } }
+  @if 119 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 120
+$color-120: hsl(120, 60%, 50%) !default;
+.block-120 {
+  @extend %card-base;
+  color: $color-120;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-120, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{120}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-120:before { content: $glyph; } }
+  @if 120 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 121
+$color-121: hsl(127, 60%, 50%) !default;
+.block-121 {
+  @extend %card-base;
+  color: $color-121;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-121, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{121}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-121:before { content: $glyph; } }
+  @if 121 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 122
+$color-122: hsl(134, 60%, 50%) !default;
+.block-122 {
+  @extend %card-base;
+  color: $color-122;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-122, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{122}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-122:before { content: $glyph; } }
+  @if 122 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 123
+$color-123: hsl(141, 60%, 50%) !default;
+.block-123 {
+  @extend %card-base;
+  color: $color-123;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-123, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{123}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-123:before { content: $glyph; } }
+  @if 123 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 124
+$color-124: hsl(148, 60%, 50%) !default;
+.block-124 {
+  @extend %card-base;
+  color: $color-124;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-124, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{124}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-124:before { content: $glyph; } }
+  @if 124 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 125
+$color-125: hsl(155, 60%, 50%) !default;
+.block-125 {
+  @extend %card-base;
+  color: $color-125;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-125, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{125}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-125:before { content: $glyph; } }
+  @if 125 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 126
+$color-126: hsl(162, 60%, 50%) !default;
+.block-126 {
+  @extend %card-base;
+  color: $color-126;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-126, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{126}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-126:before { content: $glyph; } }
+  @if 126 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 127
+$color-127: hsl(169, 60%, 50%) !default;
+.block-127 {
+  @extend %card-base;
+  color: $color-127;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-127, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{127}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-127:before { content: $glyph; } }
+  @if 127 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 128
+$color-128: hsl(176, 60%, 50%) !default;
+.block-128 {
+  @extend %card-base;
+  color: $color-128;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-128, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{128}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-128:before { content: $glyph; } }
+  @if 128 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 129
+$color-129: hsl(183, 60%, 50%) !default;
+.block-129 {
+  @extend %card-base;
+  color: $color-129;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-129, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{129}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-129:before { content: $glyph; } }
+  @if 129 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 130
+$color-130: hsl(190, 60%, 50%) !default;
+.block-130 {
+  @extend %card-base;
+  color: $color-130;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-130, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{130}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-130:before { content: $glyph; } }
+  @if 130 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 131
+$color-131: hsl(197, 60%, 50%) !default;
+.block-131 {
+  @extend %card-base;
+  color: $color-131;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-131, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{131}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-131:before { content: $glyph; } }
+  @if 131 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 132
+$color-132: hsl(204, 60%, 50%) !default;
+.block-132 {
+  @extend %card-base;
+  color: $color-132;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-132, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{132}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-132:before { content: $glyph; } }
+  @if 132 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 133
+$color-133: hsl(211, 60%, 50%) !default;
+.block-133 {
+  @extend %card-base;
+  color: $color-133;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-133, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{133}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-133:before { content: $glyph; } }
+  @if 133 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 134
+$color-134: hsl(218, 60%, 50%) !default;
+.block-134 {
+  @extend %card-base;
+  color: $color-134;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-134, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{134}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-134:before { content: $glyph; } }
+  @if 134 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 135
+$color-135: hsl(225, 60%, 50%) !default;
+.block-135 {
+  @extend %card-base;
+  color: $color-135;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-135, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{135}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-135:before { content: $glyph; } }
+  @if 135 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 136
+$color-136: hsl(232, 60%, 50%) !default;
+.block-136 {
+  @extend %card-base;
+  color: $color-136;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-136, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{136}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-136:before { content: $glyph; } }
+  @if 136 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 137
+$color-137: hsl(239, 60%, 50%) !default;
+.block-137 {
+  @extend %card-base;
+  color: $color-137;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-137, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{137}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-137:before { content: $glyph; } }
+  @if 137 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 138
+$color-138: hsl(246, 60%, 50%) !default;
+.block-138 {
+  @extend %card-base;
+  color: $color-138;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-138, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{138}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-138:before { content: $glyph; } }
+  @if 138 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 139
+$color-139: hsl(253, 60%, 50%) !default;
+.block-139 {
+  @extend %card-base;
+  color: $color-139;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-139, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{139}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-139:before { content: $glyph; } }
+  @if 139 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 140
+$color-140: hsl(260, 60%, 50%) !default;
+.block-140 {
+  @extend %card-base;
+  color: $color-140;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-140, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{140}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-140:before { content: $glyph; } }
+  @if 140 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 141
+$color-141: hsl(267, 60%, 50%) !default;
+.block-141 {
+  @extend %card-base;
+  color: $color-141;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-141, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{141}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-141:before { content: $glyph; } }
+  @if 141 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 142
+$color-142: hsl(274, 60%, 50%) !default;
+.block-142 {
+  @extend %card-base;
+  color: $color-142;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-142, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{142}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-142:before { content: $glyph; } }
+  @if 142 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 143
+$color-143: hsl(281, 60%, 50%) !default;
+.block-143 {
+  @extend %card-base;
+  color: $color-143;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-143, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{143}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-143:before { content: $glyph; } }
+  @if 143 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 144
+$color-144: hsl(288, 60%, 50%) !default;
+.block-144 {
+  @extend %card-base;
+  color: $color-144;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-144, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{144}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-144:before { content: $glyph; } }
+  @if 144 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 145
+$color-145: hsl(295, 60%, 50%) !default;
+.block-145 {
+  @extend %card-base;
+  color: $color-145;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-145, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{145}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-145:before { content: $glyph; } }
+  @if 145 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 146
+$color-146: hsl(302, 60%, 50%) !default;
+.block-146 {
+  @extend %card-base;
+  color: $color-146;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-146, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{146}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-146:before { content: $glyph; } }
+  @if 146 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 147
+$color-147: hsl(309, 60%, 50%) !default;
+.block-147 {
+  @extend %card-base;
+  color: $color-147;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-147, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{147}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-147:before { content: $glyph; } }
+  @if 147 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 148
+$color-148: hsl(316, 60%, 50%) !default;
+.block-148 {
+  @extend %card-base;
+  color: $color-148;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-148, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{148}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-148:before { content: $glyph; } }
+  @if 148 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 149
+$color-149: hsl(323, 60%, 50%) !default;
+.block-149 {
+  @extend %card-base;
+  color: $color-149;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-149, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{149}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-149:before { content: $glyph; } }
+  @if 149 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 150
+$color-150: hsl(330, 60%, 50%) !default;
+.block-150 {
+  @extend %card-base;
+  color: $color-150;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-150, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{150}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-150:before { content: $glyph; } }
+  @if 150 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 151
+$color-151: hsl(337, 60%, 50%) !default;
+.block-151 {
+  @extend %card-base;
+  color: $color-151;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-151, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{151}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-151:before { content: $glyph; } }
+  @if 151 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 152
+$color-152: hsl(344, 60%, 50%) !default;
+.block-152 {
+  @extend %card-base;
+  color: $color-152;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-152, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{152}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-152:before { content: $glyph; } }
+  @if 152 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 153
+$color-153: hsl(351, 60%, 50%) !default;
+.block-153 {
+  @extend %card-base;
+  color: $color-153;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-153, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{153}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-153:before { content: $glyph; } }
+  @if 153 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 154
+$color-154: hsl(358, 60%, 50%) !default;
+.block-154 {
+  @extend %card-base;
+  color: $color-154;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-154, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{154}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-154:before { content: $glyph; } }
+  @if 154 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 155
+$color-155: hsl(5, 60%, 50%) !default;
+.block-155 {
+  @extend %card-base;
+  color: $color-155;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-155, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{155}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-155:before { content: $glyph; } }
+  @if 155 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 156
+$color-156: hsl(12, 60%, 50%) !default;
+.block-156 {
+  @extend %card-base;
+  color: $color-156;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-156, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{156}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-156:before { content: $glyph; } }
+  @if 156 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 157
+$color-157: hsl(19, 60%, 50%) !default;
+.block-157 {
+  @extend %card-base;
+  color: $color-157;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-157, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{157}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-157:before { content: $glyph; } }
+  @if 157 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 158
+$color-158: hsl(26, 60%, 50%) !default;
+.block-158 {
+  @extend %card-base;
+  color: $color-158;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-158, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{158}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-158:before { content: $glyph; } }
+  @if 158 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 159
+$color-159: hsl(33, 60%, 50%) !default;
+.block-159 {
+  @extend %card-base;
+  color: $color-159;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-159, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{159}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-159:before { content: $glyph; } }
+  @if 159 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 160
+$color-160: hsl(40, 60%, 50%) !default;
+.block-160 {
+  @extend %card-base;
+  color: $color-160;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-160, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{160}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-160:before { content: $glyph; } }
+  @if 160 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 161
+$color-161: hsl(47, 60%, 50%) !default;
+.block-161 {
+  @extend %card-base;
+  color: $color-161;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-161, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{161}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-161:before { content: $glyph; } }
+  @if 161 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 162
+$color-162: hsl(54, 60%, 50%) !default;
+.block-162 {
+  @extend %card-base;
+  color: $color-162;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-162, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{162}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-162:before { content: $glyph; } }
+  @if 162 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 163
+$color-163: hsl(61, 60%, 50%) !default;
+.block-163 {
+  @extend %card-base;
+  color: $color-163;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-163, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{163}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-163:before { content: $glyph; } }
+  @if 163 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 164
+$color-164: hsl(68, 60%, 50%) !default;
+.block-164 {
+  @extend %card-base;
+  color: $color-164;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-164, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{164}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-164:before { content: $glyph; } }
+  @if 164 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 165
+$color-165: hsl(75, 60%, 50%) !default;
+.block-165 {
+  @extend %card-base;
+  color: $color-165;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-165, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{165}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-165:before { content: $glyph; } }
+  @if 165 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 166
+$color-166: hsl(82, 60%, 50%) !default;
+.block-166 {
+  @extend %card-base;
+  color: $color-166;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-166, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{166}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-166:before { content: $glyph; } }
+  @if 166 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 167
+$color-167: hsl(89, 60%, 50%) !default;
+.block-167 {
+  @extend %card-base;
+  color: $color-167;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-167, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{167}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-167:before { content: $glyph; } }
+  @if 167 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 168
+$color-168: hsl(96, 60%, 50%) !default;
+.block-168 {
+  @extend %card-base;
+  color: $color-168;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-168, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{168}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-168:before { content: $glyph; } }
+  @if 168 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 169
+$color-169: hsl(103, 60%, 50%) !default;
+.block-169 {
+  @extend %card-base;
+  color: $color-169;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-169, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{169}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-169:before { content: $glyph; } }
+  @if 169 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 170
+$color-170: hsl(110, 60%, 50%) !default;
+.block-170 {
+  @extend %card-base;
+  color: $color-170;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-170, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{170}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-170:before { content: $glyph; } }
+  @if 170 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 171
+$color-171: hsl(117, 60%, 50%) !default;
+.block-171 {
+  @extend %card-base;
+  color: $color-171;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-171, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{171}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-171:before { content: $glyph; } }
+  @if 171 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 172
+$color-172: hsl(124, 60%, 50%) !default;
+.block-172 {
+  @extend %card-base;
+  color: $color-172;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-172, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{172}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-172:before { content: $glyph; } }
+  @if 172 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 173
+$color-173: hsl(131, 60%, 50%) !default;
+.block-173 {
+  @extend %card-base;
+  color: $color-173;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-173, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{173}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-173:before { content: $glyph; } }
+  @if 173 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 174
+$color-174: hsl(138, 60%, 50%) !default;
+.block-174 {
+  @extend %card-base;
+  color: $color-174;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-174, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{174}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-174:before { content: $glyph; } }
+  @if 174 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 175
+$color-175: hsl(145, 60%, 50%) !default;
+.block-175 {
+  @extend %card-base;
+  color: $color-175;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-175, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{175}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-175:before { content: $glyph; } }
+  @if 175 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 176
+$color-176: hsl(152, 60%, 50%) !default;
+.block-176 {
+  @extend %card-base;
+  color: $color-176;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-176, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{176}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-176:before { content: $glyph; } }
+  @if 176 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 177
+$color-177: hsl(159, 60%, 50%) !default;
+.block-177 {
+  @extend %card-base;
+  color: $color-177;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-177, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{177}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-177:before { content: $glyph; } }
+  @if 177 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 178
+$color-178: hsl(166, 60%, 50%) !default;
+.block-178 {
+  @extend %card-base;
+  color: $color-178;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-178, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{178}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-178:before { content: $glyph; } }
+  @if 178 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 179
+$color-179: hsl(173, 60%, 50%) !default;
+.block-179 {
+  @extend %card-base;
+  color: $color-179;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-179, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{179}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-179:before { content: $glyph; } }
+  @if 179 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 180
+$color-180: hsl(180, 60%, 50%) !default;
+.block-180 {
+  @extend %card-base;
+  color: $color-180;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-180, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{180}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-180:before { content: $glyph; } }
+  @if 180 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 181
+$color-181: hsl(187, 60%, 50%) !default;
+.block-181 {
+  @extend %card-base;
+  color: $color-181;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-181, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{181}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-181:before { content: $glyph; } }
+  @if 181 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 182
+$color-182: hsl(194, 60%, 50%) !default;
+.block-182 {
+  @extend %card-base;
+  color: $color-182;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-182, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{182}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-182:before { content: $glyph; } }
+  @if 182 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 183
+$color-183: hsl(201, 60%, 50%) !default;
+.block-183 {
+  @extend %card-base;
+  color: $color-183;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-183, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{183}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-183:before { content: $glyph; } }
+  @if 183 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 184
+$color-184: hsl(208, 60%, 50%) !default;
+.block-184 {
+  @extend %card-base;
+  color: $color-184;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-184, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{184}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-184:before { content: $glyph; } }
+  @if 184 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 185
+$color-185: hsl(215, 60%, 50%) !default;
+.block-185 {
+  @extend %card-base;
+  color: $color-185;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-185, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{185}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-185:before { content: $glyph; } }
+  @if 185 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 186
+$color-186: hsl(222, 60%, 50%) !default;
+.block-186 {
+  @extend %card-base;
+  color: $color-186;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-186, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{186}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-186:before { content: $glyph; } }
+  @if 186 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 187
+$color-187: hsl(229, 60%, 50%) !default;
+.block-187 {
+  @extend %card-base;
+  color: $color-187;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-187, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{187}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-187:before { content: $glyph; } }
+  @if 187 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 188
+$color-188: hsl(236, 60%, 50%) !default;
+.block-188 {
+  @extend %card-base;
+  color: $color-188;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-188, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{188}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-188:before { content: $glyph; } }
+  @if 188 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 189
+$color-189: hsl(243, 60%, 50%) !default;
+.block-189 {
+  @extend %card-base;
+  color: $color-189;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-189, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{189}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-189:before { content: $glyph; } }
+  @if 189 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 190
+$color-190: hsl(250, 60%, 50%) !default;
+.block-190 {
+  @extend %card-base;
+  color: $color-190;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-190, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{190}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-190:before { content: $glyph; } }
+  @if 190 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 191
+$color-191: hsl(257, 60%, 50%) !default;
+.block-191 {
+  @extend %card-base;
+  color: $color-191;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-191, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{191}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-191:before { content: $glyph; } }
+  @if 191 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 192
+$color-192: hsl(264, 60%, 50%) !default;
+.block-192 {
+  @extend %card-base;
+  color: $color-192;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-192, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{192}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-192:before { content: $glyph; } }
+  @if 192 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 193
+$color-193: hsl(271, 60%, 50%) !default;
+.block-193 {
+  @extend %card-base;
+  color: $color-193;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-193, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{193}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-193:before { content: $glyph; } }
+  @if 193 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 194
+$color-194: hsl(278, 60%, 50%) !default;
+.block-194 {
+  @extend %card-base;
+  color: $color-194;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-194, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{194}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-194:before { content: $glyph; } }
+  @if 194 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 195
+$color-195: hsl(285, 60%, 50%) !default;
+.block-195 {
+  @extend %card-base;
+  color: $color-195;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-195, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{195}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-195:before { content: $glyph; } }
+  @if 195 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 196
+$color-196: hsl(292, 60%, 50%) !default;
+.block-196 {
+  @extend %card-base;
+  color: $color-196;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-196, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{196}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-196:before { content: $glyph; } }
+  @if 196 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 197
+$color-197: hsl(299, 60%, 50%) !default;
+.block-197 {
+  @extend %card-base;
+  color: $color-197;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-197, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{197}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-197:before { content: $glyph; } }
+  @if 197 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 198
+$color-198: hsl(306, 60%, 50%) !default;
+.block-198 {
+  @extend %card-base;
+  color: $color-198;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-198, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{198}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-198:before { content: $glyph; } }
+  @if 198 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 199
+$color-199: hsl(313, 60%, 50%) !default;
+.block-199 {
+  @extend %card-base;
+  color: $color-199;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-199, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{199}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-199:before { content: $glyph; } }
+  @if 199 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 200
+$color-200: hsl(320, 60%, 50%) !default;
+.block-200 {
+  @extend %card-base;
+  color: $color-200;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-200, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{200}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-200:before { content: $glyph; } }
+  @if 200 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 201
+$color-201: hsl(327, 60%, 50%) !default;
+.block-201 {
+  @extend %card-base;
+  color: $color-201;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-201, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{201}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-201:before { content: $glyph; } }
+  @if 201 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 202
+$color-202: hsl(334, 60%, 50%) !default;
+.block-202 {
+  @extend %card-base;
+  color: $color-202;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-202, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{202}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-202:before { content: $glyph; } }
+  @if 202 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 203
+$color-203: hsl(341, 60%, 50%) !default;
+.block-203 {
+  @extend %card-base;
+  color: $color-203;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-203, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{203}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-203:before { content: $glyph; } }
+  @if 203 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 204
+$color-204: hsl(348, 60%, 50%) !default;
+.block-204 {
+  @extend %card-base;
+  color: $color-204;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-204, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{204}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-204:before { content: $glyph; } }
+  @if 204 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 205
+$color-205: hsl(355, 60%, 50%) !default;
+.block-205 {
+  @extend %card-base;
+  color: $color-205;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-205, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{205}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-205:before { content: $glyph; } }
+  @if 205 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 206
+$color-206: hsl(2, 60%, 50%) !default;
+.block-206 {
+  @extend %card-base;
+  color: $color-206;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-206, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{206}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-206:before { content: $glyph; } }
+  @if 206 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 207
+$color-207: hsl(9, 60%, 50%) !default;
+.block-207 {
+  @extend %card-base;
+  color: $color-207;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-207, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{207}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-207:before { content: $glyph; } }
+  @if 207 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 208
+$color-208: hsl(16, 60%, 50%) !default;
+.block-208 {
+  @extend %card-base;
+  color: $color-208;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-208, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{208}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-208:before { content: $glyph; } }
+  @if 208 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 209
+$color-209: hsl(23, 60%, 50%) !default;
+.block-209 {
+  @extend %card-base;
+  color: $color-209;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-209, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{209}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-209:before { content: $glyph; } }
+  @if 209 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 210
+$color-210: hsl(30, 60%, 50%) !default;
+.block-210 {
+  @extend %card-base;
+  color: $color-210;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-210, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{210}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-210:before { content: $glyph; } }
+  @if 210 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 211
+$color-211: hsl(37, 60%, 50%) !default;
+.block-211 {
+  @extend %card-base;
+  color: $color-211;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-211, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{211}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-211:before { content: $glyph; } }
+  @if 211 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 212
+$color-212: hsl(44, 60%, 50%) !default;
+.block-212 {
+  @extend %card-base;
+  color: $color-212;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-212, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{212}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-212:before { content: $glyph; } }
+  @if 212 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 213
+$color-213: hsl(51, 60%, 50%) !default;
+.block-213 {
+  @extend %card-base;
+  color: $color-213;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-213, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{213}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-213:before { content: $glyph; } }
+  @if 213 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 214
+$color-214: hsl(58, 60%, 50%) !default;
+.block-214 {
+  @extend %card-base;
+  color: $color-214;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-214, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{214}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-214:before { content: $glyph; } }
+  @if 214 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 215
+$color-215: hsl(65, 60%, 50%) !default;
+.block-215 {
+  @extend %card-base;
+  color: $color-215;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-215, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{215}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-215:before { content: $glyph; } }
+  @if 215 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 216
+$color-216: hsl(72, 60%, 50%) !default;
+.block-216 {
+  @extend %card-base;
+  color: $color-216;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-216, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{216}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-216:before { content: $glyph; } }
+  @if 216 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 217
+$color-217: hsl(79, 60%, 50%) !default;
+.block-217 {
+  @extend %card-base;
+  color: $color-217;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-217, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{217}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-217:before { content: $glyph; } }
+  @if 217 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 218
+$color-218: hsl(86, 60%, 50%) !default;
+.block-218 {
+  @extend %card-base;
+  color: $color-218;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-218, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{218}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-218:before { content: $glyph; } }
+  @if 218 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 219
+$color-219: hsl(93, 60%, 50%) !default;
+.block-219 {
+  @extend %card-base;
+  color: $color-219;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-219, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{219}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-219:before { content: $glyph; } }
+  @if 219 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 220
+$color-220: hsl(100, 60%, 50%) !default;
+.block-220 {
+  @extend %card-base;
+  color: $color-220;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-220, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{220}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-220:before { content: $glyph; } }
+  @if 220 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 221
+$color-221: hsl(107, 60%, 50%) !default;
+.block-221 {
+  @extend %card-base;
+  color: $color-221;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-221, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{221}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-221:before { content: $glyph; } }
+  @if 221 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 222
+$color-222: hsl(114, 60%, 50%) !default;
+.block-222 {
+  @extend %card-base;
+  color: $color-222;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-222, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{222}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-222:before { content: $glyph; } }
+  @if 222 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 223
+$color-223: hsl(121, 60%, 50%) !default;
+.block-223 {
+  @extend %card-base;
+  color: $color-223;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-223, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{223}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-223:before { content: $glyph; } }
+  @if 223 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 224
+$color-224: hsl(128, 60%, 50%) !default;
+.block-224 {
+  @extend %card-base;
+  color: $color-224;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-224, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{224}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-224:before { content: $glyph; } }
+  @if 224 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 225
+$color-225: hsl(135, 60%, 50%) !default;
+.block-225 {
+  @extend %card-base;
+  color: $color-225;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-225, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{225}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-225:before { content: $glyph; } }
+  @if 225 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 226
+$color-226: hsl(142, 60%, 50%) !default;
+.block-226 {
+  @extend %card-base;
+  color: $color-226;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-226, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{226}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-226:before { content: $glyph; } }
+  @if 226 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 227
+$color-227: hsl(149, 60%, 50%) !default;
+.block-227 {
+  @extend %card-base;
+  color: $color-227;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-227, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{227}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-227:before { content: $glyph; } }
+  @if 227 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 228
+$color-228: hsl(156, 60%, 50%) !default;
+.block-228 {
+  @extend %card-base;
+  color: $color-228;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-228, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{228}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-228:before { content: $glyph; } }
+  @if 228 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 229
+$color-229: hsl(163, 60%, 50%) !default;
+.block-229 {
+  @extend %card-base;
+  color: $color-229;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-229, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{229}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-229:before { content: $glyph; } }
+  @if 229 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 230
+$color-230: hsl(170, 60%, 50%) !default;
+.block-230 {
+  @extend %card-base;
+  color: $color-230;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-230, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{230}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-230:before { content: $glyph; } }
+  @if 230 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 231
+$color-231: hsl(177, 60%, 50%) !default;
+.block-231 {
+  @extend %card-base;
+  color: $color-231;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-231, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{231}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-231:before { content: $glyph; } }
+  @if 231 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 232
+$color-232: hsl(184, 60%, 50%) !default;
+.block-232 {
+  @extend %card-base;
+  color: $color-232;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-232, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{232}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-232:before { content: $glyph; } }
+  @if 232 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 233
+$color-233: hsl(191, 60%, 50%) !default;
+.block-233 {
+  @extend %card-base;
+  color: $color-233;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-233, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{233}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-233:before { content: $glyph; } }
+  @if 233 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 234
+$color-234: hsl(198, 60%, 50%) !default;
+.block-234 {
+  @extend %card-base;
+  color: $color-234;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-234, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{234}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-234:before { content: $glyph; } }
+  @if 234 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 235
+$color-235: hsl(205, 60%, 50%) !default;
+.block-235 {
+  @extend %card-base;
+  color: $color-235;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-235, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{235}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-235:before { content: $glyph; } }
+  @if 235 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 236
+$color-236: hsl(212, 60%, 50%) !default;
+.block-236 {
+  @extend %card-base;
+  color: $color-236;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-236, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{236}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-236:before { content: $glyph; } }
+  @if 236 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 237
+$color-237: hsl(219, 60%, 50%) !default;
+.block-237 {
+  @extend %card-base;
+  color: $color-237;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-237, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{237}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-237:before { content: $glyph; } }
+  @if 237 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 238
+$color-238: hsl(226, 60%, 50%) !default;
+.block-238 {
+  @extend %card-base;
+  color: $color-238;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-238, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{238}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-238:before { content: $glyph; } }
+  @if 238 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 239
+$color-239: hsl(233, 60%, 50%) !default;
+.block-239 {
+  @extend %card-base;
+  color: $color-239;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-239, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{239}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-239:before { content: $glyph; } }
+  @if 239 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 240
+$color-240: hsl(240, 60%, 50%) !default;
+.block-240 {
+  @extend %card-base;
+  color: $color-240;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-240, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{240}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-240:before { content: $glyph; } }
+  @if 240 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 241
+$color-241: hsl(247, 60%, 50%) !default;
+.block-241 {
+  @extend %card-base;
+  color: $color-241;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-241, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{241}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-241:before { content: $glyph; } }
+  @if 241 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 242
+$color-242: hsl(254, 60%, 50%) !default;
+.block-242 {
+  @extend %card-base;
+  color: $color-242;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-242, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{242}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-242:before { content: $glyph; } }
+  @if 242 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 243
+$color-243: hsl(261, 60%, 50%) !default;
+.block-243 {
+  @extend %card-base;
+  color: $color-243;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-243, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{243}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-243:before { content: $glyph; } }
+  @if 243 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 244
+$color-244: hsl(268, 60%, 50%) !default;
+.block-244 {
+  @extend %card-base;
+  color: $color-244;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-244, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{244}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-244:before { content: $glyph; } }
+  @if 244 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 245
+$color-245: hsl(275, 60%, 50%) !default;
+.block-245 {
+  @extend %card-base;
+  color: $color-245;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-245, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{245}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-245:before { content: $glyph; } }
+  @if 245 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 246
+$color-246: hsl(282, 60%, 50%) !default;
+.block-246 {
+  @extend %card-base;
+  color: $color-246;
+  width: math.div(100%, 3);
+  &:hover, &.is-active { color: darken($color-246, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{246}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-246:before { content: $glyph; } }
+  @if 246 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 247
+$color-247: hsl(289, 60%, 50%) !default;
+.block-247 {
+  @extend %card-base;
+  color: $color-247;
+  width: math.div(100%, 4);
+  &:hover, &.is-active { color: darken($color-247, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{247}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-247:before { content: $glyph; } }
+  @if 247 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 248
+$color-248: hsl(296, 60%, 50%) !default;
+.block-248 {
+  @extend %card-base;
+  color: $color-248;
+  width: math.div(100%, 1);
+  &:hover, &.is-active { color: darken($color-248, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{248}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-248:before { content: $glyph; } }
+  @if 248 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
+
+// section 249
+$color-249: hsl(303, 60%, 50%) !default;
+.block-249 {
+  @extend %card-base;
+  color: $color-249;
+  width: math.div(100%, 2);
+  &:hover, &.is-active { color: darken($color-249, 10%); }
+  &__elem { margin: 0px; padding: calc(1rem + #{249}px); }
+  > .child + .sibling ~ .other { content: "a  b // not a comment"; }
+  @include respond(md) { display: grid; grid-template-areas: "a b" "c d"; }
+  @each $name, $glyph in (home: "\e001", user: "\e002") { .icon-#{$name}-249:before { content: $glyph; } }
+  @if 249 % 2 == 0 { border: 1px solid; } @else { border: none; }
+}
