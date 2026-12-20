@@ -68,7 +68,11 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "In untrusted workspaces the project's browserslist configuration is not read; the 'defaults' browser targets (or the cssPowerCompressor.browserslist setting) are used instead."
+      "description": "In untrusted workspaces the project's browserslist configuration is not read, and workspace values of cssPowerCompressor.comments.preservePatterns and cssPowerCompressor.browserslist are ignored; the 'defaults' browser targets are used.",
+      "restrictedConfigurations": [
+        "cssPowerCompressor.comments.preservePatterns",
+        "cssPowerCompressor.browserslist"
+      ]
     },
     "virtualWorkspaces": true
   },

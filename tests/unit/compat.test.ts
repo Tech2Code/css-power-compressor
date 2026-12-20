@@ -1,4 +1,6 @@
 import assert from 'assert/strict';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import postcss from 'postcss';
 import { fixture, run } from './helpers';
 
@@ -13,6 +15,13 @@ const MUST_KEEP = [
   'progid:DXImageTransform', '.\\31 23', '.a\\+b', '"a > b, c"', '@container sidebar', '@supports not', '@scope (.card) to (.content)',
   '@keyframes spin', '&:hover', '@media print', '@page :first', '--json', '--empty',
 ];
+
+describe('manifest', () => {
+  it('ignores workspace comment patterns and browserslist in Restricted Mode', () => {
+    const pkg = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'package.json'), 'utf8')) as { capabilities: { untrustedWorkspaces: { restrictedConfigurations?: string[] } } };
+    assert.deepEqual(pkg.capabilities.untrustedWorkspaces.restrictedConfigurations, ['cssPowerCompressor.comments.preservePatterns', 'cssPowerCompressor.browserslist']);
+  });
+});
 
 describe('compatibility: modern CSS fixture', () => {
   const css = fixture('modern.css');
