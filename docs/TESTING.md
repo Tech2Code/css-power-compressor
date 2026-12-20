@@ -160,4 +160,13 @@ Every bug fix gets a regression test that fails without the fix. Test behavior (
 
 ## Format verification cost
 
-JavaScript/TypeScript format results are verified by comparing normalized ASTs (`src/languages/verify.ts`). Measured on `playground/large/large.js` (about 420 KB, Node 22, Windows): Format takes about 1.36 s without the check and about 1.70 s with it (+25%, 0.35 s). Accepted because it guards against silently changing code.
+JavaScript/TypeScript format results are verified by comparing normalized ASTs (`src/languages/verify.ts`). Measured on `playground/large/large.js` (about 420 KB, Node 22, Windows, warm, best of 3), Format Document takes:
+
+| Case | Time |
+|---|---|
+| 2.0.2 equivalent (one plain Prettier pass, no check) | 0.62 s |
+| 2.1.0, file not yet formatted | 1.25 s |
+| 2.1.0, already formatted (LF) | 1.01 s |
+| 2.1.0, already formatted (CRLF) | 0.87 s (same as LF within noise) |
+
+The extra time is the second Prettier pass that proves the output is stable plus the AST comparison. An already formatted file skips the second pass. Accepted because it guards against silently changing code.

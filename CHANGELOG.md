@@ -15,6 +15,7 @@ Zero code damage: every format and minify is now checked against your original b
 - **JSON, JSON with Comments and YAML are verified.** Format and Format Selection check that the JSON tokens are the same (numbers as written), and that the YAML data, tags and comments are the same. JSON minify checks the tokens too. If anything else differs, the file is left unchanged.
 - **Markdown format results are verified too.** The formatted document must have the same structure and text (list markers and `*em*` → `_em_` may change). Otherwise the file is left unchanged.
 - **HTML and EJS format and minify results are verified for element order, attributes and text.** Format checks that every element stays in place with the same attributes, comments, EJS tags and text (only whitespace may change), that `<pre>` and `<textarea>` keep their text (unless you asked to join their lines), and that re-indented `<script>` and `<style>` code is the same code. The body of a non-JavaScript `<script>` (`application/ld+json`, `text/template`) is treated as text, not as tags. Minify checks that no tag was added, dropped or moved. If anything else differs, the file is left unchanged.
+- **Code inside other code is kept as written.** Code in Markdown fences, JavaScript template literals (styled-components, `css` tags) and non-JavaScript `<script>` bodies (templates), and any JavaScript `<script>` that does not parse, is not re-formatted; the rest of the file is. `text/ecmascript` and `application/ecmascript` scripts count as JavaScript.
 
 ### Changed
 
