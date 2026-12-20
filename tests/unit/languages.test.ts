@@ -23,6 +23,15 @@ describe('languages', () => {
   });
 
   describe('format', () => {
+    it('formats a page whose <script> does not parse, keeping that script exactly as written', async () => {
+      const script = '\n    var a = {{ user.name }};\n  if(a){go()}\n';
+      const page = `<div><p>x</p></div>\n<script>${script}</script>\n<script>let b=1</script>\n`;
+      const out = await formatCode(page, 'html', opts);
+      assert.ok(out.includes(`<script>${script}</script>`), out);
+      assert.ok(out.includes('let b = 1'), 'a script that parses is still formatted');
+      assert.ok(/<div>\n\s+<p>x<\/p>\n<\/div>/.test(out), 'the rest of the page is formatted');
+    });
+
     const cases: [Parameters<typeof formatCode>[1], string, string][] = [
       ['javascript', 'const a={b:1}\nfunction f(x){return x+1}', 'const a = { b: 1 };\nfunction f(x) {\n  return x + 1;\n}\n'],
       ['javascriptreact', 'const A=()=><div className="x">{a}</div>', 'const A = () => <div className="x">{a}</div>;\n'],

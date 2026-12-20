@@ -363,13 +363,14 @@ async function verifyMarkupFormat(before: string, after: string, language: 'html
   }
 }
 
-function scriptKind(open: string): 'js' | 'json' | 'other' {
+export function scriptKind(open: string): 'js' | 'json' | 'other' {
   const type = /\stype=["']?([^"'\s>]*)/i.exec(open)?.[1].toLowerCase() ?? '';
   if (['', 'text/javascript', 'application/javascript', 'module'].includes(type)) return 'js';
   return type.endsWith('json') || type === 'importmap' ? 'json' : 'other';
 }
 
 async function sameEmbeddedCode(a: string, b: string, kind: 'css' | 'js' | 'json' | 'other'): Promise<boolean> {
+  if (a === b) return true; // kept exactly as written (a script that does not parse is set aside)
   switch (kind) {
     case 'css':
       return isDeepStrictEqual(layoutTokens(a), layoutTokens(b));

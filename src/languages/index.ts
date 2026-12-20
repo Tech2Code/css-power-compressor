@@ -21,7 +21,7 @@ import type { CommentMode } from '../types';
 import { applyEjsWhitespaceControl, assertSameEjsTags, assertSameEndTags, ejsTags, setAsideEjsElements } from './ejs';
 import { LANGUAGES, type CodeFormatOptions, type CodeLanguage } from './meta';
 import { joinTextLines, preClasses, protectedSpans, setAsideStrayEndTags, setAsideTextLessThan, setAsideWhitespaceElements, tagSignature } from './text';
-import { hasTrailingComma, jsonTokens, restoreCssTokens, restoreJsonNumbers, verifyFormat, verifyMinify, withoutTrailingCommas, assertSameJsonTokens } from './verify';
+import { hasTrailingComma, jsonTokens, restoreCssTokens, restoreJsonNumbers, SafetyError, scriptKind, verifyFormat, verifyMinify, withoutTrailingCommas, assertSameJsonTokens } from './verify';
 
 export { ParseError };
 export * from './meta';
@@ -61,11 +61,13 @@ function formatMarkup(text: string, ejs: boolean, options: CodeFormatOptions, cl
     css: code,
   };
   const join = (html: string): string => (options.joinPreformattedLines ? joinPreformatted(html) : html);
-  const layout = (html: string): string => {
+  const layout = (source: string): string => {
+    const broken = setAsideBrokenScripts(source);
+    const html = broken.html;
     const kept = setAsideWhitespaceElements(html, ejs, classes);
     const lt = setAsideTextLessThan(joinTextLines(kept.html, ejs), ejs);
     // Joining on: elements that CSS makes whitespace-sensitive lose their line breaks too, spaces kept, as <pre> does.
-    return kept.restore(lt.restore(beautifyHtml(lt.html, config)), options.joinPreformattedLines ? joinLineBreaks : undefined);
+    return broken.restore(kept.restore(lt.restore(beautifyHtml(lt.html, config)), options.joinPreformattedLines ? joinLineBreaks : undefined));
   };
   if (!ejs) return join(layout(text));
   const tags = ejsTags(text); // also reports an unclosed tag at its real location
@@ -74,6 +76,36 @@ function formatMarkup(text: string, ejs: boolean, options: CodeFormatOptions, cl
   assertSameEjsTags(tags, formatted);
   assertSameEndTags(text, formatted);
   return formatted;
+}
+
+/**
+ * A JavaScript <script> whose code does not parse (template syntax such as `{{ x }}`, say) is kept
+ * exactly as written, so the rest of the page can still be formatted: js-beautify would re-indent it,
+ * and its meaning could not be verified.
+ */
+function setAsideBrokenScripts(source: string): { html: string; restore(output: string): string } {
+  const kept: string[] = [];
+  let mark = 'cpcrawscript';
+  while (source.includes(mark)) mark += 'x';
+  const html = source.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi, (element, open: string, body: string, close: string) => {
+    if (scriptKind(open) !== 'js' || body.trim() === '') return element;
+    try {
+      babel.parsers.babel.parse(body, {} as Parameters<typeof babel.parsers.babel.parse>[1]);
+      return element;
+    } catch {
+      return `${open}/*${mark}${kept.push(body) - 1}*/${close}`;
+    }
+  });
+  const pattern = new RegExp(`\\s*/\\*${mark}(\\d+)\\*/\\s*`, 'g');
+  return {
+    html,
+    restore(output: string): string {
+      let count = 0;
+      const restored = output.replace(pattern, (_m, i: string) => (count++, kept[Number(i)]));
+      if (count !== kept.length) throw new SafetyError('a <script> that is kept as written would move or disappear, so nothing was changed.');
+      return restored;
+    },
+  };
 }
 
 /**
@@ -96,6 +128,8 @@ function joinLineBreaks(html: string): string {
 /** Prettier can move a comment on one pass and re-wrap on the next; format again until the output stops changing. */
 async function prettierFixedPoint(text: string, options: Parameters<typeof prettier.format>[1]): Promise<string> {
   let previous = await prettier.format(text, options);
+  // Unchanged by one pass means already stable (the usual format-on-save case): no second pass needed.
+  if (previous === text) return previous;
   for (let pass = 2; pass <= 3; pass++) {
     const next = await prettier.format(previous, options);
     if (next === previous) return next;
