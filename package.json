@@ -821,6 +821,7 @@
     "compile": "tsc -p .",
     "bundle": "esbuild src/extension.ts src/worker.ts src/languages/index.ts --bundle --outdir=dist --external:vscode --format=cjs --platform=node --target=node18 --minify --legal-comments=none",
     "lint": "eslint src tests media/panel.js",
+    "test:corpus": "mocha --timeout 600000 \"out/tests/corpus/**/*.test.js\"",
     "test:unit": "mocha --timeout 20000 \"out/tests/unit/**/*.test.js\"",
     "test:browser": "mocha --timeout 60000 \"out/tests/browser/**/*.test.js\"",
     "test:integration": "node out/tests/integration/runTest.js",
