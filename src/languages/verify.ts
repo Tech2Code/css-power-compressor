@@ -6,6 +6,7 @@
 import { isDeepStrictEqual } from 'util';
 import { CST, Lexer, parseAllDocuments } from 'yaml';
 import * as babel from 'prettier/plugins/babel';
+import * as markdown from 'prettier/plugins/markdown';
 import * as typescript from 'prettier/plugins/typescript';
 import { lineCommentAt, opaqueEnd } from '../formatter/scan';
 import { LANGUAGES, type CodeLanguage } from './meta';
@@ -46,7 +47,8 @@ export async function verifyFormat(before: string, after: string, language: Code
       verifyYaml(before, after);
       return;
     case 'markdown':
-      return; // verified in Task 7
+      await verifyMarkdown(before, after);
+      return;
     case 'html':
     case 'ejs':
       return; // verified in Task 8
@@ -308,4 +310,29 @@ function verifyYaml(before: string, after: string): void {
     }
   };
   if (!isDeepStrictEqual(data(input), data(output)) || (['comment', 'tag'] as const).some((type) => !isDeepStrictEqual(yamlTokens(before, type), yamlTokens(after, type)))) throw new SafetyError('the YAML formatter would change data, tags or comments, so nothing was changed.');
+}
+
+/** The mdast tree without positions: Prettier may respell markers and escapes but the tree (text, structure, `spread`, urls) must stay equal. */
+// Only `position`, Prettier's `__*` fields and space runs inside plain `text` go (Prettier squeezes them, HTML renders them as one space; `code`, `inlineCode` and `html` keep theirs):
+// every other key (`start` of a list, `spread`, `url`, ...) is meaning.
+function stripMd(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(stripMd);
+  if (!isObj(node)) return node;
+  return Object.fromEntries(
+    Object.entries(node)
+      .filter(([k]) => k !== 'position' && !k.startsWith('__'))
+      .map(([k, v]) => [k, node.type === 'text' && k === 'value' && typeof v === 'string' ? v.replace(/[ \t]+/g, ' ') : stripMd(v)]),
+  );
+}
+
+async function markdownTree(text: string): Promise<unknown> {
+  const parse = markdown.parsers.markdown.parse;
+  return stripMd(await parse(text, {} as Parameters<typeof parse>[1]));
+}
+
+async function verifyMarkdown(before: string, after: string): Promise<void> {
+  const [a, b] = await Promise.all([markdownTree(before), markdownTree(after)]).catch(() => {
+    throw new SafetyError('the Markdown result does not parse like the original, so nothing was changed.');
+  });
+  if (!isDeepStrictEqual(a, b)) throw new SafetyError('the Markdown formatter would change the document, so nothing was changed.');
 }

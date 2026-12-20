@@ -106,4 +106,19 @@ describe('verify', () => {
       await verifyFormat('a: 1\n\tb: 2\n', 'a: 1\n\tb: 2\n', 'yaml');
     });
   });
+  describe('Markdown', () => {
+    it('accepts marker and emphasis respelling', async () => {
+      await verifyFormat('* a\n* b\n\n*em*\n', '- a\n- b\n\n_em_\n', 'markdown');
+    });
+    it('rejects changed code, a dropped item, a lost hard break, a changed spread', async () => {
+      await assert.rejects(verifyFormat('```js\nlet a = 1;\n```\n', '```js\nlet a = 2;\n```\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('- a\n- b\n', '- a\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('a  \nb\n', 'a\nb\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('- a\n\n- b\n', '- a\n- b\n', 'markdown'), SafetyError);
+      await verifyFormat('a   b\n', 'a b\n', 'markdown');
+      await assert.rejects(verifyFormat('`a   b`\n', '`a b`\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('ab\n', 'a b\n', 'markdown'), SafetyError);
+      await assert.rejects(verifyFormat('[x](http://a)\n', '[x](http://b)\n', 'markdown'), SafetyError);
+    });
+  });
 });

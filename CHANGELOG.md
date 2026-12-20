@@ -10,6 +10,7 @@ All notable changes to this extension are documented here. The format follows [K
 - **JavaScript and TypeScript are verified.** Format (JS, JSX, TS, TSX) checks that the code still has the same syntax tree and the same comments, ignoring layout and spelling that does not change meaning (quote style, `0XFF`, `1.50`, unquoted keys, JSX indentation). Minified JavaScript must still parse. A result that fails is discarded and the file is left unchanged.
 
 - **JSON, JSON with Comments and YAML are verified.** Format and Format Selection check that the JSON tokens are the same (numbers as written), and that the YAML data, tags and comments are the same. JSON minify checks the tokens too. If anything else differs, the file is left unchanged.
+- **Markdown format results are verified too.** The formatted document must have the same structure and text (list markers and `*em*` → `_em_` may change). Otherwise the file is left unchanged.
 
 ### Changed
 
