@@ -4,7 +4,7 @@ import { activeCssEditor, cssFormatEdits, embeddedIn, executePreset, selectionLa
 import {
   customPresets, defaultPreset, findPreset, formatMode, optimizationLevel, restoreDefaults, saveCustomPresets, showReleaseNotes,
 } from './config/settings';
-import { BUILT_IN_PRESETS } from './presets';
+import { BUILT_IN_PRESETS, CUSTOM_FORMAT } from './presets';
 import type { Preset } from './types';
 import { PreviewPanel } from './ui/panel';
 import { listBackups } from './utils/backup';
@@ -62,7 +62,7 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
   });
   register('oneRulePerLine', () => run(builtIn('oneRulePerLine')));
   register('structured', () => run(builtIn('structured')));
-  register('customFormat', () => run({ id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', comments: 'preserveAll', builtIn: true }));
+  register('customFormat', () => run(CUSTOM_FORMAT));
   register('compressWithPreset', () => run(defaultPreset()));
   register('preview', () => (codeOutsideStyle() ? showMenu() : run(defaultPreset(), true)));
   register('openPanel', () => run(defaultPreset(), true));
@@ -123,7 +123,7 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
       sep('Format (layout only, values unchanged)'),
       // Preserve Everything matches Readable unless comments.mode removes comments, so the menu leaves it out; the panel and defaultPreset still offer it.
       ...BUILT_IN_PRESETS.filter((p) => p.level === 'none' && p.mode !== 'custom' && p.id !== 'preserveEverything').map(presetItem),
-      { label: '$(settings) Custom Formatting', description: 'format only', detail: 'Your own indentation, spacing and blank-line settings (gear button to edit them).', preset: { id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', builtIn: true }, buttons: [previewButton, customSettingsButton] },
+      { label: '$(settings) Custom Formatting', description: 'format only', detail: 'Your own indentation, spacing and blank-line settings (gear button to edit them).', preset: CUSTOM_FORMAT, buttons: [previewButton, customSettingsButton] },
       sep('Compress (single line + optimization)'),
       ...BUILT_IN_PRESETS.filter((p) => p.id !== 'production' && (p.level !== 'none' || p.mode === 'custom')).map(presetItem),
       ...(user.length ? [sep('Your presets'), ...user.map(presetItem)] : []),

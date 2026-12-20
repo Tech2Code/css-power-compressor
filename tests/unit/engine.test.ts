@@ -1,7 +1,7 @@
 import assert from 'assert/strict';
 import { ParseError, assertWholeCssStatements, transform } from '../../src/engine';
 import { builtInLayout } from '../../src/formatter/layouts';
-import { BUILT_IN_PRESETS, parseCustomPreset } from '../../src/presets';
+import { BUILT_IN_PRESETS, CUSTOM_FORMAT, parseCustomPreset } from '../../src/presets';
 import { run } from './helpers';
 
 describe('engine', () => {
@@ -93,6 +93,10 @@ describe('engine', () => {
     const formatOnly = BUILT_IN_PRESETS.filter((p) => p.level === 'none' && p.id !== 'custom');
     assert.ok(formatOnly.length > 0);
     for (const p of formatOnly) assert.equal(p.comments, 'preserveAll', p.id);
+  });
+
+  it('the Custom Formatting action (command and menu) keeps comments', () => {
+    assert.equal(CUSTOM_FORMAT.comments, 'preserveAll');
   });
 
   it('validates custom presets from settings', () => {

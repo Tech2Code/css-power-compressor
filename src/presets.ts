@@ -15,6 +15,9 @@ export const BUILT_IN_PRESETS: readonly Preset[] = [
   { id: 'custom', label: 'Custom Preset', description: 'Your custom.* layout settings with the optimization.level setting.', mode: 'custom', level: 'none', builtIn: true },
 ];
 
+/** The Custom Formatting action (command and menu item). Format-only, so it never removes comments. */
+export const CUSTOM_FORMAT: Preset = { id: 'customFormat', label: 'Custom Formatting', description: '', mode: 'custom', level: 'none', comments: 'preserveAll', builtIn: true };
+
 export const BUILT_IN_PRESET_IDS = BUILT_IN_PRESETS.map((p) => p.id);
 
 /** Validates a preset loaded from settings (untrusted JSON). Returns undefined if unusable. */
