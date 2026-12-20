@@ -6,6 +6,8 @@
  * `pre-wrap`, `pre-line`, `break-spaces`), from an inline style or a `.class` rule in the file's <style>.
  */
 
+import { JS_SCRIPT_TYPES } from './meta';
+
 const EJS_TAG = String.raw`<%(?!%)[\s\S]*?%>`;
 /** A start or end tag; quoted values and EJS tags inside it may contain `>`. */
 const HTML_TAG = String.raw`<\/?[a-zA-Z][^\s/>]*(?:${EJS_TAG}|"(?:${EJS_TAG}|[^"])*"|'(?:${EJS_TAG}|[^'])*'|[^'">])*>`;
