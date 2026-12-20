@@ -104,7 +104,7 @@ function jsxText(value: string): string {
     .join(' ');
 }
 
-/** Prettier re-indents JSX text and turns `{" "}` into text and back: compare the text children as rendered, merged. */
+/** Prettier re-indents JSX text and turns `{" "}` into text and back (other braced strings stay nodes: JSX text keeps entities raw, a string does not): compare the text children as rendered, merged. */
 function jsxChildren(children: unknown[]): unknown[] {
   const out: unknown[] = [];
   let text = '';
@@ -114,7 +114,7 @@ function jsxChildren(children: unknown[]): unknown[] {
   };
   for (const c of children) {
     if (isObj(c) && c.type === 'JSXText' && typeof c.value === 'string') text += jsxText(c.value);
-    else if (isObj(c) && c.type === 'JSXExpressionContainer' && isObj(c.expression) && typeof c.expression.value === 'string' && /^(?:Str|Lit)/.test(String(c.expression.type))) text += c.expression.value;
+    else if (isObj(c) && c.type === 'JSXExpressionContainer' && isObj(c.expression) && typeof c.expression.value === 'string' && /^\s*$/.test(c.expression.value) && /^(?:Str|Lit)/.test(String(c.expression.type))) text += c.expression.value;
     else {
       flush();
       out.push(c);

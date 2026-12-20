@@ -34,6 +34,12 @@ describe('verify', () => {
       await verifyFormat('@d class A{}', '@d\nclass A {}\n', 'typescript');
       await verifyFormat('const r = /a\\/b/g, q = a / b / c;', 'const r = /a\\/b/g,\n  q = a / b / c;\n', 'javascript');
     });
+    it('does not treat a braced string as raw JSX text (entities)', async () => {
+      for (const language of ['javascript', 'typescriptreact'] as const) {
+        await assert.rejects(verifyFormat('const e = <a>&amp;</a>;', 'const e = <a>{"&amp;"}</a>;', language), SafetyError);
+        await verifyFormat('const e = <p>a{" "}\n<b/></p>;', 'const e = (\n  <p>\n    a <b />\n  </p>\n);\n', language);
+      }
+    });
     it('rejects minified output that does not parse', async () => {
       await assert.rejects(verifyMinify('let x=1', 'let x=', 'javascript'), SafetyError);
       await verifyMinify('let x = 1;', 'let x=1;', 'javascript');
