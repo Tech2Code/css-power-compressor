@@ -112,7 +112,12 @@ describe('integration', () => {
       // Copy Path has a different default key per platform.
       const copyPath = process.platform === 'win32' ? 'shift+alt+c' : process.platform === 'darwin' ? 'alt+cmd+c' : 'ctrl+shift+alt+c';
       assert.ok(defaults.has(normalize(copyPath)), `the check sees VS Code's own ${copyPath} (Copy Path)`);
-      for (const kb of pkg().contributes.keybindings as { key: string }[]) assert.ok(!defaults.has(normalize(kb.key)), `${kb.key} is a default keybinding`);
+      // The key VS Code actually uses on this platform: a `linux`/`mac`/`win` entry overrides `key`.
+      const platformKey = process.platform === 'win32' ? 'win' : process.platform === 'darwin' ? 'mac' : 'linux';
+      for (const kb of pkg().contributes.keybindings as ({ key: string } & Partial<Record<'win' | 'mac' | 'linux', string>>)[]) {
+        const key = kb[platformKey] ?? kb.key;
+        assert.ok(!defaults.has(normalize(key)), `${key} is a default keybinding`);
+      }
     });
   });
 

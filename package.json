@@ -293,19 +293,22 @@
         "command": "cssPowerCompressor.showMenu",
         "key": "ctrl+alt+shift+c",
         "mac": "cmd+alt+shift+c",
-        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)",
+        "linux": "shift+alt+x"
       },
       {
         "command": "cssPowerCompressor.minify",
         "key": "ctrl+alt+shift+m",
         "mac": "cmd+alt+shift+m",
-        "when": "editorTextFocus && !editorReadonly && (editorLangId =~ /^(css|javascript|json|html|ejs)$/ || resourceExtname == .ejs)"
+        "when": "editorTextFocus && !editorReadonly && (editorLangId =~ /^(css|javascript|json|html|ejs)$/ || resourceExtname == .ejs)",
+        "linux": "shift+alt+m"
       },
       {
         "command": "cssPowerCompressor.preview",
         "key": "ctrl+alt+shift+p",
         "mac": "cmd+alt+shift+p",
-        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)"
+        "when": "editorTextFocus && (editorLangId =~ /^(css|scss|less|javascript|javascriptreact|typescript|typescriptreact|json|jsonc|yaml|markdown|html|ejs)$/ || resourceExtname == .ejs)",
+        "linux": "shift+alt+p"
       }
     ],
     "configuration": {

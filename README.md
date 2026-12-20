@@ -167,7 +167,7 @@ Three keys each, built on the shortcut you already know: VS Code formats with `S
 | **Action menu** (all layouts and presets) | `Shift+Alt+X` | `Shift+Option+X` |
 
 - They work in every supported language, while the editor has focus.
-- The 1.x shortcuts `Ctrl+Alt+Shift+C`, `Ctrl+Alt+Shift+M` and `Ctrl+Alt+Shift+P` (`Cmd+Alt+Shift+…` on macOS) still work.
+- The 1.x shortcuts `Ctrl+Alt+Shift+C`, `Ctrl+Alt+Shift+M` and `Ctrl+Alt+Shift+P` (`Cmd+Alt+Shift+…` on macOS) still work on Windows and macOS. On Linux, `Ctrl+Alt+Shift+C` is VS Code's own Copy Path, so these three use the `Shift+Alt+X/M/P` keys instead.
 - `Ctrl+Alt+Shift+S` (Structured Media Query) was removed in 2.0, because current VS Code uses it for a Chat command. Structured is in the action menu.
 - The test suite checks every shortcut against VS Code's default keybindings on Windows. You can change them in **Keyboard Shortcuts**.
 
