@@ -40,19 +40,19 @@ export const FILES: Record<CorpusLanguage, { large: string; fixtures: string[] }
 };
 
 const TINY: Record<CorpusLanguage, string> = {
-  css: 'a{color:red;margin:0 0 0 0}/* c */',
-  scss: '$c:red;.a{color:$c;&:hover{color:blue}}',
-  less: '@c:red;.a{color:@c;.b{color:blue}}',
-  javascript: 'const a={b:1};function f(x){return x+1}',
-  javascriptreact: 'const A=()=><div className="x">{a}</div>',
-  typescript: 'interface A{b:number}const a:A={b:1}',
-  typescriptreact: 'const A=(p:{a:string})=><b>{p.a}</b>',
+  css: '/* two\n   lines */\na{color:red;margin:0 0 0 0}/* c */',
+  scss: '/* two\n   lines */\n$c:red;.a{color:$c;&:hover{color:blue}}',
+  less: '/* two\n   lines */\n@c:red;.a{color:@c;.b{color:blue}}',
+  javascript: '/* two\n   lines */\nconst a={b:1};function f(x){return x+1}',
+  javascriptreact: '/* two\n   lines */\nconst A=()=><div className="x">{a}</div>',
+  typescript: '/* two\n   lines */\ninterface A{b:number}const a:A={b:1}',
+  typescriptreact: '/* two\n   lines */\nconst A=(p:{a:string})=><b>{p.a}</b>',
   json: '{"a":[1,2,{"b":null}]}',
-  jsonc: '{/* c */"a":1,// d\n"b":[1,2]}',
+  jsonc: '/* two\n   lines */\n{/* c */"a":1,// d\n"b":[1,2]}',
   yaml: 'a:   1\nb:\n    - x\n    - y',
   markdown: '# T\n\n*  a\n*  b\n\ntext   here',
-  html: '<div><p>hi</p><!-- c --></div>',
-  ejs: '<ul><% items.forEach(function(i){ %><li><%= i %></li><% }) %></ul>',
+  html: '<!-- two\n     lines -->\n<div><p>hi</p><!-- c --></div>',
+  ejs: '<!-- two\n     lines -->\n<ul><% items.forEach(function(i){ %><li><%= i %></li><% }) %></ul>',
 };
 
 export const UNICODE_LITERAL = 'héllo 😀 مرحبا';

@@ -108,7 +108,7 @@ async function prettierFixedPoint(text: string, options: Parameters<typeof prett
 export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
   const { parser } = LANGUAGES[language];
   let result = parser === null ? formatMarkup(text, language === 'ejs', options) : await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
-  if (language === 'scss' || language === 'less') result = restoreCssTokens(text, result, language);
+  if (language === 'scss' || language === 'less') result = restoreCssTokens(text.replace(/\r\n?/g, '\n'), result, language); // Prettier prints LF
   await verifyFormat(text.replace(/\r\n?/g, '\n'), result.replace(/\r\n?/g, '\n'), language);
   return result;
 }
@@ -222,7 +222,7 @@ export async function formatLines(text: string, language: CodeLanguage, options:
   if (edit) {
     const lines = text.split('\n');
     const rebuilt = [...lines.slice(0, edit.from), edit.text, ...lines.slice(edit.to + 1)].join('\n');
-    await verifyFormat(text, rebuilt, language);
+    await verifyFormat(text.replace(/\r\n?/g, '\n'), rebuilt.replace(/\r\n?/g, '\n'), language);
   }
   return edit;
 }
@@ -297,7 +297,7 @@ async function formatLinesUnchecked(text: string, language: CodeLanguage, option
   } catch (error) {
     return hint(error);
   }
-  if (language === 'scss' || language === 'less') formatted = restoreCssTokens(body, formatted, language);
+  if (language === 'scss' || language === 'less') formatted = restoreCssTokens(body.replace(/\r\n?/g, '\n'), formatted, language);
   formatted = formatted.replace(/\n$/, '');
   const out = mapLines(formatted, markupSpans(formatted), (l) => (l ? indent + l : l));
   return out === fragment ? undefined : { from: first, to: last, text: out };

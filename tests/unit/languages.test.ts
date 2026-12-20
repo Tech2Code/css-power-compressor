@@ -447,6 +447,17 @@ describe('languages', () => {
       assert.throws(() => restoreCssTokens('$a:(1 2)', '$a:(1,2)'), SafetyError);
     });
 
+    it('CRLF files with a multi-line comment or a string line continuation are not refused (regression: CR compared against Prettier\'s LF)', async () => {
+      for (const [language, decl] of [['scss', '$c:red;'], ['less', '@c:red;']] as const) {
+        const src = `/* line one\r\n   line two */\r\n${decl}\r\n.a{b:0.50PX}\r\n`;
+        const out = await formatCode(src, language, opts);
+        assert.ok(out.includes('/* line one\n   line two */') && out.includes('b: 0.50PX;'), out);
+        assert.deepEqual(await formatLines(src, language, opts, 0, 1), { from: 0, to: 1, text: '/* line one\n   line two */' });
+        assert.deepEqual(await formatLines(src, language, opts, 3, 3), { from: 3, to: 3, text: '.a {\n  b: 0.50PX;\n}' });
+      }
+      assert.ok((await formatCode('.a{content:"a\\\r\nb"}\r\n', 'scss', opts)).includes('content: "a\\\nb";'));
+    });
+
     it('Format Selection keeps spelling too, and a CRLF document formats with its spelling kept (LF-normalized verification)', async () => {
       assert.deepEqual(await formatLines('.a{color:red}\n.b{width:0.50PX;color:#ABCDEF}\n.c{}\n', 'scss', opts, 1, 1), { from: 1, to: 1, text: '.b {\n  width: 0.50PX;\n  color: #ABCDEF;\n}' });
       assert.equal(await formatCode('.a{\r\nwidth:0.50PX;\r\ncolor:#ABCDEF}\r\n', 'scss', opts), '.a {\n  width: 0.50PX;\n  color: #ABCDEF;\n}\n');
