@@ -92,10 +92,22 @@ function joinLineBreaks(html: string): string {
     .join('');
 }
 
+/** Prettier can move a comment on one pass and re-wrap on the next; format again until the output stops changing. */
+async function prettierFixedPoint(text: string, options: Parameters<typeof prettier.format>[1]): Promise<string> {
+  let previous = await prettier.format(text, options);
+  for (let pass = 2; pass <= 3; pass++) {
+    const next = await prettier.format(previous, options);
+    if (next === previous) return next;
+    if (pass === 3) throw new Error('Safety check failed: the formatter does not produce stable output for this file, so nothing was changed.');
+    previous = next;
+  }
+  return previous;
+}
+
 export async function formatCode(text: string, language: CodeLanguage, options: CodeFormatOptions): Promise<string> {
   const { parser } = LANGUAGES[language];
   if (parser === null) return formatMarkup(text, language === 'ejs', options);
-  return prettier.format(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  return prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
 }
 
 /**
@@ -156,7 +168,7 @@ const JSON_TOKEN = /"(?:[^"\\\n]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[{}[\],:]|[^
  * shortcut: formats the whole file inline (~1 ms per KB); move to the worker if huge JSON files make Format Selection slow.
  */
 async function formatJsonRange(text: string, parser: string, options: CodeFormatOptions, start: number, end: number): Promise<string | undefined> {
-  const formatted = await prettier.format(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+  const formatted = await prettierFixedPoint(text, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
   const tokens = (source: string): { text: string; start: number; end: number }[] => [...source.matchAll(JSON_TOKEN)].map((m) => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
   const isComment = (t: string): boolean => t.startsWith('//') || t.startsWith('/*');
   // Prettier may add or drop trailing commas; leave those out of the line-up (one outside the selection stays as written).
@@ -268,7 +280,7 @@ export async function formatLines(text: string, language: CodeLanguage, options:
   };
   let formatted: string;
   try {
-    formatted = parser === null ? formatMarkup(body, ejs, options, classes) : await prettier.format(body, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
+    formatted = parser === null ? formatMarkup(body, ejs, options, classes) : await prettierFixedPoint(body, { ...prettierOnly(options, parser, text), parser, plugins: PLUGINS, endOfLine: 'lf' }).catch(rethrow);
   } catch (error) {
     return hint(error);
   }

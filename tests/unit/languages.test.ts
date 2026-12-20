@@ -1,4 +1,6 @@
 import assert from 'assert/strict';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { render as renderEjs } from 'ejs';
 import { isParseError } from '../../src/errors';
 import { ejsTags } from '../../src/languages/ejs';
@@ -402,6 +404,15 @@ describe('languages', () => {
 
     it('refuses languages without a safe minifier', async () => {
       await assert.rejects(minifyCode('let a: number = 1', 'typescript', 'removeAll'), /not available for TypeScript/);
+    });
+  });
+
+  describe('fixed point', () => {
+    it('formatCode reaches a fixed point on minified JavaScript with comments', async () => {
+      const large = readFileSync(join(__dirname, '..', '..', '..', 'playground', 'large', 'large.js'), 'utf8');
+      const options = { tabWidth: 2, useTabs: false } as unknown as CodeFormatOptions;
+      const once = await formatCode(await minifyCode(large, 'javascript', 'preserveAll'), 'javascript', options);
+      assert.equal(await formatCode(once, 'javascript', options), once);
     });
   });
 });

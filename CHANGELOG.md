@@ -2,6 +2,12 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- **Format was not always idempotent.** On some JavaScript (for example minified code with comments) Prettier moved a comment on the first pass and re-wrapped the next line on the second, so formatting twice gave a different result than formatting once. Format now repeats until the output is stable (at most three passes) and refuses the file, leaving it unchanged, if it never settles.
+
 ## [2.0.2] - 2026-12-19
 
 A deep audit on large files (300–650 KB of HTML, EJS, JavaScript, TypeScript, JSON, YAML, Markdown, SCSS, Less and CSS). The rendered pages were compared in a browser, JavaScript was run before and after, and ASTs were compared. Every whole-file action and thousands of random selections were checked.
